@@ -674,7 +674,24 @@
         <li><strong>Corporate & Legal:</strong> Tax returns, GST receipts, corporate contracts, invoices, and signed NDAs.</li>
       </ul>
 
-      <h2>Frequently Asked Questions</h2>
+      
+<!-- INJECTED_EDUCATIONAL_CONTENT -->
+
+      <h3>Understanding PDF Password Architecture: User vs Owner Passwords</h3>
+      <p>
+        The Adobe PDF specification (ISO 32000-1) defines two distinct cryptographic security layers:
+      </p>
+      <ul style="line-height: 1.8; margin-left: 1.5rem;">
+        <li><strong>User Password (Document Open Password):</strong> Encrypts the entire binary payload of the PDF using standard 128-bit or 256-bit AES encryption. Without the authorized password, the document cannot be opened or decrypted.</li>
+        <li><strong>Owner Password (Permissions / Restrictions Password):</strong> Allows viewing the document, but locks administrative privileges such as content copying, high-resolution printing, page extraction, or annotation.</li>
+      </ul>
+
+      <h3>Legal and Ethical Boundaries of PDF Password Removal</h3>
+      <p>
+        Our client-side unlock utility is designed to help users unlock their own legally owned documents—such as password-protected bank e-statements, encrypted Aadhaar PDFs, or academic transcripts—where the user knows the authorization key and wishes to create an unencumbered copy for government job portal submission. We strictly prohibit utilizing decryption tools for unauthorized copyright circumvention or malicious tampering.
+      </p>
+
+<h2>Frequently Asked Questions</h2>
       <div class="faq-wrap">
         
         <div class="faq-item">

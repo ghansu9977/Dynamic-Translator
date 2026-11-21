@@ -6,12 +6,22 @@ const sitemapUrls = [
   // Homepage
   { loc: 'https://www.rozgartools.store/', priority: '1.0', changefreq: 'daily' },
 
-  // Comprehensive Guides (Pillars of Content Quality)
+  // Knowledge Hub Index
+  { loc: 'https://www.rozgartools.store/guides/index.html', priority: '0.95', changefreq: 'daily' },
+
+  // 12 Comprehensive Master Guides (Pillars of Content Quality)
   { loc: 'https://www.rozgartools.store/guides/sarkari-photo-signature-guidelines-2026.html', priority: '0.9', changefreq: 'weekly' },
-  { loc: 'https://www.rozgartools.store/guides/how-ocr-works-image-to-text-guide.html', priority: '0.9', changefreq: 'weekly' },
-  { loc: 'https://www.rozgartools.store/guides/how-to-write-ats-friendly-resume.html', priority: '0.9', changefreq: 'weekly' },
+  { loc: 'https://www.rozgartools.store/guides/ssc-cgl-chsl-photo-signature-resizer-guide.html', priority: '0.9', changefreq: 'weekly' },
+  { loc: 'https://www.rozgartools.store/guides/upsc-civil-services-photo-upload-rules.html', priority: '0.9', changefreq: 'weekly' },
+  { loc: 'https://www.rozgartools.store/guides/banking-ibps-sbi-handwritten-declaration-format.html', priority: '0.9', changefreq: 'weekly' },
+  { loc: 'https://www.rozgartools.store/guides/railway-rrb-ntpc-group-d-document-specifications.html', priority: '0.9', changefreq: 'weekly' },
   { loc: 'https://www.rozgartools.store/guides/in-hand-salary-calculation-new-tax-regime.html', priority: '0.9', changefreq: 'weekly' },
+  { loc: 'https://www.rozgartools.store/guides/epf-gratuity-hra-exemption-calculation-guide.html', priority: '0.9', changefreq: 'weekly' },
   { loc: 'https://www.rozgartools.store/guides/sip-and-power-of-compounding-guide.html', priority: '0.9', changefreq: 'weekly' },
+  { loc: 'https://www.rozgartools.store/guides/how-to-write-ats-friendly-resume.html', priority: '0.9', changefreq: 'weekly' },
+  { loc: 'https://www.rozgartools.store/guides/how-to-compress-pdf-without-losing-text-clarity.html', priority: '0.9', changefreq: 'weekly' },
+  { loc: 'https://www.rozgartools.store/guides/how-ocr-works-image-to-text-guide.html', priority: '0.9', changefreq: 'weekly' },
+  { loc: 'https://www.rozgartools.store/guides/client-side-browser-privacy-security-tools.html', priority: '0.9', changefreq: 'weekly' },
 
   // Key Career & Exam Utilities
   { loc: 'https://www.rozgartools.store/tools/govt-photo-resizer.html', priority: '0.9', changefreq: 'weekly' },
@@ -71,4 +81,3 @@ if (fs.existsSync('dist')) {
 }
 
 console.log(`Generated pristine sitemap.xml with ${sitemapUrls.length} verified high-quality URLs.`);
-
