@@ -24,10 +24,10 @@ Most online PDF and file converter tools upload your sensitive documents, admit 
 To solve this, we launched **[RozgarTools](https://www.rozgartools.store)** — a completely free, 100% client-side utility suite that runs entirely in the user's browser using WebAssembly and Web Workers.
 
 ### 🌟 Key Features of RozgarTools:
-1. **[Rozgar Photo Resizer (20KB - 50KB)](https://www.rozgartools.store/tools/rozgar-photo-resizer.html)**: Instant image & signature compressor following official SSC, UPSC, Railway RRB, and Police recruitment guidelines without quality loss.
+1. **[Rozgar Photo Resizer (20KB - 50KB)](https://www.rozgartools.store/tools/govt-photo-resizer.html)**: Instant image & signature compressor following official SSC, UPSC, Railway RRB, and Police recruitment guidelines without quality loss.
 2. **[Merge PDF Online Free](https://www.rozgartools.store/tools/merge-pdf.html)**: Reorder and combine multiple PDFs locally with zero file size limits.
 3. **[Split PDF & Page Extractor](https://www.rozgartools.store/tools/split-pdf.html)**: Separate document pages in milliseconds.
-4. **[Rozgar Age Calculator](https://www.rozgartools.store/tools/rozgar-age-calculator.html)**: Exact cut-off age eligibility verification on official notification dates.
+4. **[Rozgar Age Calculator](https://www.rozgartools.store/tools/age-calculator.html)**: Exact cut-off age eligibility verification on official notification dates.
 5. **[Dynamic AI Translator](https://www.rozgartools.store/tools/dynamic-translator.html)**: Real-time translation supporting 100+ languages with developer API integration.
 
 ### 🔒 100% Client-Side Architecture
