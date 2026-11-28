@@ -49,6 +49,9 @@
   <link rel="stylesheet" href="../assets/css/style.css?v=3.6">
   <link rel="stylesheet" href="../assets/css/responsive.css?v=3.6">
 
+  <!-- Christmas 2026 Template Pack Metadata -->
+  <script src="../assets/js/christmas-templates-data.js"></script>
+
   <!-- Schema Markup: WebApplication, BreadcrumbList, HowTo, FAQPage -->
   <script type="application/ld+json">
   {
@@ -397,6 +400,89 @@
     .btn-share-wa:hover {
       opacity: 0.9;
     }
+    .template-category-nav {
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.75rem;
+      scrollbar-width: thin;
+    }
+    .tmpl-cat-btn {
+      background: var(--bg-alt, #0f172a);
+      border: 1px solid var(--border-color, #334155);
+      border-radius: 20px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      color: var(--text-muted, #94a3b8);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tmpl-cat-btn:hover, .tmpl-cat-btn.active {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: #ef4444;
+      color: #f87171;
+      font-weight: 600;
+    }
+    .template-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: 0.65rem;
+      max-height: 290px;
+      overflow-y: auto;
+      padding: 0.5rem;
+      background: var(--bg-alt, #0f172a);
+      border: 1px solid var(--border-color, #334155);
+      border-radius: 12px;
+      scrollbar-width: thin;
+    }
+    .tmpl-card-item {
+      position: relative;
+      background: #1e293b;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+    }
+    .tmpl-card-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+    .tmpl-card-item.active {
+      border-color: #ef4444;
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.4);
+    }
+    .tmpl-card-item img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      display: block;
+      background: #0b1120;
+    }
+    .tmpl-meta {
+      padding: 0.35rem 0.25rem;
+      background: rgba(15, 23, 42, 0.9);
+    }
+    .tmpl-name {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-main, #f8fafc);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+    }
+    .tmpl-badge {
+      font-size: 0.65rem;
+      color: #f87171;
+      display: block;
+      margin-top: 1px;
+    }
     .pasf-cloud {
       display: flex;
       flex-wrap: wrap;
@@ -550,62 +636,35 @@
             <h2>Card Customization</h2>
           </div>
 
-          <!-- Format Selection -->
+          <!-- Template Selection: 50 Official Designs -->
           <div class="option-group">
             <div class="option-label">
-              <span>1. Select Card Format / Aspect Ratio</span>
+              <span>1. Choose from 50 Official Christmas Templates</span>
+              <span id="activeTemplateBadge" style="font-size: 0.75rem; color: #f87171; font-weight: 700;">Evergreen Premium</span>
             </div>
-            <div class="pill-grid">
-              <button type="button" class="pill-btn active" data-format="status">
-                <span style="font-size: 1.2rem;">📱</span>
-                <strong>WhatsApp Status</strong>
-                <span style="font-size: 0.72rem; opacity: 0.8;">9:16 (1080×1920)</span>
-              </button>
-              <button type="button" class="pill-btn" data-format="square">
-                <span style="font-size: 1.2rem;">🔲</span>
-                <strong>Square Post / DP</strong>
-                <span style="font-size: 0.72rem; opacity: 0.8;">1:1 (1080×1080)</span>
-              </button>
+            
+            <!-- Category Filter Tabs -->
+            <div class="template-category-nav" id="templateCategoryNav">
+              <button type="button" class="tmpl-cat-btn active" data-cat="all">🌟 All (50)</button>
+              <button type="button" class="tmpl-cat-btn" data-cat="photo-frames">📸 Photo Frames (10)</button>
+              <button type="button" class="tmpl-cat-btn" data-cat="whatsapp-status">📱 WhatsApp Status (10)</button>
+              <button type="button" class="tmpl-cat-btn" data-cat="premium">✨ Premium (10)</button>
+              <button type="button" class="tmpl-cat-btn" data-cat="santa-kids">🎅 Santa & Kids (5)</button>
+              <button type="button" class="tmpl-cat-btn" data-cat="family-couple">👨‍👩‍👧 Family (5)</button>
+              <button type="button" class="tmpl-cat-btn" data-cat="business">💼 Business (5)</button>
+              <button type="button" class="tmpl-cat-btn" data-cat="3d-christmas">❄️ 3D Vector (5)</button>
             </div>
-          </div>
 
-          <!-- Festive Theme Selection -->
-          <div class="option-group">
-            <div class="option-label">
-              <span>2. Choose Festive Theme</span>
-            </div>
-            <div class="pill-grid" style="grid-template-columns: repeat(3, 1fr);">
-              <button type="button" class="pill-btn active" data-theme="red-velvet">
-                <span class="theme-color-preview" style="background: linear-gradient(135deg, #7f1d1d, #dc2626, #f59e0b);"></span>
-                <span>🎅 Red Velvet Santa</span>
-              </button>
-              <button type="button" class="pill-btn" data-theme="emerald-pine">
-                <span class="theme-color-preview" style="background: linear-gradient(135deg, #064e3b, #059669, #fbbf24);"></span>
-                <span>🎄 Golden Pine Tree</span>
-              </button>
-              <button type="button" class="pill-btn" data-theme="midnight-star">
-                <span class="theme-color-preview" style="background: linear-gradient(135deg, #0f172a, #1e1b4b, #38bdf8);"></span>
-                <span>🌌 Midnight Celestial</span>
-              </button>
-              <button type="button" class="pill-btn" data-theme="snow-wonderland">
-                <span class="theme-color-preview" style="background: linear-gradient(135deg, #0284c7, #38bdf8, #e0f2fe);"></span>
-                <span>❄️ Snowy Wonderland</span>
-              </button>
-              <button type="button" class="pill-btn" data-theme="royal-gold">
-                <span class="theme-color-preview" style="background: linear-gradient(135deg, #18181b, #27272a, #eab308);"></span>
-                <span>✨ Luxury Gold 2027</span>
-              </button>
-              <button type="button" class="pill-btn" data-theme="candy-festive">
-                <span class="theme-color-preview" style="background: linear-gradient(135deg, #991b1b, #e11d48, #ffffff);"></span>
-                <span>🎁 Candy Red & White</span>
-              </button>
+            <!-- Scrollable Template Grid -->
+            <div class="template-picker-grid" id="templatePickerGrid">
+              <!-- Dynamically populated from window.CHRISTMAS_TEMPLATES -->
             </div>
           </div>
 
           <!-- Photo Upload & Frame Options -->
           <div class="option-group">
             <div class="option-label">
-              <span>3. Upload Your Photo (Optional or with Photo)</span>
+              <span>2. Upload Your Photo (Optional or with Photo)</span>
               <span id="remove-photo-btn" style="color: #f87171; font-size: 0.8rem; cursor: pointer; display: none;">✖ Remove Photo</span>
             </div>
             <div class="photo-drop-zone" id="dropZone" onclick="document.getElementById('photoInput').click()">
@@ -615,19 +674,12 @@
                 Click to Upload Photo (Self, Couple or Family)
               </p>
               <p style="margin: 0.2rem 0 0; font-size: 0.78rem; color: var(--text-muted, #94a3b8);">
-                Supports JPG, PNG, WEBP • Works directly on phone
+                Auto-fits in photo templates • 100% Private (No server upload)
               </p>
             </div>
 
-            <!-- Frame Shape & Adjustments (Visible when photo is selected) -->
+            <!-- Frame Adjustments (Visible when photo is selected) -->
             <div id="photoControls" style="display: none; margin-top: 0.75rem;">
-              <div class="option-label" style="font-size: 0.85rem;">Frame Shape:</div>
-              <div class="pill-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 0.75rem;">
-                <button type="button" class="pill-btn active" data-frame="circle">⭕ Circle Locket</button>
-                <button type="button" class="pill-btn" data-frame="round-rect">🔲 Rounded Box</button>
-                <button type="button" class="pill-btn" data-frame="heart">❤️ Heart Frame</button>
-              </div>
-
               <div class="slider-row">
                 <div class="option-group">
                   <div class="option-label" style="font-size: 0.8rem;">
@@ -645,6 +697,22 @@
             </div>
           </div>
 
+          <!-- Heading & Year Customization -->
+          <div class="slider-row">
+            <div class="option-group">
+              <div class="option-label">
+                <span>3. Main Heading</span>
+              </div>
+              <input type="text" id="cardHeading" class="form-control-custom" value="Merry Christmas">
+            </div>
+            <div class="option-group">
+              <div class="option-label">
+                <span>Year</span>
+              </div>
+              <input type="text" id="cardYear" class="form-control-custom" value="2 0 2 6">
+            </div>
+          </div>
+
           <!-- Name & Custom Greetings -->
           <div class="option-group">
             <div class="option-label">
@@ -658,7 +726,7 @@
             <div class="option-label">
               <span>5. Festive Message / Shayari (Pick or Type)</span>
             </div>
-            <textarea id="customWish" rows="3" class="form-control-custom" placeholder="Type your custom Christmas wish...">May the peace, joy, and unconditional love of Christmas bless your home with happiness and success in 2027!</textarea>
+            <textarea id="customWish" rows="3" class="form-control-custom" placeholder="Type your custom Christmas wish...">Wishing you joy, peace and love</textarea>
             
             <div class="quick-wishes-list">
               <div class="wish-chip" onclick="setWish(this.innerText)">✨ May the magic and wonder of Christmas stay with you throughout the year! Merry Christmas!</div>
@@ -937,20 +1005,28 @@
   <script>
     // State management
     const state = {
-      format: 'status', // 'status' (1080x1920) or 'square' (1080x1080)
-      theme: 'red-velvet',
-      frame: 'circle',
-      photoImg: null,
-      zoom: 1.0,
-      offsetY: 0,
+      templateId: '11-snowfall-photo-frames', // default starting template (has photo slot)
+      category: 'all',
+      heading: 'Merry Christmas',
+      year: '2 0 2 6',
       senderName: 'Your Name & Family',
-      wishText: 'May the peace, joy, and unconditional love of Christmas bless your home with happiness and success in 2027!'
+      wishText: 'Wishing you joy, peace and love',
+      photoImg: null,
+      photoDataUrl: null,
+      zoom: 1.0,
+      offsetY: 0
     };
 
+    // DOM Elements
     const canvas = document.getElementById('previewCanvas');
     const ctx = canvas.getContext('2d');
-
-    // UI elements
+    const templateCategoryNav = document.getElementById('templateCategoryNav');
+    const templatePickerGrid = document.getElementById('templatePickerGrid');
+    const activeTemplateBadge = document.getElementById('activeTemplateBadge');
+    const cardHeadingInput = document.getElementById('cardHeading');
+    const cardYearInput = document.getElementById('cardYear');
+    const senderNameInput = document.getElementById('senderName');
+    const customWishInput = document.getElementById('customWish');
     const dropZone = document.getElementById('dropZone');
     const photoInput = document.getElementById('photoInput');
     const photoControls = document.getElementById('photoControls');
@@ -959,43 +1035,87 @@
     const photoOffsetY = document.getElementById('photoOffsetY');
     const zoomVal = document.getElementById('zoomVal');
     const yVal = document.getElementById('yVal');
-    const senderNameInput = document.getElementById('senderName');
-    const customWishInput = document.getElementById('customWish');
     const downloadBtn = document.getElementById('downloadBtn');
     const printPdfBtn = document.getElementById('printPdfBtn');
     const shareWaBtn = document.getElementById('shareWaBtn');
 
-    // Format selection
-    document.querySelectorAll('[data-format]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-format]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.format = btn.getAttribute('data-format');
-        renderCard();
+    // Base asset paths
+    const PACK_BASE = '../assets/images/christmas-template-pack-2026/christmas-template-pack-2026/';
+    const svgCache = {};
+
+    // Get current template metadata
+    function getCurrentTemplate() {
+      const list = window.CHRISTMAS_TEMPLATES || [];
+      return list.find(t => t.id === state.templateId) || list[0] || {
+        id: 'fallback',
+        name: 'Evergreen Premium',
+        category: 'premium',
+        width: 1080,
+        height: 1350,
+        svg: 'premium/01-evergreen-premium.svg',
+        thumbnail: 'thumbnails/premium/01-evergreen-premium.png'
+      };
+    }
+
+    // Render template thumbnail cards into picker grid
+    function renderTemplatePicker() {
+      const list = window.CHRISTMAS_TEMPLATES || [];
+      const filtered = (state.category === 'all') 
+        ? list 
+        : list.filter(t => t.category === state.category);
+
+      templatePickerGrid.innerHTML = '';
+      filtered.forEach(tmpl => {
+        const card = document.createElement('div');
+        card.className = 'tmpl-card-item' + (tmpl.id === state.templateId ? ' active' : '');
+        card.setAttribute('data-id', tmpl.id);
+
+        const hasPhoto = tmpl.photoSlots && tmpl.photoSlots.length > 0;
+        const photoBadge = hasPhoto ? '📸 Photo Frame' : '✨ Vector Card';
+
+        card.innerHTML = `
+          <img src="${PACK_BASE + tmpl.thumbnail}" alt="${tmpl.name}" loading="lazy">
+          <div class="tmpl-meta">
+            <span class="tmpl-name" title="${tmpl.name}">${tmpl.name}</span>
+            <span class="tmpl-badge">${photoBadge}</span>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.tmpl-card-item').forEach(c => c.classList.remove('active'));
+          card.classList.add('active');
+          state.templateId = tmpl.id;
+          activeTemplateBadge.textContent = tmpl.name + (hasPhoto ? ' (Photo Slot Ready)' : '');
+          renderCard();
+        });
+
+        templatePickerGrid.appendChild(card);
       });
+    }
+
+    // Category navigation filter click
+    if (templateCategoryNav) {
+      templateCategoryNav.querySelectorAll('.tmpl-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          templateCategoryNav.querySelectorAll('.tmpl-cat-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.category = btn.getAttribute('data-cat');
+          renderTemplatePicker();
+        });
+      });
+    }
+
+    // Inputs listener
+    cardHeadingInput.addEventListener('input', (e) => {
+      state.heading = e.target.value.trim() || 'Merry Christmas';
+      renderCard();
     });
 
-    // Theme selection
-    document.querySelectorAll('[data-theme]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-theme]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.theme = btn.getAttribute('data-theme');
-        renderCard();
-      });
+    cardYearInput.addEventListener('input', (e) => {
+      state.year = e.target.value.trim() || '2 0 2 6';
+      renderCard();
     });
 
-    // Frame selection
-    document.querySelectorAll('[data-frame]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-frame]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.frame = btn.getAttribute('data-frame');
-        renderCard();
-      });
-    });
-
-    // Inputs
     senderNameInput.addEventListener('input', (e) => {
       state.senderName = e.target.value.trim() || 'Your Name';
       renderCard();
@@ -1003,7 +1123,7 @@
     });
 
     customWishInput.addEventListener('input', (e) => {
-      state.wishText = e.target.value.trim() || 'Merry Christmas & Happy New Year 2027!';
+      state.wishText = e.target.value.trim() || 'Wishing you joy, peace and love';
       renderCard();
     });
 
@@ -1020,7 +1140,6 @@
     });
 
     function setWish(text) {
-      // Remove leading emoji if present
       const clean = text.replace(/^[\s\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]+/gu, '').trim();
       customWishInput.value = clean;
       state.wishText = clean;
@@ -1055,6 +1174,7 @@
       if (!file.type.startsWith('image/')) return;
       const reader = new FileReader();
       reader.onload = (event) => {
+        state.photoDataUrl = event.target.result;
         const img = new Image();
         img.onload = () => {
           state.photoImg = img;
@@ -1070,320 +1190,164 @@
     removePhotoBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       state.photoImg = null;
+      state.photoDataUrl = null;
       photoInput.value = '';
       photoControls.style.display = 'none';
       removePhotoBtn.style.display = 'none';
       renderCard();
     });
 
-    // Helper: Draw sparkling stars / snow
-    function drawSnowflakes(w, h, count, color) {
-      ctx.save();
-      ctx.fillStyle = color;
-      // deterministic pseudo-random distribution
-      for (let i = 0; i < count; i++) {
-        const x = (Math.sin(i * 12.9898 + 78.233) * 0.5 + 0.5) * w;
-        const y = (Math.cos(i * 43.1234 + 19.832) * 0.5 + 0.5) * h;
-        const radius = (i % 5 === 0) ? 3.5 : (i % 3 === 0 ? 2.5 : 1.5);
-        ctx.beginPath();
-        ctx.arc(x, y, radius, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Add 4-point sparkle for larger stars
-        if (i % 9 === 0) {
-          ctx.strokeStyle = color;
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.moveTo(x - 9, y);
-          ctx.lineTo(x + 9, y);
-          ctx.moveTo(x, y - 9);
-          ctx.lineTo(x, y + 9);
-          ctx.stroke();
-        }
+    // Fetch SVG with memory caching
+    async function getSvgContent(tmpl) {
+      if (svgCache[tmpl.id]) {
+        return svgCache[tmpl.id];
       }
-      ctx.restore();
+      try {
+        const response = await fetch(PACK_BASE + tmpl.svg);
+        if (response.ok) {
+          const text = await response.text();
+          svgCache[tmpl.id] = text;
+          return text;
+        }
+      } catch (err) {
+        console.warn('SVG fetch failed, falling back:', err);
+      }
+      return null;
     }
 
-    // Helper: Wrap text on canvas
-    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
-      const words = text.split(' ');
-      let line = '';
-      let currentY = y;
-      for (let n = 0; n < words.length; n++) {
-        const testLine = line + words[n] + ' ';
-        const metrics = ctx.measureText(testLine);
-        if (metrics.width > maxWidth && n > 0) {
-          ctx.fillText(line, x, currentY);
-          line = words[n] + ' ';
-          currentY += lineHeight;
-        } else {
-          line = testLine;
-        }
-      }
-      ctx.fillText(line, x, currentY);
-      return currentY;
-    }
+    // Core Card Render Engine
+    async function renderCard() {
+      const tmpl = getCurrentTemplate();
+      const width = tmpl.width || 1080;
+      const height = tmpl.height || 1350;
 
-    // Core Canvas Card Rendering Engine
-    function renderCard() {
-      // Set canvas dimension based on format
-      let width = 1080;
-      let height = (state.format === 'status') ? 1920 : 1080;
       canvas.width = width;
       canvas.height = height;
 
-      // 1. Draw Background Gradient
-      let bgGrad = ctx.createLinearGradient(0, 0, width, height);
-      if (state.theme === 'red-velvet') {
-        bgGrad.addColorStop(0, '#3a0202');
-        bgGrad.addColorStop(0.4, '#800c0c');
-        bgGrad.addColorStop(0.8, '#520606');
-        bgGrad.addColorStop(1, '#200101');
-      } else if (state.theme === 'emerald-pine') {
-        bgGrad.addColorStop(0, '#022c22');
-        bgGrad.addColorStop(0.5, '#064e3b');
-        bgGrad.addColorStop(0.8, '#042f2e');
-        bgGrad.addColorStop(1, '#021815');
-      } else if (state.theme === 'midnight-star') {
-        bgGrad.addColorStop(0, '#030712');
-        bgGrad.addColorStop(0.5, '#0f172a');
-        bgGrad.addColorStop(0.8, '#1e1b4b');
-        bgGrad.addColorStop(1, '#090d16');
-      } else if (state.theme === 'snow-wonderland') {
-        bgGrad.addColorStop(0, '#075985');
-        bgGrad.addColorStop(0.5, '#0284c7');
-        bgGrad.addColorStop(0.8, '#38bdf8');
-        bgGrad.addColorStop(1, '#bae6fd');
-      } else if (state.theme === 'royal-gold') {
-        bgGrad.addColorStop(0, '#0a0a0a');
-        bgGrad.addColorStop(0.4, '#18181b');
-        bgGrad.addColorStop(0.7, '#27272a');
-        bgGrad.addColorStop(1, '#111827');
-      } else { // candy-festive
-        bgGrad.addColorStop(0, '#450a0a');
-        bgGrad.addColorStop(0.5, '#991b1b');
-        bgGrad.addColorStop(1, '#7f1d1d');
-      }
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, width, height);
+      // Try fetching template SVG
+      const rawSvg = await getSvgContent(tmpl);
+      if (rawSvg) {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(rawSvg, 'image/svg+xml');
 
-      // 2. Festive Radial Glow in center
-      const centerX = width / 2;
-      const centerY = height * 0.42;
-      let radGlow = ctx.createRadialGradient(centerX, centerY, 50, centerX, centerY, width * 0.65);
-      if (state.theme === 'royal-gold') {
-        radGlow.addColorStop(0, 'rgba(234, 179, 8, 0.22)');
-      } else if (state.theme === 'snow-wonderland') {
-        radGlow.addColorStop(0, 'rgba(255, 255, 255, 0.35)');
+        // 1. Update text elements in #editable-text
+        const textGroup = doc.getElementById('editable-text');
+        if (textGroup) {
+          const headingEl = textGroup.querySelector('#heading');
+          if (headingEl) headingEl.textContent = state.heading;
+
+          const yearEl = textGroup.querySelector('#year');
+          if (yearEl) yearEl.textContent = state.year;
+
+          const wishEl = textGroup.querySelector('#wish');
+          if (wishEl) wishEl.textContent = state.wishText;
+
+          const nameEl = textGroup.querySelector('#name');
+          if (nameEl) nameEl.textContent = state.senderName;
+        }
+
+        // 2. Handle Photo Slot insertion
+        const placeholders = doc.getElementById('placeholders');
+        if (state.photoDataUrl && tmpl.photoSlots && tmpl.photoSlots.length > 0 && placeholders) {
+          placeholders.innerHTML = ''; // clear placeholder text
+          tmpl.photoSlots.forEach(slot => {
+            const imgEl = doc.createElementNS('http://www.w3.org/2000/svg', 'image');
+            imgEl.setAttribute('href', state.photoDataUrl);
+            imgEl.setAttribute('x', slot.x);
+            imgEl.setAttribute('y', slot.y + state.offsetY);
+            imgEl.setAttribute('width', slot.width * state.zoom);
+            imgEl.setAttribute('height', slot.height * state.zoom);
+            imgEl.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+            imgEl.setAttribute('clip-path', `url(#${slot.clipId})`);
+            placeholders.appendChild(imgEl);
+          });
+        }
+
+        // 3. Serialize and render SVG onto Canvas
+        const serializer = new XMLSerializer();
+        const updatedSvg = serializer.serializeToString(doc.documentElement);
+        const blob = new Blob([updatedSvg], { type: 'image/svg+xml;charset=utf-8' });
+        const blobUrl = URL.createObjectURL(blob);
+
+        const img = new Image();
+        img.onload = () => {
+          ctx.clearRect(0, 0, width, height);
+          ctx.drawImage(img, 0, 0, width, height);
+          URL.revokeObjectURL(blobUrl);
+        };
+        img.onerror = () => {
+          renderFallbackCanvas(width, height);
+        };
+        img.src = blobUrl;
       } else {
-        radGlow.addColorStop(0, 'rgba(251, 191, 36, 0.2)');
+        // Fallback procedural canvas if SVG fetch not supported
+        renderFallbackCanvas(width, height);
       }
-      radGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = radGlow;
-      ctx.fillRect(0, 0, width, height);
+    }
 
-      // 3. Falling Snowflakes & Celestial Glitter
-      drawSnowflakes(width, height, (state.format === 'status') ? 110 : 70, 'rgba(255, 255, 255, 0.85)');
+    // Fallback Canvas Renderer (Failsafe)
+    function renderFallbackCanvas(w, h) {
+      let bgGrad = ctx.createLinearGradient(0, 0, w, h);
+      bgGrad.addColorStop(0, '#3a0202');
+      bgGrad.addColorStop(0.5, '#800c0c');
+      bgGrad.addColorStop(1, '#200101');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
 
-      // 4. Elegant Double Gold Decorative Border
-      ctx.save();
+      // Gold border
+      ctx.strokeStyle = '#f59e0b';
       ctx.lineWidth = 4;
-      ctx.strokeStyle = (state.theme === 'royal-gold') ? '#eab308' : '#f59e0b';
-      ctx.strokeRect(36, 36, width - 72, height - 72);
+      ctx.strokeRect(40, 40, w - 80, h - 80);
 
-      ctx.lineWidth = 1.5;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
-      ctx.strokeRect(48, 48, width - 96, height - 96);
-
-      // Corner Ornaments
-      const cornerSize = 28;
-      const corners = [
-        [48, 48],
-        [width - 48, 48],
-        [48, height - 48],
-        [width - 48, height - 48]
-      ];
-      ctx.fillStyle = '#f59e0b';
-      corners.forEach(([cx, cy]) => {
-        ctx.beginPath();
-        ctx.arc(cx, cy, 7, 0, Math.PI * 2);
-        ctx.fill();
-      });
-      ctx.restore();
-
-      // 5. Header / Festive Top Banner
-      let topY = (state.format === 'status') ? 160 : 110;
-      ctx.save();
+      // Text
       ctx.textAlign = 'center';
-
-      // Small subtitle
-      ctx.font = '600 28px "Inter", sans-serif';
-      ctx.fillStyle = '#fde68a';
-      ctx.letterSpacing = '6px';
-      ctx.fillText('CELEBRATE THE SEASON', centerX, topY);
-
-      // Big Stylized "Merry Christmas"
-      topY += (state.format === 'status') ? 95 : 75;
-      ctx.font = '800 78px "Cinzel", Georgia, serif';
       ctx.fillStyle = '#ffffff';
-      ctx.shadowColor = 'rgba(245, 158, 11, 0.8)';
-      ctx.shadowBlur = 18;
-      ctx.fillText('MERRY CHRISTMAS', centerX, topY);
+      ctx.font = 'bold 74px "Cinzel", Georgia, serif';
+      ctx.fillText(state.heading, w / 2, 260);
 
-      // "& Happy New Year 2027"
-      topY += (state.format === 'status') ? 56 : 48;
-      ctx.font = '700 38px "Great Vibes", cursive, serif';
-      ctx.fillStyle = '#fde047';
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
-      ctx.shadowBlur = 10;
-      ctx.fillText('& A Joyous New Year 2027', centerX, topY);
-      ctx.restore();
+      ctx.font = '32px "Inter", sans-serif';
+      ctx.fillStyle = '#fde68a';
+      ctx.fillText(state.year, w / 2, 330);
 
-      // 6. Draw Photo Frame OR Festive Centerpiece
-      let photoCenterY = (state.format === 'status') ? 780 : 510;
-      let frameRadius = (state.format === 'status') ? 250 : 175;
-
+      // Photo
       if (state.photoImg) {
+        const cx = w / 2;
+        const cy = 600;
+        const r = 200;
         ctx.save();
         ctx.beginPath();
-
-        if (state.frame === 'circle') {
-          ctx.arc(centerX, photoCenterY, frameRadius, 0, Math.PI * 2);
-        } else if (state.frame === 'heart') {
-          // Heart shape path
-          const hSize = frameRadius * 1.8;
-          const hX = centerX;
-          const hY = photoCenterY - hSize * 0.4;
-          ctx.moveTo(hX, hY + hSize * 0.25);
-          ctx.bezierCurveTo(hX, hY, hX - hSize * 0.5, hY, hX - hSize * 0.5, hY + hSize * 0.35);
-          ctx.bezierCurveTo(hX - hSize * 0.5, hY + hSize * 0.6, hX, hY + hSize * 0.85, hX, hY + hSize * 0.95);
-          ctx.bezierCurveTo(hX, hY + hSize * 0.85, hX + hSize * 0.5, hY + hSize * 0.6, hX + hSize * 0.5, hY + hSize * 0.35);
-          ctx.bezierCurveTo(hX + hSize * 0.5, hY, hX, hY, hX, hY + hSize * 0.25);
-        } else { // round-rect
-          const boxW = frameRadius * 2;
-          const boxH = frameRadius * 2;
-          const r = 32;
-          ctx.roundRect(centerX - frameRadius, photoCenterY - frameRadius, boxW, boxH, r);
-        }
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.closePath();
         ctx.clip();
-
-        // Calculate aspect fill for photo
-        const pImg = state.photoImg;
-        const aspect = pImg.width / pImg.height;
-        let dW = frameRadius * 2.2 * state.zoom;
-        let dH = dW / aspect;
-        if (aspect < 1) {
-          dH = frameRadius * 2.2 * state.zoom;
-          dW = dH * aspect;
-        }
-        let drawX = centerX - dW / 2;
-        let drawY = photoCenterY - dH / 2 + state.offsetY;
-
-        ctx.drawImage(pImg, drawX, drawY, dW, dH);
+        ctx.drawImage(state.photoImg, cx - r, cy - r, r * 2, r * 2);
         ctx.restore();
 
-        // Frame Border & Golden Laurel
-        ctx.save();
-        ctx.lineWidth = 10;
         ctx.strokeStyle = '#f59e0b';
-        ctx.shadowColor = 'rgba(245, 158, 11, 0.7)';
-        ctx.shadowBlur = 15;
+        ctx.lineWidth = 8;
         ctx.beginPath();
-        if (state.frame === 'circle') {
-          ctx.arc(centerX, photoCenterY, frameRadius, 0, Math.PI * 2);
-        } else if (state.frame === 'heart') {
-          const hSize = frameRadius * 1.8;
-          const hX = centerX;
-          const hY = photoCenterY - hSize * 0.4;
-          ctx.moveTo(hX, hY + hSize * 0.25);
-          ctx.bezierCurveTo(hX, hY, hX - hSize * 0.5, hY, hX - hSize * 0.5, hY + hSize * 0.35);
-          ctx.bezierCurveTo(hX - hSize * 0.5, hY + hSize * 0.6, hX, hY + hSize * 0.85, hX, hY + hSize * 0.95);
-          ctx.bezierCurveTo(hX, hY + hSize * 0.85, hX + hSize * 0.5, hY + hSize * 0.6, hX + hSize * 0.5, hY + hSize * 0.35);
-          ctx.bezierCurveTo(hX + hSize * 0.5, hY, hX, hY, hX, hY + hSize * 0.25);
-        } else {
-          ctx.roundRect(centerX - frameRadius, photoCenterY - frameRadius, frameRadius * 2, frameRadius * 2, 32);
-        }
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.stroke();
-        ctx.restore();
-      } else {
-        // Decorative Festive Emblem when no photo is uploaded
-        ctx.save();
-        ctx.textAlign = 'center';
-        ctx.font = '160px sans-serif';
-        ctx.shadowColor = 'rgba(245, 158, 11, 0.5)';
-        ctx.shadowBlur = 20;
-        ctx.fillText('🎅🎄', centerX, photoCenterY + 45);
-
-        ctx.font = '600 24px "Inter", sans-serif';
-        ctx.fillStyle = '#fde68a';
-        ctx.fillText('PEACE • LOVE • HAPPINESS', centerX, photoCenterY + 120);
-        ctx.restore();
       }
 
-      // 7. Festive Wish / Greeting Text
-      let wishY = (state.format === 'status') ? 1160 : 740;
-      ctx.save();
-      ctx.textAlign = 'center';
-      ctx.font = '400 32px "Inter", sans-serif';
-      ctx.fillStyle = '#f1f5f9';
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.8)';
-      ctx.shadowBlur = 8;
-      let maxWidth = width - 180;
-      let lineHeight = 46;
-      wrapText(ctx, '"' + state.wishText + '"', centerX, wishY, maxWidth, lineHeight);
-      ctx.restore();
-
-      // 8. Divider Ribbon
-      let ribbonY = (state.format === 'status') ? 1440 : 880;
-      ctx.save();
-      ctx.strokeStyle = '#f59e0b';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(centerX - 160, ribbonY);
-      ctx.lineTo(centerX + 160, ribbonY);
-      ctx.stroke();
-
-      ctx.fillStyle = '#f59e0b';
-      ctx.beginPath();
-      ctx.arc(centerX, ribbonY, 6, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      // 9. Warm Wishes From / Sender Name
-      let senderY = (state.format === 'status') ? 1540 : 940;
-      ctx.save();
-      ctx.textAlign = 'center';
-
-      ctx.font = '500 26px "Inter", sans-serif';
-      ctx.fillStyle = '#fde68a';
-      ctx.letterSpacing = '3px';
-      ctx.fillText('WARM WISHES FROM:', centerX, senderY);
-
-      senderY += 60;
-      ctx.font = '700 52px "Cinzel", Georgia, serif';
       ctx.fillStyle = '#ffffff';
-      ctx.shadowColor = 'rgba(245, 158, 11, 0.6)';
-      ctx.shadowBlur = 12;
-      ctx.fillText(state.senderName, centerX, senderY);
-      ctx.restore();
+      ctx.font = '34px "Inter", sans-serif';
+      ctx.fillText('"' + state.wishText + '"', w / 2, 920);
 
-      // 10. Subtle RozgarTools Branding at bottom
-      let footerY = (state.format === 'status') ? 1840 : 1025;
-      ctx.save();
-      ctx.textAlign = 'center';
-      ctx.font = '400 20px "Inter", sans-serif';
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
-      ctx.fillText('rozgartools.store • 100% Free Festival Status Maker', centerX, footerY);
-      ctx.restore();
+      ctx.fillStyle = '#fde68a';
+      ctx.font = '26px "Inter", sans-serif';
+      ctx.fillText('WARM WISHES FROM:', w / 2, 1020);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 48px "Cinzel", Georgia, serif';
+      ctx.fillText(state.senderName, w / 2, 1080);
     }
 
     // Update WhatsApp Share Link
     function updateShareLink() {
       const shareText = encodeURIComponent(
         `🎄 *Merry Christmas & Happy New Year 2027!* 🎅✨\n\n` +
-        `I just created my personalized Christmas photo card & WhatsApp status for free!\n` +
-        `Make your own wishing card with photo and name here: \n` +
+        `I just created my personalized Christmas photo card from 50 official designs for free!\n` +
+        `Make your own card with photo and name here: \n` +
         `👉 https://www.rozgartools.store/tools/christmas-card-maker.html`
       );
       shareWaBtn.href = `https://api.whatsapp.com/send?text=${shareText}`;
@@ -1398,7 +1362,7 @@
       link.click();
     });
 
-    // Print / Save as PDF (Free Printable & PDF Template)
+    // Print / Save as PDF
     printPdfBtn.addEventListener('click', () => {
       const dataUrl = canvas.toDataURL('image/png', 1.0);
       const printWindow = window.open('', '_blank');
@@ -1448,6 +1412,7 @@
 
     // Initialize on load
     window.addEventListener('DOMContentLoaded', () => {
+      renderTemplatePicker();
       renderCard();
       updateShareLink();
     });
