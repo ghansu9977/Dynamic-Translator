@@ -1,21 +1,21 @@
 {
   "version": 2,
-  "cleanUrls": true,
+  "cleanUrls": false,
   "trailingSlash": false,
   "redirects": [
     {
       "source": "/tools/rozgar-photo-resizer(.*)",
-      "destination": "/tools/govt-photo-resizer",
+      "destination": "/tools/govt-photo-resizer.html",
       "permanent": true
     },
     {
       "source": "/tools/rozgar-age-calculator(.*)",
-      "destination": "/tools/age-calculator",
+      "destination": "/tools/age-calculator.html",
       "permanent": true
     },
     {
       "source": "/tools/rozgar-typing-test(.*)",
-      "destination": "/tools/typing-test",
+      "destination": "/tools/typing-test.html",
       "permanent": true
     }
   ],
