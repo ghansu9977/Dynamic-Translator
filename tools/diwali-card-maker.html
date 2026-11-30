@@ -54,6 +54,26 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Rozha+One&family=Yatra+One&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css?v=3.6">
   <link rel="stylesheet" href="../assets/css/responsive.css?v=3.6">
+  <style>
+    .ats-checker-layout > *,
+    .glass-card,
+    .card-canvas-box {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .diwali-action-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      width: 100%;
+    }
+    @media (max-width: 600px) {
+      .diwali-action-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 
   <!-- Comprehensive Schema Markup: WebApplication, SoftwareApplication, BreadcrumbList, HowTo, FAQPage -->
   <script type="application/ld+json">
@@ -509,7 +529,7 @@
         </div>
 
         <!-- Action Buttons (Left Bottom) -->
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.5rem;">
+        <div class="diwali-action-grid">
           <button type="button" class="btn btn-primary btn-lg" id="card-download-btn" style="background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);">
             📥 Download HD Card
           </button>

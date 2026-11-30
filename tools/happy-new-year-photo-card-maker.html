@@ -177,15 +177,11 @@
   <style>
     .ny-card-container {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 2rem;
       margin-top: 1.5rem;
       align-items: start;
-    }
-    @media (max-width: 900px) {
-      .ny-card-container {
-        grid-template-columns: 1fr;
-      }
+      width: 100%;
     }
     .card-panel {
       background: var(--card-bg, #1e293b);
@@ -193,6 +189,44 @@
       border-radius: var(--radius-lg, 16px);
       padding: 1.75rem;
       box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      min-width: 0;
+      max-width: 100%;
+    }
+    @media (max-width: 992px) {
+      .ny-card-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+      }
+    }
+    @media (max-width: 600px) {
+      .card-panel {
+        padding: 1.15rem;
+      }
+      .option-label {
+        flex-wrap: wrap;
+        gap: 0.25rem;
+      }
+      .slider-row {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+      .preview-box {
+        min-height: 320px;
+        padding: 0.85rem;
+      }
+      .action-btn-group {
+        grid-template-columns: 1fr;
+      }
+      .btn-share-wa {
+        grid-column: span 1;
+      }
+      .template-picker-grid {
+        grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+        max-height: 240px;
+      }
+      .seo-content-article {
+        padding: 1.25rem;
+      }
     }
     .panel-header {
       display: flex;
@@ -320,8 +354,8 @@
       justify-content: center;
       min-height: 480px;
       text-align: center;
-      position: sticky;
-      top: 90px;
+      position: relative;
+      top: 0;
     }
     #previewCanvas {
       max-width: 100%;
