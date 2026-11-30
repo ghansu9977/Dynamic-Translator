@@ -357,21 +357,8 @@
 @keyframes orbitSpinCounterClockwise { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
 
 /* --------------------------------------------------------------------------
-   5. SITE-WIDE SCROLL REVEAL & INTERACTIVE CARD ELEVATION
+   5. SITE-WIDE INTERACTIVE CARD ELEVATION & POLISH
    -------------------------------------------------------------------------- */
-/* Scroll-reveal smooth fade up */
-.reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-.reveal-on-scroll.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 /* Tool card interactive elevation & icon glow */
 .tool-card {
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease !important;
@@ -384,12 +371,12 @@
   border-color: rgba(37, 99, 235, 0.4) !important;
 }
 
-.tool-card:hover .tool-icon-box {
+.tool-card:hover .tool-icon-wrap {
   transform: scale(1.12) rotate(2deg);
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.tool-icon-box {
+.tool-icon-wrap {
   transition: transform 0.25s ease;
 }
 
@@ -547,11 +534,9 @@
   .anim-bar-3,
   .anim-trans-char,
   .anim-gov-check,
-  .anim-grid-cell,
-  .reveal-on-scroll {
+  .anim-grid-cell {
     animation: none !important;
     transition: none !important;
     transform: none !important;
-    opacity: 1 !important;
   }
 }

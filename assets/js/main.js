@@ -119,37 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackToTop();
   initFaqAccordion();
   initRozgarIntentEngine();
-  initScrollAnimations();
 });
-
-/* ==========================================================================
-   Smooth Site-Wide Scroll Reveal Animations (Performance Tuned)
-   ========================================================================== */
-function initScrollAnimations() {
-  const elements = document.querySelectorAll('.tools-grid, .festive-showcase-section, .features-grid, .faq-wrap, .seo-collapsible-wrap, .trust-banner');
-  elements.forEach((el, index) => {
-    el.classList.add('reveal-on-scroll');
-  });
-
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, {
-      rootMargin: '0px 0px -50px 0px',
-      threshold: 0.1
-    });
-
-    elements.forEach(el => observer.observe(el));
-  } else {
-    // Fallback for older browsers
-    elements.forEach(el => el.classList.add('is-visible'));
-  }
-}
 
 /* ==========================================================================
    Theme Toggle (Dark / Light) with LocalStorage & OS Auto-Sync
