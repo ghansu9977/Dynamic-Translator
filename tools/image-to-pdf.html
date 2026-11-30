@@ -45,7 +45,12 @@
     <!-- Performance: Preconnect to Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Optimized Non-Blocking Fonts with font-display: swap -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap">
+  </noscript>
   <link rel="stylesheet" href="../assets/css/style.css?v=3.6">
   <link rel="stylesheet" href="../assets/css/responsive.css?v=3.6">
 
@@ -180,7 +185,7 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a href="../index.html" class="brand-logo" id="home-logo-link">
-        <img src="../assets/logo.png" alt="RozgarTools Logo" class="brand-icon-img">
+        <img src="../assets/logo.png" alt="RozgarTools Logo" class="brand-icon-img" width="38" height="38" loading="lazy">
         <div class="brand-text">Rozgar<span>Tools</span></div>
       </a>
 
@@ -209,21 +214,21 @@
                     <span class="item-desc">All exam guidelines & utilities</span>
                   </div>
                 </a>
-                <a href="rozgar-photo-resizer.html" class="dropdown-item ">
+                <a href="govt-photo-resizer.html" class="dropdown-item ">
                   <div class="item-icon-box green">📸</div>
                   <div class="item-text">
                     <span class="item-title">Rozgar Photo Resizer</span>
                     <span class="item-desc">SSC, UPSC 20KB & 50KB tool</span>
                   </div>
                 </a>
-                <a href="rozgar-age-calculator.html" class="dropdown-item ">
+                <a href="age-calculator.html" class="dropdown-item ">
                   <div class="item-icon-box yellow">🎂</div>
                   <div class="item-text">
                     <span class="item-title">Rozgar Age Calculator</span>
                     <span class="item-desc">Cut-off eligibility checker</span>
                   </div>
                 </a>
-                <a href="rozgar-typing-test.html" class="dropdown-item ">
+                <a href="typing-test.html" class="dropdown-item ">
                   <div class="item-icon-box blue">⌨️</div>
                   <div class="item-text">
                     <span class="item-title">Rozgar Typing Test</span>
@@ -381,7 +386,7 @@
   <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation Menu">
     <div class="mobile-drawer-header">
       <a href="../index.html" class="brand-logo">
-        <img src="../assets/logo.png" alt="RozgarTools Logo" class="brand-icon-img">
+        <img src="../assets/logo.png" alt="RozgarTools Logo" class="brand-icon-img" width="38" height="38" loading="lazy">
         <div class="brand-text">Rozgar<span>Tools</span></div>
       </a>
       <button class="mobile-drawer-close" id="mobile-drawer-close" aria-label="Close menu">✕</button>
@@ -405,7 +410,7 @@
           </a>
         </li>
         <li>
-          <a href="rozgar-photo-resizer.html" class="drawer-item ">
+          <a href="govt-photo-resizer.html" class="drawer-item ">
             <span class="drawer-item-icon">📸</span>
             <div class="drawer-item-content">
               <span class="drawer-item-title">Rozgar Photo Resizer</span>
@@ -414,7 +419,7 @@
           </a>
         </li>
         <li>
-          <a href="rozgar-age-calculator.html" class="drawer-item ">
+          <a href="age-calculator.html" class="drawer-item ">
             <span class="drawer-item-icon">🎂</span>
             <div class="drawer-item-content">
               <span class="drawer-item-title">Rozgar Age Calculator</span>
@@ -423,7 +428,7 @@
           </a>
         </li>
         <li>
-          <a href="rozgar-typing-test.html" class="drawer-item ">
+          <a href="typing-test.html" class="drawer-item ">
             <span class="drawer-item-icon">⌨️</span>
             <div class="drawer-item-content">
               <span class="drawer-item-title">Rozgar Typing Test</span>
@@ -659,7 +664,17 @@
     <div class="tool-header-wrap">
       <div class="badge-privacy">
         <span>📑</span> 100% Free • No Watermark • Local & Client-Side
+      
+      <div class="tool-share-bar no-print" style="display:flex;align-items:center;gap:0.6rem;margin-top:0.85rem;flex-wrap:wrap;">
+        <span style="font-size:0.82rem;color:var(--text-muted);font-weight:500;">Share this tool:</span>
+        <button type="button" onclick="window.shareOnWhatsApp()" style="background:#25D366;color:#fff;border:none;border-radius:999px;padding:0.35rem 0.8rem;font-size:0.8rem;font-weight:600;display:inline-flex;align-items:center;gap:0.35rem;cursor:pointer;">
+          <span>💬</span> WhatsApp
+        </button>
+        <button type="button" onclick="window.copyToolLink(this)" style="background:var(--bg-surface,#1e293b);color:var(--text-main,#f8fafc);border:1px solid var(--border,rgba(255,255,255,0.15));border-radius:999px;padding:0.35rem 0.8rem;font-size:0.8rem;font-weight:500;display:inline-flex;align-items:center;gap:0.35rem;cursor:pointer;">
+          <span>🔗</span> <span class="btn-copy-label">Copy Link</span>
+        </button>
       </div>
+    </div>
       <h1 class="tool-page-title">Free Image to PDF Converter</h1>
       <p class="tool-page-subtitle">
         Convert multiple photos, documents, and marksheets (JPG, PNG) into clean A4 PDF files. Zero server uploads.

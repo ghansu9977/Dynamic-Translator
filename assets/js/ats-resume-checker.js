@@ -355,16 +355,20 @@ TECHNICAL SKILLS
 
     // Optional Job Description Matching
     let jobMatch = null;
+    let missingJobKeywords = [];
     const jobDescText = jobDescInput ? jobDescInput.value.trim().toLowerCase() : '';
     if (jobDescText && jobDescText.length > 50) {
+      const stopWords = new Set(['and', 'the', 'for', 'with', 'from', 'have', 'this', 'that', 'your', 'will', 'are', 'you', 'our', 'work', 'role', 'team', 'years', 'experience', 'skills', 'ability']);
       const jobWords = jobDescText.match(/\b[A-Za-z]{3,}\b/g) || [];
-      const uniqueJobKeywords = Array.from(new Set(jobWords)).filter(w => !['and', 'the', 'for', 'with', 'from', 'have', 'this', 'that', 'your', 'will'].includes(w));
+      const uniqueJobKeywords = Array.from(new Set(jobWords)).filter(w => !stopWords.has(w));
       
       let matchedCount = 0;
       uniqueJobKeywords.forEach(kw => {
         if (textLower.includes(kw)) matchedCount++;
+        else missingJobKeywords.push(kw);
       });
       jobMatch = Math.min(100, Math.round((matchedCount / Math.max(1, uniqueJobKeywords.length)) * 100 * 1.6));
+      missingJobKeywords = missingJobKeywords.slice(0, 10);
     }
 
     // Update UI
@@ -377,7 +381,8 @@ TECHNICAL SKILLS
       formatScore: Math.round((formatScore / 20) * 100),
       findings,
       detectedSkills,
-      jobMatch
+      jobMatch,
+      missingJobKeywords
     });
   }
 
@@ -480,6 +485,16 @@ TECHNICAL SKILLS
       if (data.jobMatch !== null) {
         jobMatchBox.style.display = 'block';
         if (jobMatchPercent) jobMatchPercent.textContent = `${data.jobMatch}%`;
+        let missingEl = document.getElementById('ats-missing-jd-keywords');
+        if (!missingEl) {
+          missingEl = document.createElement('div');
+          missingEl.id = 'ats-missing-jd-keywords';
+          missingEl.style.cssText = 'margin-top:0.5rem;font-size:0.78rem;color:var(--text-muted);';
+          jobMatchBox.appendChild(missingEl);
+        }
+        missingEl.textContent = data.missingJobKeywords && data.missingJobKeywords.length
+          ? `Suggested JD Keywords to Add: ${data.missingJobKeywords.join(', ')}`
+          : 'Great! All major JD keywords are present.';
       } else {
         jobMatchBox.style.display = 'none';
       }

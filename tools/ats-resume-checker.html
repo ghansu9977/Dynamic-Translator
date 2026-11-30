@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Free ATS Resume Checker Online (Score 0-100) - Check CV ATS Friendly Score | RozgarTools</title>
-  <meta name="description" content="Check your resume ATS score for free in seconds. 100% private in-browser scanner. Analyze keyword match, formatting, action verbs, and section strength. No signup needed.">
+  <title>Free ATS Resume Checker & JD Matcher | RozgarTools</title>
+  <meta name="description" content="Check ATS score and match your resume against any job description for free. Find missing keywords and pass applicant tracking systems.">
   <meta name="keywords" content="ats resume checker, free resume score checker, ats friendly resume checker, check resume ats score online free, cv score calculator, resume review online free, resume scanner ats, check cv compatibility, ats resume analyzer, resume keywords checker, fresher resume checker, sarkari resume format, private job resume score">
   <meta name="author" content="RozgarTools & Dynamic AI">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -46,7 +46,12 @@
   <!-- Performance: Preconnect to Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Optimized Non-Blocking Fonts with font-display: swap -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap">
+  </noscript>
   <link rel="stylesheet" href="../assets/css/style.css?v=3.6">
   <link rel="stylesheet" href="../assets/css/responsive.css?v=3.6">
 
@@ -139,7 +144,7 @@
           <li><a href="../index.html" class=""><span>🏠</span> Home</a></li>
           <li class="nav-item-hide-laptop"><a href="merge-pdf.html" class=""><span>📑</span> Merge PDF</a></li>
           <li><a href="dynamic-translator.html" class=""><span>🌐</span> AI Translator</a></li>
-          <li><a href="rozgar-photo-resizer.html" class=""><span>📸</span> Photo Resizer</a></li>
+          <li><a href="govt-photo-resizer.html" class=""><span>📸</span> Photo Resizer</a></li>
           <li class="nav-item-hide-laptop"><a href="resume-builder.html" class=""><span>📄</span> Resume Builder</a></li>
           <li class="nav-dropdown">
             <button class="nav-dropdown-trigger" id="all-tools-dropdown-btn" aria-expanded="false" aria-haspopup="true">
@@ -172,7 +177,7 @@
                     <span class="item-desc">Instant 1-page modern PDF</span>
                   </div>
                 </a>
-                <a href="rozgar-photo-resizer.html" class="dropdown-item ">
+                <a href="govt-photo-resizer.html" class="dropdown-item ">
                   <div class="item-icon-box green">📸</div>
                   <div class="item-text">
                     <span class="item-title">Rozgar Photo Resizer</span>
@@ -200,7 +205,7 @@
                     <span class="item-desc">Extract pages & split ranges</span>
                   </div>
                 </a>
-                <a href="rozgar-age-calculator.html" class="dropdown-item ">
+                <a href="age-calculator.html" class="dropdown-item ">
                   <div class="item-icon-box yellow">🎂</div>
                   <div class="item-text">
                     <span class="item-title">Rozgar Age Calculator</span>
@@ -254,7 +259,7 @@
         <li><a href="../index.html" class="drawer-item"><span class="drawer-item-icon">🏠</span> Home</a></li>
         <li><a href="ats-resume-checker.html" class="drawer-item active"><span class="drawer-item-icon">🎯</span> ATS Resume Checker</a></li>
         <li><a href="resume-builder.html" class="drawer-item"><span class="drawer-item-icon">📄</span> Resume Builder</a></li>
-        <li><a href="rozgar-photo-resizer.html" class="drawer-item"><span class="drawer-item-icon">📸</span> Photo Resizer</a></li>
+        <li><a href="govt-photo-resizer.html" class="drawer-item"><span class="drawer-item-icon">📸</span> Photo Resizer</a></li>
         <li><a href="merge-pdf.html" class="drawer-item"><span class="drawer-item-icon">📑</span> Merge PDF</a></li>
       </ul>
     </div>
@@ -276,7 +281,17 @@
     <div class="tool-header-wrap">
       <div class="badge-privacy">
         <span>🔒</span> 100% Private • Local In-Browser Parsing • Zero Server Uploads
+      
+      <div class="tool-share-bar no-print" style="display:flex;align-items:center;gap:0.6rem;margin-top:0.85rem;flex-wrap:wrap;">
+        <span style="font-size:0.82rem;color:var(--text-muted);font-weight:500;">Share this tool:</span>
+        <button type="button" onclick="window.shareOnWhatsApp()" style="background:#25D366;color:#fff;border:none;border-radius:999px;padding:0.35rem 0.8rem;font-size:0.8rem;font-weight:600;display:inline-flex;align-items:center;gap:0.35rem;cursor:pointer;">
+          <span>💬</span> WhatsApp
+        </button>
+        <button type="button" onclick="window.copyToolLink(this)" style="background:var(--bg-surface,#1e293b);color:var(--text-main,#f8fafc);border:1px solid var(--border,rgba(255,255,255,0.15));border-radius:999px;padding:0.35rem 0.8rem;font-size:0.8rem;font-weight:500;display:inline-flex;align-items:center;gap:0.35rem;cursor:pointer;">
+          <span>🔗</span> <span class="btn-copy-label">Copy Link</span>
+        </button>
       </div>
+    </div>
       <h1 class="tool-page-title">Free ATS Resume Checker & Score Calculator</h1>
       <p class="tool-page-subtitle">
         Scan your resume against real Applicant Tracking System (ATS) parsing rules. Check keyword match, formatting, action verbs, and get a 0-100 score in 3 seconds.
@@ -551,7 +566,7 @@
             <span class="rt-desc">1-page modern PDF creator</span>
           </div>
         </a>
-        <a href="rozgar-photo-resizer.html" class="related-tool-card">
+        <a href="govt-photo-resizer.html" class="related-tool-card">
           <span class="rt-icon">📸</span>
           <div class="rt-info">
             <span class="rt-title">Photo Resizer</span>
@@ -579,7 +594,7 @@
             <span class="rt-desc">10-point CGPA to percentage</span>
           </div>
         </a>
-        <a href="rozgar-age-calculator.html" class="related-tool-card">
+        <a href="age-calculator.html" class="related-tool-card">
           <span class="rt-icon">🎂</span>
           <div class="rt-info">
             <span class="rt-title">Age Calculator</span>
@@ -609,8 +624,8 @@
           <li><a href="diwali-card-maker.html" style="color: #fbbf24; font-weight: 600;">🪔 Diwali Card Maker (Festive)</a></li>
           <li><a href="ats-resume-checker.html">ATS Resume Checker</a></li>
           <li><a href="resume-builder.html">ATS Resume Builder</a></li>
-          <li><a href="rozgar-photo-resizer.html">Photo & Signature Resizer</a></li>
-          <li><a href="rozgar-typing-test.html">Typing Speed Test</a></li>
+          <li><a href="govt-photo-resizer.html">Photo & Signature Resizer</a></li>
+          <li><a href="typing-test.html">Typing Speed Test</a></li>
           <li><a href="sarkari-rozgar-tools.html">Sarkari Rozgar Hub</a></li>
         </ul>
       </div>

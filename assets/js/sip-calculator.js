@@ -78,11 +78,19 @@ function initSipCalculator() {
     }).format(number);
   }
 
+  const stepupInput = document.getElementById('calc-stepup-input');
+  const stepupSlider = document.getElementById('calc-stepup-slider');
+  if (stepupInput && stepupSlider) {
+    stepupSlider.addEventListener('input', () => { stepupInput.value = stepupSlider.value; calculateReturns(); });
+    stepupInput.addEventListener('input', () => { stepupSlider.value = stepupInput.value; calculateReturns(); });
+  }
+
   // Core Calculation Formula
   function calculateReturns() {
     const P = parseFloat(amountInput.value) || 0;
     const rAnnual = parseFloat(rateInput.value) || 0;
     const tYears = parseInt(yearsInput.value, 10) || 0;
+    const stepUpPct = parseFloat(stepupInput?.value) || 0;
 
     let totalInvested = 0;
     let futureValue = 0;
@@ -90,31 +98,27 @@ function initSipCalculator() {
     const yearlyData = [];
 
     if (calcType === 'sip') {
-      // Monthly compounding SIP formula:
-      // M = P * [ (1 + i)^n - 1 ] * (1 + i) / i
       const iMonthly = (rAnnual / 100) / 12;
-      const totalMonths = tYears * 12;
+      let currentMonthly = P;
+      let corpus = 0;
+      let cumInvested = 0;
 
-      totalInvested = P * totalMonths;
-
-      if (iMonthly > 0) {
-        futureValue = P * ((Math.pow(1 + iMonthly, totalMonths) - 1) / iMonthly) * (1 + iMonthly);
-      } else {
-        futureValue = totalInvested;
-      }
-
-      // Year-by-year milestone data
       for (let y = 1; y <= tYears; y++) {
-        const m = y * 12;
-        const inv = P * m;
-        const fv = iMonthly > 0 ? P * ((Math.pow(1 + iMonthly, m) - 1) / iMonthly) * (1 + iMonthly) : inv;
+        for (let m = 1; m <= 12; m++) {
+          cumInvested += currentMonthly;
+          corpus = (corpus + currentMonthly) * (1 + iMonthly);
+        }
         yearlyData.push({
           year: y,
-          invested: inv,
-          returns: fv - inv,
-          total: fv
+          invested: cumInvested,
+          returns: corpus - cumInvested,
+          total: corpus
         });
+        currentMonthly = currentMonthly * (1 + stepUpPct / 100);
       }
+
+      totalInvested = cumInvested;
+      futureValue = corpus;
     } else {
       // Lumpsum Compound Interest Formula:
       // A = P * (1 + r/100)^t

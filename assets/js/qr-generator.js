@@ -36,6 +36,63 @@ function initQrGenerator() {
     });
   });
 
+  // Download Printable Shop QR Poster Card
+  const downloadPosterBtn = document.getElementById('download-qr-poster');
+  if (downloadPosterBtn) {
+    downloadPosterBtn.addEventListener('click', () => {
+      const container = document.getElementById('qrcode-canvas-wrap');
+      const qrCanvas = container?.querySelector('canvas');
+      const qrImg = container?.querySelector('img');
+      const srcEl = qrCanvas || qrImg;
+      if (!srcEl) return;
+
+      const poster = document.createElement('canvas');
+      poster.width = 600;
+      poster.height = 760;
+      const ctx = poster.getContext('2d');
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, poster.width, poster.height);
+      ctx.fillStyle = '#0f766e';
+      ctx.fillRect(0, 0, poster.width, 110);
+
+      const payee = (document.getElementById('upi-name')?.value || 'MERCHANT PAYMENT').trim();
+      const vpa = (document.getElementById('upi-vpa')?.value || '').trim();
+      const amt = (document.getElementById('upi-amount')?.value || '').trim();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 30px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(payee.slice(0, 28), 300, 56);
+      ctx.font = '600 16px sans-serif';
+      ctx.fillText('SCAN & PAY WITH ANY UPI APP', 300, 88);
+
+      ctx.drawImage(srcEl, 120, 145, 360, 360);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 22px sans-serif';
+      if (activeType === 'upi' && vpa) {
+        ctx.fillText(`UPI ID: ${vpa}`, 300, 555);
+      }
+      if (activeType === 'upi' && amt && parseFloat(amt) > 0) {
+        ctx.fillStyle = '#0f766e';
+        ctx.font = 'bold 28px sans-serif';
+        ctx.fillText(`Amount: ₹${amt}`, 300, 600);
+      }
+      ctx.fillStyle = '#475569';
+      ctx.font = '16px sans-serif';
+      ctx.fillText('GPay  •  PhonePe  •  Paytm  •  BHIM', 300, 665);
+      ctx.font = '13px sans-serif';
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText('Generated free at RozgarTools.store', 300, 720);
+
+      const a = document.createElement('a');
+      a.href = poster.toDataURL('image/png');
+      a.download = `upi-qr-poster-${Date.now()}.png`;
+      a.click();
+    });
+  }
+
   // Size Slider
   if (qrSizeSlider && qrSizeVal) {
     qrSizeSlider.addEventListener('input', () => {

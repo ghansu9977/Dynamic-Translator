@@ -66,6 +66,10 @@ function initCgpaCalculator() {
       } else if (formula === 'mul9.5') {
         // CGPA * 9.5
         pct = cgpa * 9.5;
+      } else if (formula === 'sppu') {
+        pct = cgpa * 8.9;
+      } else if (formula === 'gtu') {
+        pct = Math.max(0, (cgpa - 0.5) * 10);
       } else if (formula === 'mumbai') {
         // (CGPA * 7.1) + 11
         pct = (cgpa * 7.1) + 11;

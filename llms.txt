@@ -1,0 +1,43 @@
+# RozgarTools
+
+> Free, privacy-first, 100% browser-based utility tools for Indian students, job seekers, freelancers, and small businesses. No server uploads, no sign-up required, works offline.
+
+## Core Capabilities
+- **Government Exam Utilities**: Photo & signature compression to exact KB/pixels (SSC, UPSC, IBPS, RRB), photo-signature joining, document validation.
+- **Academic & College Tools**: Attendance & bunk calculator (75%/80% rules), SGPA to CGPA converter, CGPA to percentage calculator, assignment front page maker.
+- **Business & Finance Tools**: UPI QR code generator with custom amount & logo, UPI payment standee maker, GST invoice generator, business quotation maker, SIP step-up calculator, salary hike calculator.
+- **Career & Document Tools**: ATS resume checker & JD keyword matcher, OCR image-to-text extractor (Hindi & English), passport photo sheet maker.
+
+## Tools Directory
+
+### Government & Exam Tools
+- [Sarkari Photo Resizer](https://www.rozgartools.store/tools/govt-photo-resizer.html): Resize exam photos with official SSC, UPSC, IBPS, and RRB dimension & size presets.
+- [Signature Size Compressor](https://www.rozgartools.store/tools/signature-size-compressor.html): Compress signatures to 20KB, 10-20KB, or 50KB with exact pixel dimensions without blur.
+- [Photo & Signature Joiner](https://www.rozgartools.store/tools/photo-signature-joiner.html): Merge photo and signature vertically or overlay cross-signature for official exam submissions.
+- [Government Form Document Validator](https://www.rozgartools.store/tools/govt-form-document-validator.html): Instant client-side validation of file size, DPI, format, and aspect ratio before uploading to government portals.
+- [Name and Date on Photo](https://www.rozgartools.store/tools/name-and-date-on-photo.html): Add candidate name and date of photo (DOP) bar for SSC and other competitive exams.
+- [Passport Photo Sheet Maker](https://www.rozgartools.store/tools/passport-photo-sheet-maker.html): Create printable 4x6 or A4 sheets with 4, 8, or 16 passport-size photos.
+
+### Academic & Student Tools
+- [Attendance & Bunk Calculator](https://www.rozgartools.store/tools/attendance-bunk-calculator.html): Calculate present attendance percentage and how many classes you can bunk or need to attend for 75%/80% criteria.
+- [SGPA to CGPA Calculator](https://www.rozgartools.store/tools/sgpa-to-cgpa-calculator.html): Credit-weighted CGPA calculator across all semesters with percentage conversion.
+- [CGPA Calculator](https://www.rozgartools.store/tools/cgpa-calculator.html): Convert CGPA to percentage using CBSE, SPPU, GTU, VTU, and Mumbai University formulas.
+- [Assignment Front Page Maker](https://www.rozgartools.store/tools/assignment-front-page-maker.html): Generate clean, professional college and school assignment cover pages and download as A4 PDF.
+
+### Business & Payment Tools
+- [UPI Payment Standee Maker](https://www.rozgartools.store/tools/upi-payment-standee-maker.html): Generate printable table-top payment standees and QR posters with custom shop name, VPA, and fixed amounts.
+- [UPI QR Code Generator](https://www.rozgartools.store/tools/qr-generator.html): Dynamic & stylish UPI QR code generator with preset amounts, bank details, and instant download.
+- [GST Invoice Generator](https://www.rozgartools.store/tools/gst-invoice-generator.html): Free tax invoice creator with CGST, SGST, IGST breakdown, HSN codes, and PDF export.
+- [Quotation Maker](https://www.rozgartools.store/tools/quotation-maker.html): Generate professional business estimates and price quotations with discount and tax calculations.
+- [SIP Calculator](https://www.rozgartools.store/tools/sip-calculator.html): Calculate mutual fund returns with annual step-up compounding and wealth growth projections.
+- [Salary Hike Calculator](https://www.rozgartools.store/tools/salary-hike-calculator.html): Calculate appraisal increments, new CTC, and estimated in-hand salary.
+
+### Productivity & Career Tools
+- [ATS Resume Checker](https://www.rozgartools.store/tools/ats-resume-checker.html): Analyze resume compatibility against job descriptions and highlight missing keywords.
+- [Image to Text OCR](https://www.rozgartools.store/tools/image-to-text.html): Extract Hindi, English, and mixed language text from images and screenshots in the browser.
+- [Typing Speed Test](https://www.rozgartools.store/tools/typing-test.html): Test English typing speed (WPM) and accuracy with 1-minute and 2-minute modes.
+
+## Technical & Privacy Guarantees
+- **100% Client-Side Processing**: All image manipulation, PDF generation, calculations, and data processing run entirely in the user's browser using HTML5 Canvas and Web APIs.
+- **No Data Uploads**: User files, photos, signatures, resumes, and financial details are never sent to any external server or stored in any database.
+- **Zero Login / Registration**: Every tool is immediately accessible with zero sign-up or paywalls.

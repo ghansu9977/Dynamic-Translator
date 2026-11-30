@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rent Receipt PDF Generator (With / Without Stamp) - HRA Form 12BB Proof | RozgarTools</title>
-  <meta name="description" content="Generate filled rent receipts online for HRA income tax exemption (Form 12BB). Supports with signature & revenue stamp or without stamp. 12-month instant batch PDF.">
+  <title>Rent Receipt Generator for HRA Exemption | RozgarTools</title>
+  <meta name="description" content="Generate printable monthly and annual rent receipts for HRA tax exemption claims with revenue stamp format. Free PDF download.">
   <meta name="keywords" content="rent receipt pdf, house rent receipt format, house rent receipt word format, tax2win rent receipt generator, rent receipt generator with signature, rent receipt generator without stamp, economic times rent receipt generator, filled rent receipt, hra rent receipt online, rent receipt for income tax pdf, form 12bb rent receipt, rent receipt with revenue stamp, rent receipt format for salaried employees, cleartax rent receipt generator free alternative, monthly house rent receipt download, landlord pan rent receipt, section 10 13a hra exemption, house rent bill online free">
   <meta name="author" content="RozgarTools & Dynamic AI">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -45,7 +45,12 @@
   <!-- Performance: Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Optimized Non-Blocking Fonts with font-display: swap -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap">
+  </noscript>
   <link rel="stylesheet" href="../assets/css/style.css?v=3.6">
   <link rel="stylesheet" href="../assets/css/responsive.css?v=3.6">
 
@@ -360,7 +365,7 @@
   <header class="site-header no-print">
     <div class="container nav-wrap">
       <a href="../index.html" class="brand-logo" id="home-logo-link">
-        <img src="../assets/logo.png" alt="RozgarTools Logo" class="brand-icon-img">
+        <img src="../assets/logo.png" alt="RozgarTools Logo" class="brand-icon-img" width="38" height="38" loading="lazy">
         <div class="brand-text">Rozgar<span>Tools</span></div>
       </a>
 

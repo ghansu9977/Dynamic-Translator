@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sarkari Photo Resizer 20KB & 50KB Online (SSC, UPSC, Railway Photo & Sign Maker) | RozgarTools</title>
-  <meta name="description" content="Official Sarkari Photo Resizer 20KB & 50KB online. Compress passport photos and signatures to exact 20KB, 50KB, or 100KB for SSC GD, CGL, UPSC, Railway RRB & Police forms. 100% free & private.">
+  <title>Sarkari Photo Resizer 20KB & 50KB | RozgarTools</title>
+  <meta name="description" content="Resize photo and signature for SSC, UPSC, IBPS, and RRB exams. Exact KB presets and pixel dimensions. 100% free and private.">
   <meta name="keywords" content="photo resizer 20kb, photo resizer 50kb, signature resizer 20kb, signature resizer 10kb to 20kb, ssc photo resizer, ssc cgl photo resizer 20 to 50 kb, ssc gd photo resizer online, ssc chsl photo size, upsc photo size 20kb to 50kb, upsc signature 20kb to 50kb, sarkari result photo resizer, sarkari result tools photo resizer 20kb, online photo resizer in kb, passport photo maker online, photo compress 20kb, photo 20kb kaise banaye mobile se, signature compress 10kb, ibps photo resizer, sbi po handwritten declaration resizer, railway rrb photo resizer 30kb to 70kb, railway group d photo signature size, police recruitment photo resizer, up police photo resizer, bihar police photo signature size, photo resizer without losing quality, 3.5 x 4.5 cm photo resizer, photo compress 50kb online free, reduce photo size in kb, photo size converter, nta neet photo resizer postcard size, jee main photo signature thumb resizer, gate exam photo signature resizer, ctet photo signature resizer 2026, photo ka size kaise kam kare, signature background white online, image to 20kb converter online free, sarkari exam photo maker">
   <meta name="author" content="RozgarTools & Dynamic AI">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -45,7 +45,12 @@
     <!-- Performance: Preconnect to Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Optimized Non-Blocking Fonts with font-display: swap -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap">
+  </noscript>
   <link rel="stylesheet" href="../assets/css/style.css?v=3.6">
   <link rel="stylesheet" href="../assets/css/responsive.css?v=3.6">
 
@@ -180,7 +185,7 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a href="../index.html" class="brand-logo" id="home-logo-link">
-        <img src="../assets/logo.png" alt="RozgarTools Logo" class="brand-icon-img">
+        <img src="../assets/logo.png" alt="RozgarTools Logo" class="brand-icon-img" width="38" height="38" loading="lazy">
         <div class="brand-text">Rozgar<span>Tools</span></div>
       </a>
 
@@ -209,21 +214,21 @@
                     <span class="item-desc">All exam guidelines & utilities</span>
                   </div>
                 </a>
-                <a href="rozgar-photo-resizer.html" class="dropdown-item ">
+                <a href="govt-photo-resizer.html" class="dropdown-item ">
                   <div class="item-icon-box green">📸</div>
                   <div class="item-text">
                     <span class="item-title">Rozgar Photo Resizer</span>
                     <span class="item-desc">SSC, UPSC 20KB & 50KB tool</span>
                   </div>
                 </a>
-                <a href="rozgar-age-calculator.html" class="dropdown-item ">
+                <a href="age-calculator.html" class="dropdown-item ">
                   <div class="item-icon-box yellow">🎂</div>
                   <div class="item-text">
                     <span class="item-title">Rozgar Age Calculator</span>
                     <span class="item-desc">Cut-off eligibility checker</span>
                   </div>
                 </a>
-                <a href="rozgar-typing-test.html" class="dropdown-item ">
+                <a href="typing-test.html" class="dropdown-item ">
                   <div class="item-icon-box blue">⌨️</div>
                   <div class="item-text">
                     <span class="item-title">Rozgar Typing Test</span>
@@ -381,7 +386,7 @@
   <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation Menu">
     <div class="mobile-drawer-header">
       <a href="../index.html" class="brand-logo">
-        <img src="../assets/logo.png" alt="RozgarTools Logo" class="brand-icon-img">
+        <img src="../assets/logo.png" alt="RozgarTools Logo" class="brand-icon-img" width="38" height="38" loading="lazy">
         <div class="brand-text">Rozgar<span>Tools</span></div>
       </a>
       <button class="mobile-drawer-close" id="mobile-drawer-close" aria-label="Close menu">✕</button>
@@ -405,7 +410,7 @@
           </a>
         </li>
         <li>
-          <a href="rozgar-photo-resizer.html" class="drawer-item ">
+          <a href="govt-photo-resizer.html" class="drawer-item ">
             <span class="drawer-item-icon">📸</span>
             <div class="drawer-item-content">
               <span class="drawer-item-title">Rozgar Photo Resizer</span>
@@ -414,7 +419,7 @@
           </a>
         </li>
         <li>
-          <a href="rozgar-age-calculator.html" class="drawer-item ">
+          <a href="age-calculator.html" class="drawer-item ">
             <span class="drawer-item-icon">🎂</span>
             <div class="drawer-item-content">
               <span class="drawer-item-title">Rozgar Age Calculator</span>
@@ -423,7 +428,7 @@
           </a>
         </li>
         <li>
-          <a href="rozgar-typing-test.html" class="drawer-item ">
+          <a href="typing-test.html" class="drawer-item ">
             <span class="drawer-item-icon">⌨️</span>
             <div class="drawer-item-content">
               <span class="drawer-item-title">Rozgar Typing Test</span>
@@ -659,7 +664,17 @@
     <div class="tool-header-wrap">
       <div class="badge-privacy">
         <span>🔒</span> 100% Private • Local Browser Processing • Zero Server Uploads
+      
+      <div class="tool-share-bar no-print" style="display:flex;align-items:center;gap:0.6rem;margin-top:0.85rem;flex-wrap:wrap;">
+        <span style="font-size:0.82rem;color:var(--text-muted);font-weight:500;">Share this tool:</span>
+        <button type="button" onclick="window.shareOnWhatsApp()" style="background:#25D366;color:#fff;border:none;border-radius:999px;padding:0.35rem 0.8rem;font-size:0.8rem;font-weight:600;display:inline-flex;align-items:center;gap:0.35rem;cursor:pointer;">
+          <span>💬</span> WhatsApp
+        </button>
+        <button type="button" onclick="window.copyToolLink(this)" style="background:var(--bg-surface,#1e293b);color:var(--text-main,#f8fafc);border:1px solid var(--border,rgba(255,255,255,0.15));border-radius:999px;padding:0.35rem 0.8rem;font-size:0.8rem;font-weight:500;display:inline-flex;align-items:center;gap:0.35rem;cursor:pointer;">
+          <span>🔗</span> <span class="btn-copy-label">Copy Link</span>
+        </button>
       </div>
+    </div>
       <h1 class="tool-page-title">Sarkari Photo & Signature Resizer (20KB - 50KB Free)</h1>
       <p class="tool-page-subtitle">
         Resize passport photos and signatures to exact KB constraints and standard dimensions for competitive examination forms and official online applications.
@@ -689,6 +704,30 @@
             </button>
           </div>
         </div>
+
+        <!-- Exam-Specific Quick Presets -->
+        <div style="margin-top: 1.5rem;">
+          <label class="input-label">🎯 Quick Exam Presets (Auto KB + Dimensions):</label>
+          <div class="preset-group">
+            <button type="button" class="preset-pill" onclick="applyExamPreset(40,350,450,this)">SSC CGL/CHSL Photo</button>
+            <button type="button" class="preset-pill" onclick="applyExamPreset(15,350,150,this)">SSC Signature</button>
+            <button type="button" class="preset-pill" onclick="applyExamPreset(45,350,450,this)">UPSC Civil Photo</button>
+            <button type="button" class="preset-pill" onclick="applyExamPreset(40,200,230,this)">IBPS / SBI Photo</button>
+            <button type="button" class="preset-pill" onclick="applyExamPreset(50,350,450,this)">Railway RRB</button>
+          </div>
+        </div>
+        <script>
+          function applyExamPreset(kb, w, h, btn) {
+            const kbInp = document.getElementById('target-kb-input');
+            const wInp = document.getElementById('custom-width-input');
+            const hInp = document.getElementById('custom-height-input');
+            if (kbInp) { kbInp.value = kb; kbInp.dispatchEvent(new Event('input')); }
+            if (wInp) { wInp.value = w; }
+            if (hInp) { hInp.value = h; }
+            document.querySelectorAll('.preset-pill').forEach(p => p.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+          }
+        </script>
 
         <!-- Target KB Presets -->
         <div style="margin-top: 1.75rem;">

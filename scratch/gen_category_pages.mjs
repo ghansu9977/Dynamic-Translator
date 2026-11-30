@@ -88,13 +88,15 @@ for (const cat of WEBSITE_CATEGORIES) {
   const otherCats = WEBSITE_CATEGORIES.filter((c) => c.id !== cat.id);
   const canonical = `https://www.rozgartools.store/website-templates/${cat.slug}.html`;
 
+  const shortTitle = `${cat.shortName} Website Template Free | RozgarTools`;
+  const shortDesc = `${cat.shortName} HTML & CSS website template demo. Customize business name, logo, products & WhatsApp enquiry free in browser, or export ZIP.`;
   const html = `<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${escapeHtml(cat.seoTitle)} | RozgarTools Website Studio</title>
-  <meta name="description" content="${escapeHtml(cat.description)} Customize business name, logo, products & WhatsApp enquiry free in browser.">
+  <title>${escapeHtml(shortTitle)}</title>
+  <meta name="description" content="${escapeHtml(shortDesc)}">
   <meta name="keywords" content="${escapeHtml(longTails.join(', '))}">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="${canonical}">

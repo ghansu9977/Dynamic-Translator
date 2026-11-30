@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Image to Text Converter Online Free (OCR Hindi & English) - Photo to Text | RozgarTools</title>
-  <meta name="description" content="Free Online Image to Text Converter (OCR). Extract editable text from images, photos, book pages, receipts & screenshots in Hindi & English. 100% private with audio speech & Word download.">
+  <title>Free OCR Image to Text Converter | RozgarTools</title>
+  <meta name="description" content="Extract text from images and screenshots in Hindi and English. Free browser-based OCR tool with instant clipboard copy.">
   <meta name="keywords" content="image to text converter, photo se text copy kare, extract text from image online free, hindi ocr online, english ocr image to text, image to text hindi devanagari, copy text from picture, photo to text converter, tesseract ocr online free, image to text free no limit, picture to text hindi, screenshot to text converter online, extract text from handwritten notes, free online ocr scanner, scan photo to word online">
   <meta name="author" content="RozgarTools & Dynamic AI">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -38,7 +38,12 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Optimized Non-Blocking Fonts with font-display: swap -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap">
+  </noscript>
   <link rel="stylesheet" href="../assets/css/style.css?v=3.6">
   <link rel="stylesheet" href="../assets/css/responsive.css?v=3.6">
 
@@ -372,7 +377,7 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a href="../index.html" class="brand-logo" id="home-logo-link">
-        <img src="../assets/logo.png" alt="RozgarTools Logo" class="brand-icon-img">
+        <img src="../assets/logo.png" alt="RozgarTools Logo" class="brand-icon-img" width="38" height="38" loading="lazy">
         <div class="brand-text">Rozgar<span>Tools</span></div>
       </a>
 

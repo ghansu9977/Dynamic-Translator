@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sarkari Rozgar Tools - All Online Exam Utilities, Photo Resizer & Calculators | RozgarTools</title>
-  <meta name="description" content="All-in-One Sarkari Rozgar Utility Portal. Instant access to Rozgar Photo Resizer 20KB, Age Calculator, Typing Speed Test, ATS Resume Builder, and Document to PDF tools. 100% Free & Secure.">
+  <title>Sarkari Rozgar Tools & Exam Utilities | RozgarTools</title>
+  <meta name="description" content="All-in-one free Sarkari exam tools: photo resizer, signature compressor, age calculator, and document validator. Fast and secure.">
   <meta name="keywords" content="sarkari rozgar tools, rozgar result tools, sarkari result tools portal, free rozgar online tools, photo resizer rozgar, age calculator rozgar, typing test rozgar, resume builder rozgar, image to pdf rozgar, sarkari exam utilities">
   <meta name="author" content="RozgarTools & Dynamic AI">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -22,7 +22,12 @@
     <!-- Performance: Preconnect to Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Optimized Non-Blocking Fonts with font-display: swap -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap">
+  </noscript>
   <link rel="stylesheet" href="../assets/css/style.css?v=3.6">
   <link rel="stylesheet" href="../assets/css/responsive.css?v=3.6">
   <link rel="icon" type="image/png" href="../assets/logo.png">
@@ -72,7 +77,7 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a href="../index.html" class="brand-logo" id="home-logo-link">
-        <img src="../assets/logo.png" alt="RozgarTools Logo" class="brand-icon-img">
+        <img src="../assets/logo.png" alt="RozgarTools Logo" class="brand-icon-img" width="38" height="38" loading="lazy">
         <div class="brand-text">Rozgar<span>Tools</span></div>
       </a>
 
@@ -101,21 +106,21 @@
                     <span class="item-desc">All exam guidelines & utilities</span>
                   </div>
                 </a>
-                <a href="rozgar-photo-resizer.html" class="dropdown-item ">
+                <a href="govt-photo-resizer.html" class="dropdown-item ">
                   <div class="item-icon-box green">📸</div>
                   <div class="item-text">
                     <span class="item-title">Rozgar Photo Resizer</span>
                     <span class="item-desc">SSC, UPSC 20KB & 50KB tool</span>
                   </div>
                 </a>
-                <a href="rozgar-age-calculator.html" class="dropdown-item ">
+                <a href="age-calculator.html" class="dropdown-item ">
                   <div class="item-icon-box yellow">🎂</div>
                   <div class="item-text">
                     <span class="item-title">Rozgar Age Calculator</span>
                     <span class="item-desc">Cut-off eligibility checker</span>
                   </div>
                 </a>
-                <a href="rozgar-typing-test.html" class="dropdown-item ">
+                <a href="typing-test.html" class="dropdown-item ">
                   <div class="item-icon-box blue">⌨️</div>
                   <div class="item-text">
                     <span class="item-title">Rozgar Typing Test</span>
@@ -273,7 +278,7 @@
   <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation Menu">
     <div class="mobile-drawer-header">
       <a href="../index.html" class="brand-logo">
-        <img src="../assets/logo.png" alt="RozgarTools Logo" class="brand-icon-img">
+        <img src="../assets/logo.png" alt="RozgarTools Logo" class="brand-icon-img" width="38" height="38" loading="lazy">
         <div class="brand-text">Rozgar<span>Tools</span></div>
       </a>
       <button class="mobile-drawer-close" id="mobile-drawer-close" aria-label="Close menu">✕</button>
@@ -297,7 +302,7 @@
           </a>
         </li>
         <li>
-          <a href="rozgar-photo-resizer.html" class="drawer-item ">
+          <a href="govt-photo-resizer.html" class="drawer-item ">
             <span class="drawer-item-icon">📸</span>
             <div class="drawer-item-content">
               <span class="drawer-item-title">Rozgar Photo Resizer</span>
@@ -306,7 +311,7 @@
           </a>
         </li>
         <li>
-          <a href="rozgar-age-calculator.html" class="drawer-item ">
+          <a href="age-calculator.html" class="drawer-item ">
             <span class="drawer-item-icon">🎂</span>
             <div class="drawer-item-content">
               <span class="drawer-item-title">Rozgar Age Calculator</span>
@@ -315,7 +320,7 @@
           </a>
         </li>
         <li>
-          <a href="rozgar-typing-test.html" class="drawer-item ">
+          <a href="typing-test.html" class="drawer-item ">
             <span class="drawer-item-icon">⌨️</span>
             <div class="drawer-item-content">
               <span class="drawer-item-title">Rozgar Typing Test</span>
@@ -565,21 +570,21 @@
         <div class="tool-icon-wrap">📸</div>
         <h3 class="tool-title">Rozgar Photo & Signature Resizer</h3>
         <p class="tool-desc">Compress photos to exact 20KB, 50KB, or 100KB with standard 3.5×4.5 cm dimensions for SSC, UPSC, and IBPS forms.</p>
-        <a href="rozgar-photo-resizer.html" class="btn btn-primary" style="margin-top: 1rem;">Open Photo Resizer ➔</a>
+        <a href="govt-photo-resizer.html" class="btn btn-primary" style="margin-top: 1rem;">Open Photo Resizer ➔</a>
       </div>
 
       <div class="tool-card" style="border-top: 4px solid var(--accent-amber);">
         <div class="tool-icon-wrap" style="background: var(--accent-amber);">🎂</div>
         <h3 class="tool-title">Rozgar Exact Age Calculator</h3>
         <p class="tool-desc">Calculate your precise chronological age as on any designated cut-off date to check recruitment eligibility.</p>
-        <a href="rozgar-age-calculator.html" class="btn btn-primary" style="margin-top: 1rem;">Open Age Calculator ➔</a>
+        <a href="age-calculator.html" class="btn btn-primary" style="margin-top: 1rem;">Open Age Calculator ➔</a>
       </div>
 
       <div class="tool-card" style="border-top: 4px solid var(--accent-cyan);">
         <div class="tool-icon-wrap" style="background: var(--accent-cyan);">⌨️</div>
         <h3 class="tool-title">Rozgar Live Typing Speed Test</h3>
         <p class="tool-desc">Practice 1-minute, 2-minute, and 5-minute typing tests with real-time WPM, accuracy %, and clerical benchmarks.</p>
-        <a href="rozgar-typing-test.html" class="btn btn-primary" style="margin-top: 1rem;">Open Typing Test ➔</a>
+        <a href="typing-test.html" class="btn btn-primary" style="margin-top: 1rem;">Open Typing Test ➔</a>
       </div>
 
       <div class="tool-card" style="border-top: 4px solid var(--accent-emerald);">
@@ -629,35 +634,35 @@
               <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);">20 KB – 50 KB (JPEG)</td>
               <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);">10 KB – 20 KB</td>
               <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);">35 WPM English / 30 WPM Hindi</td>
-              <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);"><a href="rozgar-photo-resizer.html" style="color: var(--primary);">Photo Resizer</a></td>
+              <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);"><a href="govt-photo-resizer.html" style="color: var(--primary);">Photo Resizer</a></td>
             </tr>
             <tr>
               <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);"><strong>UPSC Civil Services</strong></td>
               <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);">20 KB – 300 KB</td>
               <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);">20 KB – 300 KB</td>
               <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);">Age 21–32 as on Aug 1</td>
-              <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);"><a href="rozgar-age-calculator.html" style="color: var(--primary);">Age Calculator</a></td>
+              <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);"><a href="age-calculator.html" style="color: var(--primary);">Age Calculator</a></td>
             </tr>
             <tr>
               <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);"><strong>Railway RRB (NTPC, Group D)</strong></td>
               <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);">20 KB – 50 KB</td>
               <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);">10 KB – 20 KB</td>
               <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);">30 WPM Typing Test</td>
-              <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);"><a href="rozgar-typing-test.html" style="color: var(--primary);">Typing Test</a></td>
+              <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);"><a href="typing-test.html" style="color: var(--primary);">Typing Test</a></td>
             </tr>
             <tr>
               <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);"><strong>IBPS & SBI Banking</strong></td>
               <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);">20 KB – 50 KB (200×230 px)</td>
               <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);">10 KB – 20 KB (Black Ink)</td>
               <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);">Thumb Impression 20–50 KB</td>
-              <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);"><a href="rozgar-photo-resizer.html" style="color: var(--primary);">Photo Resizer</a></td>
+              <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);"><a href="govt-photo-resizer.html" style="color: var(--primary);">Photo Resizer</a></td>
             </tr>
             <tr>
               <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);"><strong>State Police Recruitment</strong></td>
               <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);">20 KB – 100 KB</td>
               <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);">10 KB – 50 KB</td>
               <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);">Age 18–25 years</td>
-              <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);"><a href="rozgar-photo-resizer.html" style="color: var(--primary);">Photo Resizer</a></td>
+              <td style="padding: 0.75rem 1rem; border: 1px solid var(--border);"><a href="govt-photo-resizer.html" style="color: var(--primary);">Photo Resizer</a></td>
             </tr>
           </tbody>
         </table>
