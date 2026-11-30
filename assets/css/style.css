@@ -229,7 +229,6 @@ img {
   flex: 1;
   justify-content: flex-start;
   min-width: 0;
-  overflow: hidden;
 }
 
 .nav-links {
