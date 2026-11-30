@@ -173,9 +173,23 @@ export function registerTemplate(entry) {
   }
 }
 
+const RELATED_SYNONYMS = {
+  'medical-modern-01': 'dawa dawai chemist clinic health doctor hospital medicine pharmacy store',
+  'pharma-corp-01': 'medicine company manufacturing b2b distributor pharma healthcare',
+  'hardware-pro-01': 'loha tools drill plumbing pipe lock paint construction contractor',
+  'electrical-hub-01': 'bijli light led fan wire cable switchboard mcb electrical',
+  'kirana-fresh-01': 'dukan ration grocery supermarket atta rice dal oil general store',
+  'clothing-vogue-01': 'kapda garment boutique kurti saree menswear fashion dress apparel',
+  'electronics-tech-01': 'phone smartphone mobile laptop repair earbuds watch charger tech',
+  'jewellery-royal-01': 'sona chandi gold silver diamond bridal ring necklace jewellery',
+  'restaurant-bistro-01': 'hotel khana dhaba food menu cafe coffee dinner lunch catering',
+  'furniture-craft-01': 'lakdi wood sofa bed dining table chair office home interior'
+};
+
 export function queryTemplates({ category = 'all', layoutType = 'all', search = '', onlyReady = false } = {}) {
   const q = String(search || '').trim().toLowerCase();
   const catObj = category !== 'all' ? getCategory(category) : null;
+  const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
 
   return TEMPLATE_REGISTRY.filter((tpl) => {
     if (onlyReady && tpl.status !== 'ready') return false;
@@ -184,9 +198,11 @@ export function queryTemplates({ category = 'all', layoutType = 'all', search = 
       if (!matchesCat) return false;
     }
     if (layoutType !== 'all' && tpl.layoutType !== layoutType) return false;
-    if (q) {
-      const haystack = `${tpl.name} ${tpl.description} ${tpl.categorySlug} ${(tpl.tags || []).join(' ')}`.toLowerCase();
-      if (!haystack.includes(q)) return false;
+    if (tokens.length) {
+      const extra = RELATED_SYNONYMS[tpl.id] || '';
+      const haystack = `${tpl.name} ${tpl.description} ${tpl.categorySlug} ${tpl.layoutType} ${(tpl.tags || []).join(' ')} ${extra} html css js business website template`.toLowerCase();
+      const allMatch = tokens.every((tok) => haystack.includes(tok));
+      if (!allMatch) return false;
     }
     return true;
   });

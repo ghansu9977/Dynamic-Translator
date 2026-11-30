@@ -97,9 +97,56 @@
       justify-content: space-between;
       margin: 1.25rem 0;
     }
+    .ws-search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+    }
+    .ws-suggestions-box {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+      z-index: 60;
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 0.4rem;
+    }
+    .ws-suggestions-box.open { display: block; }
+    .ws-sug-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      text-decoration: none;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+    }
+    .ws-sug-item:hover {
+      background: rgba(37, 99, 235, 0.14);
+    }
+    .ws-sug-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
     .ws-search-box {
       flex: 1;
-      min-width: 240px;
+      width: 100%;
+      min-width: 0;
       background: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border);
@@ -130,8 +177,8 @@
     }
     .ws-tpl-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 1.35rem;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+      gap: 1.25rem;
     }
     .ws-tpl-card {
       background: var(--bg-card);
@@ -141,6 +188,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-width: 0;
     }
     .ws-tpl-thumb {
       width: 100%;
@@ -155,6 +203,7 @@
       flex-direction: column;
       gap: 0.55rem;
       flex: 1;
+      min-width: 0;
     }
     .ws-tpl-actions {
       display: grid;
@@ -165,7 +214,7 @@
     }
     .ws-cat-links {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
       gap: 0.75rem;
       margin: 2rem 0;
     }
@@ -179,9 +228,50 @@
       gap: 0.65rem;
       font-weight: 600;
       font-size: 0.9rem;
+      min-width: 0;
     }
     .ws-cat-link-card:hover {
       border-color: var(--primary);
+    }
+    .ws-tag-chip {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.38rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      white-space: normal;
+      word-break: break-word;
+      max-width: 100%;
+      line-height: 1.35;
+    }
+    .ws-mobile-nav-strip {
+      display: none;
+      gap: 0.5rem;
+      padding: 0.55rem 1rem;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .ws-mobile-nav-strip::-webkit-scrollbar { display: none; }
+    .ws-mobile-nav-strip a {
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+    @media (max-width: 992px) {
+      .ws-mobile-nav-strip { display: flex; }
+    }
+    @media (max-width: 480px) {
+      .ws-lib-hero { padding: 1.5rem 0 1.25rem; }
+      .ws-tpl-actions { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -204,6 +294,11 @@
       </div>
     </div>
   </header>
+  <nav class="ws-mobile-nav-strip" aria-label="Mobile Navigation">
+    <a href="../index.html">🏠 Home</a>
+    <a href="/website-templates/index.html">🌐 Templates</a>
+    <a href="/tools/website-demo-builder.html">🎨 Live Studio</a>
+  </nav>
 
   <main class="container" style="padding-bottom: 3rem;">
     <nav class="tool-breadcrumb" aria-label="Breadcrumb" style="margin-top:1.25rem;">
@@ -213,13 +308,18 @@
     <section class="ws-lib-hero">
       <span class="badge-new" style="display:inline-block; margin-bottom:0.65rem;">✨ 100% Frontend • Zero Login • Instant Client Demo</span>
       <h1>RozgarTools Website Studio — Business Website Templates</h1>
-      <p>Built for freelancers, web agencies, and sales reps. Pick an industry template, enter your client’s business name, logo, products & WhatsApp number, present fullscreen, or export a standalone ZIP.</p>
+      <p>Built for freelancers, web agencies, and sales reps. Pick an industry template, enter your client’s business name, logo, products &amp; WhatsApp number, present fullscreen, or export a standalone ZIP.</p>
+      <div class="ws-lib-controls" style="max-width:680px; margin: 1.25rem auto 1rem; text-align:left;">
+        <div class="ws-search-wrap" id="ws-search-wrap">
+          <div style="position:relative; display:flex; align-items:center;">
+            <input type="search" id="ws-lib-search" class="ws-search-box" style="padding-right:2.5rem;" autocomplete="off" placeholder="Search business type or keyword (e.g., medical, kirana, restaurant, html, dawa)...">
+            <button type="button" id="ws-lib-search-clear" aria-label="Clear search" style="display:none; position:absolute; right:0.7rem; background:transparent; border:none; color:var(--text-muted); font-size:1rem; cursor:pointer;">✕</button>
+          </div>
+          <div class="ws-suggestions-box" id="ws-search-suggestions" role="listbox" aria-label="Search suggestions"></div>
+        </div>
+      </div>
       <a href="../tools/website-demo-builder.html" class="btn btn-primary btn-lg">🚀 Open Live Website Studio</a>
     </section>
-
-    <div class="ws-lib-controls">
-      <input type="search" id="ws-lib-search" class="ws-search-box" placeholder="Search business type (e.g., medical, hardware, restaurant, jewellery)...">
-    </div>
 
     <div class="ws-cat-pills" id="ws-lib-cats"></div>
     <div class="ws-tpl-grid" id="ws-lib-grid"></div>
@@ -264,16 +364,16 @@
     <section style="margin-top:1.75rem;">
       <h2 style="font-size:1.15rem; margin-bottom:0.65rem;">Popular Business Website Searches</h2>
       <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
-        <span class="cat-pill">free business website templates html</span>
-        <span class="cat-pill">company website templates free download html with css</span>
-        <span class="cat-pill">simple website templates free download html with css</span>
-        <span class="cat-pill">free business website templates html with source code</span>
-        <span class="cat-pill">responsive website templates free download html with css</span>
-        <span class="cat-pill">simple one page website templates free download html with css</span>
-        <span class="cat-pill">simple ecommerce website templates free download html with css</span>
-        <span class="cat-pill">html and css templates with source code free download</span>
-        <span class="cat-pill">small business website templates free</span>
-        <span class="cat-pill">professional business website templates</span>
+        <span class="ws-tag-chip">free business website templates html</span>
+        <span class="ws-tag-chip">company website templates free download html with css</span>
+        <span class="ws-tag-chip">simple website templates free download html with css</span>
+        <span class="ws-tag-chip">free business website templates html with source code</span>
+        <span class="ws-tag-chip">responsive website templates free download html with css</span>
+        <span class="ws-tag-chip">simple one page website templates free download html with css</span>
+        <span class="ws-tag-chip">simple ecommerce website templates free download html with css</span>
+        <span class="ws-tag-chip">html and css templates with source code free download</span>
+        <span class="ws-tag-chip">small business website templates free</span>
+        <span class="ws-tag-chip">professional business website templates</span>
       </div>
     </section>
   </main>
@@ -285,11 +385,84 @@
     import { escapeHtml } from '../website-studio/security/sanitizer.js';
 
     const searchEl = document.getElementById('ws-lib-search');
+    const clearSearchEl = document.getElementById('ws-lib-search-clear');
+    const sugBoxEl = document.getElementById('ws-search-suggestions');
+    const searchWrapEl = document.getElementById('ws-search-wrap');
     const catsEl = document.getElementById('ws-lib-cats');
     const gridEl = document.getElementById('ws-lib-grid');
     const catPagesEl = document.getElementById('ws-cat-pages-grid');
 
     let activeCat = 'all';
+
+    function renderSuggestions() {
+      if (!sugBoxEl) return;
+      const q = searchEl.value.trim();
+      const matchedTpls = queryTemplates({ category: 'all', search: q }).slice(0, 6);
+      const ql = q.toLowerCase();
+      const matchedCats = WEBSITE_CATEGORIES.filter((c) =>
+        !ql || c.name.toLowerCase().includes(ql) || c.slug.includes(ql) || c.description.toLowerCase().includes(ql)
+      ).slice(0, 4);
+
+      if (!matchedTpls.length && !matchedCats.length) {
+        sugBoxEl.innerHTML = `<div class="ws-sug-item" style="cursor:default; color:var(--text-muted);">No exact match for "${escapeHtml(q)}" — try Medical, Kirana, Hardware, Restaurant, or Clothing</div>`;
+        sugBoxEl.classList.add('open');
+        return;
+      }
+
+      const items = [];
+      matchedTpls.forEach((t) => {
+        items.push(`
+          <div class="ws-sug-item" style="flex-wrap:wrap;">
+            <span style="flex:1; min-width:160px;">🎨 <strong>${escapeHtml(t.name)}</strong> <span class="ws-sug-meta">(${escapeHtml(t.categorySlug.replace('-', ' '))})</span></span>
+            <span style="display:inline-flex; gap:0.4rem;">
+              <a href="/website-templates/demo.html?template=${encodeURIComponent(t.id)}#${encodeURIComponent(t.id)}" class="btn btn-secondary btn-sm" style="padding:0.25rem 0.55rem; font-size:0.74rem;">👁️ Demo</a>
+              <a href="/tools/website-demo-builder.html?template=${encodeURIComponent(t.id)}#${encodeURIComponent(t.id)}" class="btn btn-primary btn-sm" style="padding:0.25rem 0.55rem; font-size:0.74rem;">Customize</a>
+            </span>
+          </div>
+        `);
+      });
+      matchedCats.forEach((c) => {
+        items.push(`<button type="button" class="ws-sug-item" data-sug-cat="${escapeHtml(c.slug)}"><span>${escapeHtml(c.icon)} Filter Category: <strong>${escapeHtml(c.name)}</strong></span><span class="ws-sug-meta">View →</span></button>`);
+      });
+
+      sugBoxEl.innerHTML = items.join('');
+      sugBoxEl.classList.add('open');
+
+      sugBoxEl.querySelectorAll('[data-sug-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const slug = btn.getAttribute('data-sug-cat');
+          activeCat = slug;
+          searchEl.value = '';
+          if (clearSearchEl) clearSearchEl.style.display = 'none';
+          catsEl.querySelectorAll('.ws-pill').forEach((p) => p.classList.toggle('active', p.getAttribute('data-cat') === slug));
+          sugBoxEl.classList.remove('open');
+          renderGrid();
+        });
+      });
+    }
+
+    function handleSearchInput() {
+      if (clearSearchEl) {
+        clearSearchEl.style.display = searchEl.value.trim() ? 'block' : 'none';
+      }
+      renderSuggestions();
+      renderGrid();
+    }
+
+    if (clearSearchEl) {
+      clearSearchEl.addEventListener('click', () => {
+        searchEl.value = '';
+        handleSearchInput();
+        searchEl.focus();
+      });
+    }
+
+    searchEl.addEventListener('focus', renderSuggestions);
+    document.addEventListener('click', (e) => {
+      if (searchWrapEl && !searchWrapEl.contains(e.target) && sugBoxEl) {
+        sugBoxEl.classList.remove('open');
+      }
+    });
 
     function renderCategories() {
       const pills = [`<button type="button" class="ws-pill active" data-cat="all">All (10)</button>`]
@@ -334,7 +507,7 @@
       `).join('');
     }
 
-    searchEl.addEventListener('input', renderGrid);
+    searchEl.addEventListener('input', handleSearchInput);
     renderCategories();
     renderGrid();
   </script>

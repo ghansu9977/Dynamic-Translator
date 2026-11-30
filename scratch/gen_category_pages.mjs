@@ -111,6 +111,43 @@ for (const cat of WEBSITE_CATEGORIES) {
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css?v=3.6">
   <link rel="stylesheet" href="../assets/css/responsive.css?v=3.6">
+  <style>
+    .ws-tag-chip {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.38rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      white-space: normal;
+      word-break: break-word;
+      max-width: 100%;
+      line-height: 1.35;
+    }
+    .ws-mobile-nav-strip {
+      display: none;
+      gap: 0.5rem;
+      padding: 0.55rem 1rem;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .ws-mobile-nav-strip::-webkit-scrollbar { display: none; }
+    .ws-mobile-nav-strip a {
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+    @media (max-width: 992px) { .ws-mobile-nav-strip { display: flex; } }
+    @media (max-width: 600px) { .glass-card { padding: 1.25rem !important; } }
+  </style>
 
   <script type="application/ld+json">
   {
@@ -168,6 +205,11 @@ for (const cat of WEBSITE_CATEGORIES) {
       </div>
     </div>
   </header>
+  <nav class="ws-mobile-nav-strip" aria-label="Mobile Navigation">
+    <a href="../index.html">🏠 Home</a>
+    <a href="/website-templates/index.html">🌐 Templates</a>
+    <a href="/tools/website-demo-builder.html">🎨 Live Studio</a>
+  </nav>
 
   <main class="container" style="padding-top:1.5rem; padding-bottom:3rem;">
     <nav class="tool-breadcrumb" aria-label="Breadcrumb">
@@ -188,7 +230,7 @@ for (const cat of WEBSITE_CATEGORIES) {
 
     <section style="margin-bottom:2.25rem;">
       <h2 style="font-size:1.4rem; margin-bottom:1rem;">Available Templates for ${escapeHtml(cat.name)}</h2>
-      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:1.25rem;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap:1.25rem;">
         ${tpls.map((t) => `
           <article class="glass-card" style="overflow:hidden; padding:0; display:flex; flex-direction:column;">
             <img src="${escapeHtml(t.thumbnail)}" alt="${escapeHtml(t.name)}" style="width:100%; height:190px; object-fit:cover; display:block;">
@@ -216,14 +258,14 @@ for (const cat of WEBSITE_CATEGORIES) {
     <section style="margin-bottom:2rem;">
       <h2 style="font-size:1.15rem; margin-bottom:0.7rem;">Popular Searches for ${escapeHtml(cat.shortName)} Websites</h2>
       <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
-        ${longTails.map((kw) => `<span class="cat-pill">${escapeHtml(kw)}</span>`).join('')}
+        ${longTails.map((kw) => `<span class="ws-tag-chip">${escapeHtml(kw)}</span>`).join('')}
       </div>
     </section>
 
     <section>
       <h2 style="font-size:1.25rem; margin-bottom:0.85rem;">Explore Other Business Categories</h2>
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-        ${otherCats.map((c) => `<a href="${escapeHtml(c.slug)}.html" class="cat-pill" style="text-decoration:none;">${escapeHtml(c.icon)} ${escapeHtml(c.shortName)}</a>`).join('')}
+        ${otherCats.map((c) => `<a href="/website-templates/${escapeHtml(c.slug)}.html" class="ws-tag-chip" style="text-decoration:none;">${escapeHtml(c.icon)} ${escapeHtml(c.shortName)}</a>`).join('')}
       </div>
     </section>
   </main>

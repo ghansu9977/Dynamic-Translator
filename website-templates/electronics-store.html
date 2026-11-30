@@ -21,6 +21,43 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css?v=3.6">
   <link rel="stylesheet" href="../assets/css/responsive.css?v=3.6">
+  <style>
+    .ws-tag-chip {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.38rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      white-space: normal;
+      word-break: break-word;
+      max-width: 100%;
+      line-height: 1.35;
+    }
+    .ws-mobile-nav-strip {
+      display: none;
+      gap: 0.5rem;
+      padding: 0.55rem 1rem;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .ws-mobile-nav-strip::-webkit-scrollbar { display: none; }
+    .ws-mobile-nav-strip a {
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+    @media (max-width: 992px) { .ws-mobile-nav-strip { display: flex; } }
+    @media (max-width: 600px) { .glass-card { padding: 1.25rem !important; } }
+  </style>
 
   <script type="application/ld+json">
   {
@@ -78,6 +115,11 @@
       </div>
     </div>
   </header>
+  <nav class="ws-mobile-nav-strip" aria-label="Mobile Navigation">
+    <a href="../index.html">🏠 Home</a>
+    <a href="/website-templates/index.html">🌐 Templates</a>
+    <a href="/tools/website-demo-builder.html">🎨 Live Studio</a>
+  </nav>
 
   <main class="container" style="padding-top:1.5rem; padding-bottom:3rem;">
     <nav class="tool-breadcrumb" aria-label="Breadcrumb">
@@ -98,7 +140,7 @@
 
     <section style="margin-bottom:2.25rem;">
       <h2 style="font-size:1.4rem; margin-bottom:1rem;">Available Templates for Mobile &amp; Electronics Store</h2>
-      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:1.25rem;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap:1.25rem;">
         
           <article class="glass-card" style="overflow:hidden; padding:0; display:flex; flex-direction:column;">
             <img src="../website-studio/assets/thumbs/electronics-tech-01.svg" alt="TechZone Mobiles &amp; Electronics" style="width:100%; height:190px; object-fit:cover; display:block;">
@@ -126,14 +168,14 @@
     <section style="margin-bottom:2rem;">
       <h2 style="font-size:1.15rem; margin-bottom:0.7rem;">Popular Searches for Mobile &amp; Electronics Websites</h2>
       <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
-        <span class="cat-pill">mobile and electronics store website template free</span><span class="cat-pill">smartphone repair and accessories shop website demo</span><span class="cat-pill">electronics showroom website html css template free</span><span class="cat-pill">mobile shop website maker with exchange enquiry</span>
+        <span class="ws-tag-chip">mobile and electronics store website template free</span><span class="ws-tag-chip">smartphone repair and accessories shop website demo</span><span class="ws-tag-chip">electronics showroom website html css template free</span><span class="ws-tag-chip">mobile shop website maker with exchange enquiry</span>
       </div>
     </section>
 
     <section>
       <h2 style="font-size:1.25rem; margin-bottom:0.85rem;">Explore Other Business Categories</h2>
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-        <a href="medical-store.html" class="cat-pill" style="text-decoration:none;">💊 Medical Store</a><a href="pharmaceutical-company.html" class="cat-pill" style="text-decoration:none;">🧬 Pharma Company</a><a href="hardware-store.html" class="cat-pill" style="text-decoration:none;">🛠️ Hardware Store</a><a href="electrical-shop.html" class="cat-pill" style="text-decoration:none;">⚡ Electrical Shop</a><a href="general-store.html" class="cat-pill" style="text-decoration:none;">🛒 Kirana / General</a><a href="clothing-store.html" class="cat-pill" style="text-decoration:none;">👕 Clothing Store</a><a href="jewellery-store.html" class="cat-pill" style="text-decoration:none;">💎 Jewellery Store</a><a href="restaurant-cafe.html" class="cat-pill" style="text-decoration:none;">🍽️ Restaurant &amp; Cafe</a><a href="furniture-store.html" class="cat-pill" style="text-decoration:none;">🛋️ Furniture Store</a>
+        <a href="/website-templates/medical-store.html" class="ws-tag-chip" style="text-decoration:none;">💊 Medical Store</a><a href="/website-templates/pharmaceutical-company.html" class="ws-tag-chip" style="text-decoration:none;">🧬 Pharma Company</a><a href="/website-templates/hardware-store.html" class="ws-tag-chip" style="text-decoration:none;">🛠️ Hardware Store</a><a href="/website-templates/electrical-shop.html" class="ws-tag-chip" style="text-decoration:none;">⚡ Electrical Shop</a><a href="/website-templates/general-store.html" class="ws-tag-chip" style="text-decoration:none;">🛒 Kirana / General</a><a href="/website-templates/clothing-store.html" class="ws-tag-chip" style="text-decoration:none;">👕 Clothing Store</a><a href="/website-templates/jewellery-store.html" class="ws-tag-chip" style="text-decoration:none;">💎 Jewellery Store</a><a href="/website-templates/restaurant-cafe.html" class="ws-tag-chip" style="text-decoration:none;">🍽️ Restaurant &amp; Cafe</a><a href="/website-templates/furniture-store.html" class="ws-tag-chip" style="text-decoration:none;">🛋️ Furniture Store</a>
       </div>
     </section>
   </main>

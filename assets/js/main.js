@@ -201,7 +201,7 @@ function initNavSearchTrigger() {
           searchInput.select();
         }, 300);
       } else {
-        const isSubdir = window.location.pathname.includes('/tools/');
+        const isSubdir = /\/(tools|guides|website-templates)\//.test(window.location.pathname);
         window.location.href = (isSubdir ? '../index.html' : 'index.html') + '#tool-search-input';
       }
     });
@@ -318,12 +318,14 @@ function initToolSearchAndFilters() {
       const title = card.querySelector('.tool-title')?.textContent.toLowerCase() || '';
       const desc = card.querySelector('.tool-desc')?.textContent.toLowerCase() || '';
       const tags = Array.from(card.querySelectorAll('.tag-badge')).map(t => t.textContent.toLowerCase()).join(' ');
+      const extraKeywords = (card.getAttribute('data-keywords') || '').toLowerCase();
 
       const matchesCategory = (activeCategory === 'all') || cardCategory.split(' ').includes(activeCategory);
       const matchesSearch = !activeSearchQuery || 
         title.includes(activeSearchQuery) || 
         desc.includes(activeSearchQuery) || 
-        tags.includes(activeSearchQuery);
+        tags.includes(activeSearchQuery) ||
+        extraKeywords.includes(activeSearchQuery);
 
       if (matchesCategory && matchesSearch) {
         card.style.display = 'flex';
@@ -339,17 +341,74 @@ function initToolSearchAndFilters() {
     }
   }
 
-  // Live search input
+  // Live search input + Instant Results Dropdown right under search bar
+  let searchDropdown = null;
+  if (searchInput && searchInput.parentElement) {
+    const wrap = searchInput.parentElement;
+    if (getComputedStyle(wrap).position === 'static') {
+      wrap.style.position = 'relative';
+    }
+    searchDropdown = document.createElement('div');
+    searchDropdown.id = 'tool-search-dropdown';
+    searchDropdown.style.cssText = 'display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--bg-card,#131c31);border:1px solid var(--border,rgba(255,255,255,0.12));border-radius:14px;box-shadow:0 16px 36px rgba(0,0,0,0.45);z-index:80;max-height:340px;overflow-y:auto;padding:0.45rem;text-align:left;';
+    wrap.appendChild(searchDropdown);
+  }
+
+  function renderHomeSearchDropdown() {
+    if (!searchDropdown || !searchInput) return;
+    const q = searchInput.value.toLowerCase().trim();
+    const matches = [];
+    toolCards.forEach((card) => {
+      const titleEl = card.querySelector('.tool-title');
+      const linkEl = card.querySelector('a.tool-card-btn');
+      const badgeEl = card.querySelector('.tool-cat-badge');
+      if (!titleEl || !linkEl) return;
+      const title = titleEl.textContent.trim();
+      const desc = card.querySelector('.tool-desc')?.textContent.toLowerCase() || '';
+      const tags = Array.from(card.querySelectorAll('.tag-badge')).map(t => t.textContent.toLowerCase()).join(' ');
+      const extra = (card.getAttribute('data-keywords') || '').toLowerCase();
+      const hay = `${title.toLowerCase()} ${desc} ${tags} ${extra}`;
+      if (!q || hay.includes(q)) {
+        matches.push({
+          title,
+          href: linkEl.getAttribute('href'),
+          badge: badgeEl ? badgeEl.textContent.trim() : 'Tool'
+        });
+      }
+    });
+
+    const top = matches.slice(0, 8);
+    if (!top.length) {
+      searchDropdown.innerHTML = `<div style="padding:0.65rem 0.85rem;font-size:0.86rem;color:var(--text-muted,#94a3b8);">No tool found for "${q.replace(/[<>"&]/g, '')}". Try: Photo, PDF, Website, Salary, Resume.</div>`;
+    } else {
+      const header = !q ? '<div style="padding:0.35rem 0.75rem;font-size:0.72rem;font-weight:700;text-transform:uppercase;color:var(--text-dim,#64748b);">Popular Tools & Suggestions</div>' : '';
+      searchDropdown.innerHTML = header + top.map((m) => `
+        <a href="${m.href}" style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.55rem 0.8rem;border-radius:9px;text-decoration:none;color:var(--text-main,#f8fafc);font-size:0.88rem;font-weight:600;" onmouseover="this.style.background='rgba(37,99,235,0.16)'" onmouseout="this.style.background='transparent'">
+          <span>${m.title}</span>
+          <span style="font-size:0.74rem;color:var(--text-muted,#94a3b8);white-space:nowrap;">${m.badge} →</span>
+        </a>
+      `).join('');
+    }
+    searchDropdown.style.display = 'block';
+  }
+
   if (clearSearchBtn) {
     clearSearchBtn.style.display = 'none';
   }
 
   if (searchInput && toolCards.length > 0) {
+    searchInput.addEventListener('focus', renderHomeSearchDropdown);
+    document.addEventListener('click', (e) => {
+      if (searchDropdown && !searchInput.parentElement.contains(e.target)) {
+        searchDropdown.style.display = 'none';
+      }
+    });
     searchInput.addEventListener('input', (e) => {
       activeSearchQuery = e.target.value.toLowerCase().trim();
       if (clearSearchBtn) {
         clearSearchBtn.style.display = activeSearchQuery.length > 0 ? 'flex' : 'none';
       }
+      renderHomeSearchDropdown();
       applyFilter();
     });
 
@@ -360,6 +419,7 @@ function initToolSearchAndFilters() {
         activeSearchQuery = '';
         clearSearchBtn.style.display = 'none';
         searchInput.focus();
+        renderHomeSearchDropdown();
         applyFilter();
       });
     }

@@ -34,10 +34,16 @@ function getStyles(config) {
     .med-brand {
       display: flex;
       align-items: center;
-      gap: 0.7rem;
+      gap: 0.65rem;
       font-weight: 800;
-      font-size: 1.15rem;
+      font-size: clamp(0.95rem, 3.2vw, 1.15rem);
       color: var(--ws-secondary);
+      min-width: 0;
+      flex: 1;
+    }
+    .med-brand span:last-child {
+      overflow-wrap: anywhere;
+      line-height: 1.2;
     }
     .med-brand-mark {
       width: 38px;
@@ -227,6 +233,8 @@ function getStyles(config) {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
     .med-prod-img {
       width: 100%;
