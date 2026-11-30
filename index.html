@@ -47,6 +47,7 @@
   <link rel="stylesheet" href="assets/css/style.css?v=3.6">
   <link rel="stylesheet" href="assets/css/responsive.css?v=3.6">
   <link rel="stylesheet" href="assets/css/hero-animated.css?v=1.0">
+  <link rel="stylesheet" href="assets/css/blender-3d.css?v=1.0">
   <link rel="stylesheet" href="assets/css/mobile-app.css?v=1.0">
 
   <!-- Optimized Non-Blocking Fonts -->
@@ -655,116 +656,135 @@
         </div>
       </div>
 
-      <!-- Right Column: Interactive Animated Tools Ecosystem -->
-      <div class="hero-right-col" aria-hidden="true">
-        <!-- Desktop Orbital Canvas View -->
-        <div class="orbital-stage desktop-only-orbital">
-          <!-- Concentric Orbital Paths -->
-          <div class="orbit-ring orbit-ring-outer">
-            <div class="orbit-particle"></div>
+      <!-- Right Column: Blender 3D Isometric Platform & Tactile Claymorphic System -->
+      <div class="hero-right-col" id="blender-interactive-stage" aria-hidden="true">
+        <div class="blender-viewport">
+          <!-- 3D Isometric World Space -->
+          <div class="blender-isometric-world" id="blender-world">
+            <!-- 3D Pedestal & Ground Occlusion Shadows -->
+            <div class="blender-pedestal"></div>
+            <div class="blender-grid-rings"></div>
+
+            <!-- Central 3D Beveled Cube Monolith -->
+            <div class="blender-center-pillar">
+              <div class="blender-cube-face face-depth"></div>
+              <div class="blender-cube-face face-top">
+                <span class="blender-cube-letter">R</span>
+                <span class="blender-cube-brand">RozgarTools</span>
+              </div>
+            </div>
+
+            <!-- 3D Isometric Tool 1: PDF to JPG (Top Left) -->
+            <a href="tools/pdf-to-jpg.html" class="blender-3d-card iso-pos-1" title="PDF to JPG Converter">
+              <div class="blender-slab-depth"></div>
+              <div class="blender-slab">
+                <div class="blender-icon-emboss red">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="9" y1="15" x2="15" y2="15"></line>
+                  </svg>
+                </div>
+                <div class="blender-tile-text">
+                  <span class="blender-tile-title">PDF Converter</span>
+                  <span class="blender-tile-desc">PDF → JPG</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 3D Isometric Tool 2: Photo Resizer (Top Right) -->
+            <a href="tools/govt-photo-resizer.html" class="blender-3d-card iso-pos-2" title="Sarkari Photo Resizer">
+              <div class="blender-slab-depth"></div>
+              <div class="blender-slab">
+                <div class="blender-icon-emboss purple">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="4 2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                  </svg>
+                </div>
+                <div class="blender-tile-text">
+                  <span class="blender-tile-title">Photo Resizer</span>
+                  <span class="blender-tile-desc">20KB – 50KB</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 3D Isometric Tool 3: SIP Calculator (Mid Left) -->
+            <a href="tools/sip-calculator.html" class="blender-3d-card iso-pos-3" title="SIP & Compounding Calculator">
+              <div class="blender-slab-depth"></div>
+              <div class="blender-slab">
+                <div class="blender-icon-emboss emerald">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                  </svg>
+                </div>
+                <div class="blender-tile-text">
+                  <span class="blender-tile-title">SIP Calculator</span>
+                  <span class="blender-tile-desc">Plan Growth</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 3D Isometric Tool 4: AI Translator (Mid Right) -->
+            <a href="tools/dynamic-translator.html" class="blender-3d-card iso-pos-4" title="AI Language Translator">
+              <div class="blender-slab-depth"></div>
+              <div class="blender-slab">
+                <div class="blender-icon-emboss amber">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 8l6 6"></path>
+                    <path d="M4 14l6-6 2-3"></path>
+                    <path d="M2 5h12"></path>
+                    <path d="M7 2h1"></path>
+                    <path d="M22 22l-5-10-5 10"></path>
+                    <path d="M14 18h6"></path>
+                  </svg>
+                </div>
+                <div class="blender-tile-text">
+                  <span class="blender-tile-title">AI Translator</span>
+                  <span class="blender-tile-desc">Hindi ↔ English</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 3D Isometric Tool 5: Govt Form Validator (Bottom Left) -->
+            <a href="tools/govt-form-document-validator.html" class="blender-3d-card iso-pos-5" title="Govt Form Document Validator">
+              <div class="blender-slab-depth"></div>
+              <div class="blender-slab">
+                <div class="blender-icon-emboss blue">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <polyline points="9 12 11 14 15 10"></polyline>
+                  </svg>
+                </div>
+                <div class="blender-tile-text">
+                  <span class="blender-tile-title">Govt. Forms</span>
+                  <span class="blender-tile-desc">Exam Ready</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 3D Isometric Tool 6: Passport Maker (Bottom Right) -->
+            <a href="tools/passport-photo-sheet-maker.html" class="blender-3d-card iso-pos-6" title="Passport Photo Sheet Maker">
+              <div class="blender-slab-depth"></div>
+              <div class="blender-slab">
+                <div class="blender-icon-emboss indigo">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                  </svg>
+                </div>
+                <div class="blender-tile-text">
+                  <span class="blender-tile-title">Passport Maker</span>
+                  <span class="blender-tile-desc">Printable Sheet</span>
+                </div>
+              </div>
+            </a>
           </div>
-          <div class="orbit-ring orbit-ring-inner">
-            <div class="orbit-particle"></div>
-          </div>
-
-          <!-- Central Hub: RozgarTools Logo -->
-          <div class="central-logo-card" title="RozgarTools Hub">
-            <span class="central-logo-letter">R</span>
-            <span class="central-logo-sub">ROZGAR TOOLS</span>
-          </div>
-
-          <!-- Satellite Tool Card 1: PDF Converter (Top Left) -->
-          <a href="tools/pdf-to-jpg.html" class="orbital-card card-pos-1" title="PDF to JPG Converter">
-            <div class="orbital-icon-box red">
-              <svg class="anim-pdf-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="9" y1="15" x2="15" y2="15"></line>
-              </svg>
-            </div>
-            <div class="orbital-info">
-              <span class="orbital-title">PDF Converter</span>
-              <span class="orbital-desc">PDF → JPG</span>
-            </div>
-          </a>
-
-          <!-- Satellite Tool Card 2: Photo Resizer (Top Right) -->
-          <a href="tools/govt-photo-resizer.html" class="orbital-card card-pos-2" title="Sarkari Photo Resizer">
-            <div class="orbital-icon-box purple">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect class="anim-resizer-rect" x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="4 2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-            </div>
-            <div class="orbital-info">
-              <span class="orbital-title">Photo Resizer</span>
-              <span class="orbital-desc">20KB – 50KB</span>
-            </div>
-          </a>
-
-          <!-- Satellite Tool Card 3: SIP / Finance Calculator (Mid Left) -->
-          <a href="tools/sip-calculator.html" class="orbital-card card-pos-3" title="SIP & Compounding Calculator">
-            <div class="orbital-icon-box emerald">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line class="anim-bar-1" x1="18" y1="20" x2="18" y2="10"></line>
-                <line class="anim-bar-2" x1="12" y1="20" x2="12" y2="4"></line>
-                <line class="anim-bar-3" x1="6" y1="20" x2="6" y2="14"></line>
-              </svg>
-            </div>
-            <div class="orbital-info">
-              <span class="orbital-title">SIP Calculator</span>
-              <span class="orbital-desc">Plan your growth</span>
-            </div>
-          </a>
-
-          <!-- Satellite Tool Card 4: AI Translator (Mid Right) -->
-          <a href="tools/dynamic-translator.html" class="orbital-card card-pos-4" title="AI Language Translator">
-            <div class="orbital-icon-box amber">
-              <svg class="anim-trans-char" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 8l6 6"></path>
-                <path d="M4 14l6-6 2-3"></path>
-                <path d="M2 5h12"></path>
-                <path d="M7 2h1"></path>
-                <path d="M22 22l-5-10-5 10"></path>
-                <path d="M14 18h6"></path>
-              </svg>
-            </div>
-            <div class="orbital-info">
-              <span class="orbital-title">AI Translator</span>
-              <span class="orbital-desc">Hindi ↔ English</span>
-            </div>
-          </a>
-
-          <!-- Satellite Tool Card 5: Govt Exam Forms & Validator (Bottom Left) -->
-          <a href="tools/govt-form-document-validator.html" class="orbital-card card-pos-5" title="Govt Form Document Validator">
-            <div class="orbital-icon-box blue">
-              <svg class="anim-gov-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                <polyline points="9 12 11 14 15 10"></polyline>
-              </svg>
-            </div>
-            <div class="orbital-info">
-              <span class="orbital-title">Govt. Forms</span>
-              <span class="orbital-desc">Exam ready</span>
-            </div>
-          </a>
-
-          <!-- Satellite Tool Card 6: Passport Photo & Image Suite (Bottom Right) -->
-          <a href="tools/passport-photo-sheet-maker.html" class="orbital-card card-pos-6" title="Passport Photo Sheet Maker">
-            <div class="orbital-icon-box indigo">
-              <svg class="anim-grid-cell" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="7" height="7"></rect>
-                <rect x="14" y="3" width="7" height="7"></rect>
-                <rect x="14" y="14" width="7" height="7"></rect>
-                <rect x="3" y="14" width="7" height="7"></rect>
-              </svg>
-            </div>
-            <div class="orbital-info">
-              <span class="orbital-title">Passport Maker</span>
-              <span class="orbital-desc">Printable 4x6 Sheet</span>
-            </div>
-          </a>
         </div>
 
         <!-- Mobile App-Like Interactive Quick Grid (Vibrant, Zero Blur, Native Feel) -->
