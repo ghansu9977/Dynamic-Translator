@@ -1,21 +1,23 @@
 /* ==========================================================================
    ROZGARTOOLS — NATIVE MOBILE APP UI EXPERIENCE (Dark & Light Mode)
-   Exactly matches the premium mobile app mockup reference.
-   Features:
-   - Floating Bottom Navigation Bar (Home, All Tools, Guides, Studio, More)
-   - App-Like Pill-shaped Search Bar
-   - 2-Column Compact Category Pills (All Tools, Govt & Rozgar, PDF, etc.)
-   - Quick Exams horizontal pills
-   - 3-Column Glassmorphic Tool Tiles (PDF Tools, AI Translator, Photo Resizer, etc.)
-   - Centered Orbital Hub with dynamic neon light rays
+   Exactly matches the reference mobile app bottom nav & layout.
    ========================================================================== */
 
-/* Only active on Mobile / Tablet Screens (<= 768px) */
+/* --------------------------------------------------------------------------
+   0. DESKTOP SAFETY: Completely hide mobile bottom app bar on Desktop (> 768px)
+   -------------------------------------------------------------------------- */
+.mobile-bottom-app-bar {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   MOBILE ONLY (<= 768px): Exact App UI matching Reference Screenshot
+   -------------------------------------------------------------------------- */
 @media (max-width: 768px) {
 
-  /* Body Padding for Floating Bottom Nav */
+  /* Body Padding for Floating Pill Bottom Nav */
   body {
-    padding-bottom: 78px !important;
+    padding-bottom: 84px !important;
   }
 
   /* 1. Header Polish */
@@ -87,12 +89,11 @@
     transform: translateY(-50%) !important;
   }
 
-  /* Hide redundant trust badges on mobile to keep it sleek */
   .hero-trust-badges {
     display: none !important;
   }
 
-  /* 3. Mobile Orbital Interactive Hub (Exactly like Screenshot) */
+  /* 3. Mobile Orbital Interactive Hub */
   .hero-right-col {
     display: flex !important;
     align-items: center !important;
@@ -116,7 +117,6 @@
     display: none !important;
   }
 
-  /* Scale Orbital Rings for Mobile */
   .orbit-ring-outer {
     width: 280px !important;
     height: 280px !important;
@@ -127,7 +127,6 @@
     height: 180px !important;
   }
 
-  /* Center Hub Logo */
   .central-logo-card {
     width: 76px !important;
     height: 76px !important;
@@ -143,7 +142,6 @@
     letter-spacing: 0.08em !important;
   }
 
-  /* Orbital Floating Satellite Cards on Mobile */
   .orbital-card {
     padding: 0.38rem 0.55rem !important;
     max-width: 110px !important;
@@ -171,7 +169,6 @@
     font-size: 0.58rem !important;
   }
 
-  /* Precise positions matching the screenshot */
   .card-pos-1 { top: 6px !important; left: 14px !important; }
   .card-pos-2 { top: 6px !important; right: 14px !important; }
   .card-pos-3 { top: 115px !important; left: -14px !important; }
@@ -294,24 +291,24 @@
     border-radius: 8px !important;
   }
 
-  /* 6. Floating App Bottom Navigation Bar (Permanent, Fixed, iOS Safe Area) */
+  /* 6. EXACT FLOATING PILL BOTTOM NAVIGATION (Matching User Screenshot) */
   .mobile-bottom-app-bar {
     position: fixed !important;
-    bottom: 0 !important;
-    left: 0 !important;
-    width: 100% !important;
-    height: 64px !important;
-    height: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
-    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
-    background: var(--bg-card) !important;
-    border-top: 1px solid var(--border) !important;
-    backdrop-filter: blur(20px) !important;
-    -webkit-backdrop-filter: blur(20px) !important;
+    bottom: 12px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: calc(100% - 24px) !important;
+    max-width: 440px !important;
+    height: 60px !important;
+    background: #ffffff !important;
+    border-radius: 9999px !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16), 0 2px 8px rgba(0, 0, 0, 0.08) !important;
     display: flex !important;
     align-items: center !important;
     justify-content: space-around !important;
     z-index: 999999 !important;
-    box-shadow: 0 -4px 25px rgba(0, 0, 0, 0.3) !important;
+    padding: 0 0.5rem !important;
   }
 
   .bottom-nav-item {
@@ -320,48 +317,88 @@
     align-items: center !important;
     justify-content: center !important;
     text-decoration: none !important;
-    color: var(--text-dim) !important;
-    font-size: 0.7rem !important;
+    color: #64748b !important;
+    font-size: 0.68rem !important;
     font-weight: 600 !important;
     gap: 0.2rem !important;
-    padding: 0.3rem 0.6rem !important;
-    border-radius: 10px !important;
+    padding: 0.25rem 0.5rem !important;
     background: transparent !important;
     border: none !important;
     cursor: pointer !important;
     transition: all 0.2s ease !important;
     -webkit-tap-highlight-color: transparent !important;
+    flex: 1 !important;
   }
 
   .bottom-nav-item svg {
-    width: 22px !important;
-    height: 22px !important;
+    width: 20px !important;
+    height: 20px !important;
+    stroke: currentColor !important;
     stroke-width: 2.2 !important;
-    transition: transform 0.2s ease !important;
   }
 
-  .bottom-nav-item:active svg {
-    transform: scale(0.9) !important;
-  }
-
-  .bottom-nav-item.active,
-  .bottom-nav-item:active {
-    color: var(--primary) !important;
+  .bottom-nav-item.active {
+    color: #2563eb !important;
   }
 
   .bottom-nav-item.active svg {
-    stroke: var(--primary) !important;
+    stroke: #2563eb !important;
+    fill: rgba(37, 99, 235, 0.1) !important;
+  }
+
+  /* Elevated Circular Center '+' Action Button (Exact Match) */
+  .bottom-nav-center-action {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 50% !important;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45) !important;
+    cursor: pointer !important;
+    margin: 0 0.25rem !important;
+    flex-shrink: 0 !important;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+
+  .bottom-nav-center-action:active {
+    transform: scale(0.92) !important;
+  }
+
+  .bottom-nav-center-action svg {
+    width: 24px !important;
+    height: 24px !important;
+    stroke: #ffffff !important;
+    stroke-width: 2.6 !important;
   }
 }
 
 /* --------------------------------------------------------------------------
-   THEME STYLING FOR MOBILE APP (Dark vs Light from Screenshot)
+   DARK THEME ADAPTATION FOR BOTTOM PILL
    -------------------------------------------------------------------------- */
 @media (max-width: 768px) {
-  /* DARK THEME */
   [data-theme="dark"] .mobile-bottom-app-bar {
-    background: rgba(15, 23, 42, 0.92);
-    border-top-color: rgba(255, 255, 255, 0.1);
+    background: rgba(17, 26, 46, 0.94) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5) !important;
+  }
+
+  [data-theme="dark"] .bottom-nav-item {
+    color: #94a3b8 !important;
+  }
+
+  [data-theme="dark"] .bottom-nav-item.active {
+    color: #38bdf8 !important;
+  }
+
+  [data-theme="dark"] .bottom-nav-item.active svg {
+    stroke: #38bdf8 !important;
   }
 
   [data-theme="dark"] .tool-card {
@@ -380,35 +417,5 @@
     background: rgba(19, 28, 49, 0.92);
     border: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-  }
-
-  /* LIGHT THEME (Pristine Frost White & Vibrant Soft Glow) */
-  [data-theme="light"] .mobile-bottom-app-bar {
-    background: rgba(255, 255, 255, 0.94);
-    border-top-color: rgba(15, 23, 42, 0.1);
-  }
-
-  [data-theme="light"] .tool-card {
-    background: #ffffff;
-    border: 1px solid rgba(15, 23, 42, 0.08);
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
-  }
-
-  [data-theme="light"] .cat-pill {
-    background: #ffffff;
-    border: 1px solid rgba(15, 23, 42, 0.1);
-    color: #1e293b;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-  }
-
-  [data-theme="light"] .orbital-card {
-    background: rgba(255, 255, 255, 0.96);
-    border: 1px solid rgba(15, 23, 42, 0.1);
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-  }
-
-  [data-theme="light"] .central-logo-card {
-    background: linear-gradient(145deg, #2563eb, #3b82f6);
-    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
   }
 }

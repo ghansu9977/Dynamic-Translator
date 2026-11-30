@@ -119,80 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackToTop();
   initFaqAccordion();
   initRozgarIntentEngine();
-  initBlender3DParallax();
 });
-
-/* ==========================================================================
-   Blender 3D Interactive Mouse & Gyro Parallax Physics
-   ========================================================================== */
-function initBlender3DParallax() {
-  const stage = document.getElementById('blender-interactive-stage');
-  const world = document.getElementById('blender-world');
-
-  if (!stage || !world) return;
-
-  const baseRotateX = 54;
-  const baseRotateZ = -28;
-  let targetX = 0;
-  let targetY = 0;
-  let currentX = 0;
-  let currentY = 0;
-  let rafId = null;
-
-  function update() {
-    currentX += (targetX - currentX) * 0.08;
-    currentY += (targetY - currentY) * 0.08;
-
-    world.style.transform = `rotateX(${baseRotateX + currentY}deg) rotateZ(${baseRotateZ + currentX}deg) rotateY(${currentX * 0.4}deg)`;
-
-    if (Math.abs(targetX - currentX) > 0.01 || Math.abs(targetY - currentY) > 0.01) {
-      rafId = requestAnimationFrame(update);
-    } else {
-      rafId = null;
-    }
-  }
-
-  function onPointerMove(e) {
-    const rect = stage.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-
-    targetX = x * 18; // Max 18 deg horizontal swivel
-    targetY = -y * 14; // Max 14 deg vertical pitch
-
-    if (!rafId) {
-      rafId = requestAnimationFrame(update);
-    }
-  }
-
-  function onPointerLeave() {
-    targetX = 0;
-    targetY = 0;
-    if (!rafId) {
-      rafId = requestAnimationFrame(update);
-    }
-  }
-
-  stage.addEventListener('mousemove', onPointerMove, { passive: true });
-  stage.addEventListener('mouseleave', onPointerLeave, { passive: true });
-
-  // Mobile Touch Tilt Parallax
-  stage.addEventListener('touchmove', (e) => {
-    if (e.touches.length > 0) {
-      const touch = e.touches[0];
-      const rect = stage.getBoundingClientRect();
-      const x = (touch.clientX - rect.left) / rect.width - 0.5;
-      const y = (touch.clientY - rect.top) / rect.height - 0.5;
-
-      targetX = x * 14;
-      targetY = -y * 10;
-
-      if (!rafId) rafId = requestAnimationFrame(update);
-    }
-  }, { passive: true });
-
-  stage.addEventListener('touchend', onPointerLeave, { passive: true });
-}
 
 /* ==========================================================================
    Theme Toggle (Dark / Light) with LocalStorage & OS Auto-Sync
@@ -358,6 +285,21 @@ function initMobileMenu() {
     bottomMoreBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       openDrawer();
+    });
+  }
+
+  // Floating Center '+' Action Button (Quick Search Focus)
+  const bottomCenterAdd = document.getElementById('bottom-bar-center-add');
+  if (bottomCenterAdd) {
+    bottomCenterAdd.addEventListener('click', (e) => {
+      e.preventDefault();
+      const searchInput = document.getElementById('tool-search-input') || document.getElementById('drawer-search-input');
+      if (searchInput) {
+        searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => {
+          searchInput.focus();
+        }, 300);
+      }
     });
   }
 

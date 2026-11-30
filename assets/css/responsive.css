@@ -761,7 +761,8 @@ nav[aria-label="Breadcrumb"] {
 }
 
 @media (min-width: 769px) {
-  .show-mobile-only {
+  .show-mobile-only,
+  .mobile-bottom-app-bar {
     display: none !important;
   }
 }
