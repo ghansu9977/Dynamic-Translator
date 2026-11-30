@@ -1,21 +1,23 @@
 /* ==========================================================================
-   ROZGARTOOLS — PREMIUM 2-COLUMN HERO & ORBITAL ECOSYSTEM ANIMATIONS
-   Production-Tuned: Lightweight SVG animations, Dark/Light mode support,
-   Reduced-motion compliant, 60fps GPU accelerated transforms.
+   ROZGARTOOLS — PREMIUM 2-COLUMN HERO & SITE-WIDE INTERACTIVE ANIMATIONS
+   Production-Tuned: Lightweight, 60fps GPU transforms, Zero layout shift,
+   100% Responsive without horizontal overflow, Dark/Light Mode adapt.
    ========================================================================== */
 
-/* Hero Container Grid */
+/* --------------------------------------------------------------------------
+   1. HERO SECTION (2-Column Grid Desktop, Stacked & Centered Mobile)
+   -------------------------------------------------------------------------- */
 .hero-two-col {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1.15fr 0.85fr;
   align-items: center;
-  gap: 3.5rem;
-  padding: 3.5rem 0 2.5rem;
+  gap: 2.5rem;
+  padding: 3rem 0 2rem;
   position: relative;
-  min-height: 540px;
+  width: 100%;
+  max-width: 100%;
 }
 
-/* Left Column Content */
 .hero-left-col {
   text-align: left;
   display: flex;
@@ -25,16 +27,52 @@
 }
 
 .hero-status-pill-wrap {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.15rem;
+}
+
+.hero-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.38rem 0.95rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+.hero-status-pill:hover {
+  border-color: rgba(37, 99, 235, 0.4);
+  transform: translateY(-1px);
+}
+
+.hero-status-pill .pulse-beacon {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: beaconPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  flex-shrink: 0;
+}
+
+@keyframes beaconPulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 }
 
 .hero-main-title {
-  font-size: clamp(2.35rem, 4.2vw, 3.4rem);
+  font-size: clamp(2.2rem, 4vw, 3.25rem);
   font-weight: 850;
-  line-height: 1.15;
+  line-height: 1.18;
   letter-spacing: -0.035em;
   color: var(--text-main);
-  margin-bottom: 1.15rem;
+  margin-bottom: 1rem;
 }
 
 .hero-main-title .gradient-text-hero {
@@ -45,30 +83,28 @@
 }
 
 .hero-lead-desc {
-  font-size: 1.08rem;
+  font-size: 1.05rem;
   color: var(--text-muted);
   line-height: 1.6;
   max-width: 540px;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.5rem;
 }
 
-/* Search Bar in Left Col */
 .hero-left-col .search-wrapper {
   width: 100%;
   max-width: 520px;
   margin: 0 0 1.25rem 0;
 }
 
-/* Privacy & Trust Checklist */
+/* Trust Badges */
 .hero-trust-badges {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1.4rem;
+  gap: 1.35rem;
   font-size: 0.86rem;
   font-weight: 600;
   color: var(--text-muted);
-  margin-bottom: 0.5rem;
 }
 
 .trust-badge-item {
@@ -82,42 +118,48 @@
   flex-shrink: 0;
 }
 
-/* Right Column - Orbital Interactive Ecosystem */
+/* --------------------------------------------------------------------------
+   2. ORBITAL STAGE (Responsive & Overflow-Free)
+   -------------------------------------------------------------------------- */
 .hero-right-col {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 520px;
+  width: 100%;
+  max-width: 100%;
   user-select: none;
+  min-height: 440px;
+  overflow: visible;
 }
 
 .orbital-stage {
   position: relative;
-  width: 480px;
-  height: 480px;
+  width: 440px;
+  height: 440px;
   display: flex;
   align-items: center;
   justify-content: center;
+  max-width: 100%;
 }
 
 /* Central Hub Logo Card */
 .central-logo-card {
   position: absolute;
   z-index: 10;
-  width: 110px;
-  height: 110px;
+  width: 104px;
+  height: 104px;
   background: linear-gradient(145deg, #1d4ed8, #2563eb);
-  border-radius: 26px;
+  border-radius: 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   color: #ffffff;
-  box-shadow: 0 16px 36px rgba(37, 99, 235, 0.45), 0 0 35px rgba(37, 99, 235, 0.25);
-  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 14px 32px rgba(37, 99, 235, 0.45), 0 0 25px rgba(37, 99, 235, 0.25);
+  border: 2px solid rgba(255, 255, 255, 0.22);
   animation: centralGlowPulse 4s ease-in-out infinite;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .central-logo-card:hover {
@@ -125,7 +167,7 @@
 }
 
 .central-logo-letter {
-  font-size: 2.6rem;
+  font-size: 2.5rem;
   font-weight: 900;
   line-height: 1;
   letter-spacing: -0.05em;
@@ -133,7 +175,7 @@
 }
 
 .central-logo-sub {
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -149,64 +191,63 @@
 }
 
 .orbit-ring-inner {
-  width: 270px;
-  height: 270px;
-  border: 1.5px dashed rgba(56, 189, 248, 0.22);
-  animation: orbitSpinClockwise 45s linear infinite;
+  width: 250px;
+  height: 250px;
+  border: 1.5px dashed rgba(56, 189, 248, 0.25);
+  animation: orbitSpinClockwise 40s linear infinite;
 }
 
 .orbit-ring-outer {
-  width: 440px;
-  height: 440px;
-  border: 1.5px solid rgba(37, 99, 235, 0.16);
-  animation: orbitSpinCounterClockwise 65s linear infinite;
+  width: 410px;
+  height: 410px;
+  border: 1.5px solid rgba(37, 99, 235, 0.18);
+  animation: orbitSpinCounterClockwise 55s linear infinite;
 }
 
-/* Glowing Particle on Orbit Ring */
 .orbit-particle {
   position: absolute;
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: #38bdf8;
-  box-shadow: 0 0 10px #38bdf8, 0 0 18px #38bdf8;
-  top: -3.5px;
+  box-shadow: 0 0 8px #38bdf8, 0 0 14px #38bdf8;
+  top: -3px;
   left: 50%;
   transform: translateX(-50%);
 }
 
-/* Orbital Tool Cards (Floating Satellites) */
+/* Orbital Tool Cards (Satellites) */
 .orbital-card {
   position: absolute;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.65rem 0.95rem;
+  gap: 0.65rem;
+  padding: 0.55rem 0.85rem;
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 14px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), var(--shadow-sm);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
   text-decoration: none;
   color: var(--text-main);
   z-index: 5;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  max-width: 190px;
+  max-width: 175px;
+  will-change: transform;
 }
 
 .orbital-card:hover {
-  transform: translateY(-4px) scale(1.04) !important;
+  transform: translateY(-4px) scale(1.05) !important;
   border-color: var(--primary);
-  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.3), var(--shadow-glow);
+  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.35);
   z-index: 15;
 }
 
-/* Orbital Card Icon Box */
 .orbital-icon-box {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -215,46 +256,16 @@
 }
 
 .orbital-card:hover .orbital-icon-box {
-  transform: scale(1.08);
+  transform: scale(1.1);
 }
 
-.orbital-icon-box.red {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
-  border: 1px solid rgba(239, 68, 68, 0.25);
-}
+.orbital-icon-box.red { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.25); }
+.orbital-icon-box.purple { background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.25); }
+.orbital-icon-box.emerald { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.25); }
+.orbital-icon-box.amber { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.25); }
+.orbital-icon-box.blue { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.25); }
+.orbital-icon-box.indigo { background: rgba(99, 102, 241, 0.15); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.25); }
 
-.orbital-icon-box.purple {
-  background: rgba(168, 85, 247, 0.15);
-  color: #c084fc;
-  border: 1px solid rgba(168, 85, 247, 0.25);
-}
-
-.orbital-icon-box.emerald {
-  background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.25);
-}
-
-.orbital-icon-box.amber {
-  background: rgba(245, 158, 11, 0.15);
-  color: #fbbf24;
-  border: 1px solid rgba(245, 158, 11, 0.25);
-}
-
-.orbital-icon-box.blue {
-  background: rgba(59, 130, 246, 0.15);
-  color: #60a5fa;
-  border: 1px solid rgba(59, 130, 246, 0.25);
-}
-
-.orbital-icon-box.indigo {
-  background: rgba(99, 102, 241, 0.15);
-  color: #818cf8;
-  border: 1px solid rgba(99, 102, 241, 0.25);
-}
-
-/* Card Content Details */
 .orbital-info {
   display: flex;
   flex-direction: column;
@@ -262,7 +273,7 @@
 }
 
 .orbital-title {
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: var(--text-main);
   white-space: nowrap;
@@ -270,209 +281,172 @@
 }
 
 .orbital-desc {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--text-muted);
   white-space: nowrap;
-  margin-top: 2px;
+  margin-top: 1px;
 }
 
-/* Specific Card Positioning on Orbits (Hexagonal Cluster) */
+/* Card Positions */
+.card-pos-1 { top: 22px; left: 18px; animation: floatOrbital1 6.2s ease-in-out infinite; }
+.card-pos-2 { top: 25px; right: 18px; animation: floatOrbital2 7s ease-in-out infinite; }
+.card-pos-3 { top: 185px; left: -10px; animation: floatOrbital3 6.8s ease-in-out infinite; }
+.card-pos-4 { top: 185px; right: -10px; animation: floatOrbital4 7.5s ease-in-out infinite; }
+.card-pos-5 { bottom: 25px; left: 22px; animation: floatOrbital5 6.5s ease-in-out infinite; }
+.card-pos-6 { bottom: 22px; right: 18px; animation: floatOrbital6 7.2s ease-in-out infinite; }
 
-/* 1. PDF Converter - Top Left */
-.card-pos-1 {
-  top: 30px;
-  left: 20px;
-  animation: floatOrbital1 6.2s ease-in-out infinite;
-}
-
-/* 2. Photo Resizer - Top Right */
-.card-pos-2 {
-  top: 35px;
-  right: 15px;
-  animation: floatOrbital2 7s ease-in-out infinite;
-}
-
-/* 3. SIP Calculator - Mid Left */
-.card-pos-3 {
-  top: 205px;
-  left: -20px;
-  animation: floatOrbital3 6.8s ease-in-out infinite;
-}
-
-/* 4. AI Translator - Mid Right */
-.card-pos-4 {
-  top: 205px;
-  right: -20px;
-  animation: floatOrbital4 7.5s ease-in-out infinite;
-}
-
-/* 5. Govt Forms / Validator - Bottom Left */
-.card-pos-5 {
-  bottom: 40px;
-  left: 25px;
-  animation: floatOrbital5 6.5s ease-in-out infinite;
-}
-
-/* 6. Image & Sheet Tools - Bottom Right */
-.card-pos-6 {
-  bottom: 35px;
-  right: 15px;
-  animation: floatOrbital6 7.2s ease-in-out infinite;
-}
-
-/* ==========================================================================
-   LOOPING SVG MICRO-ANIMATIONS
-   Demonstrating real tool features inside icons
-   ========================================================================== */
-
-/* 1. PDF -> JPG Transform Animation */
+/* --------------------------------------------------------------------------
+   3. LOOPING SVG MICRO-ANIMATIONS (Optimized for 60fps)
+   -------------------------------------------------------------------------- */
 @keyframes pdfDocFlip {
   0%, 100% { transform: translateY(0); opacity: 1; }
-  45% { transform: translateY(-2px); opacity: 0.9; }
-  50% { transform: scale(0.92); }
+  50% { transform: translateY(-2px) scale(0.96); opacity: 0.88; }
 }
-.anim-pdf-icon {
-  animation: pdfDocFlip 3.5s ease-in-out infinite;
-}
+.anim-pdf-icon { animation: pdfDocFlip 3.5s ease-in-out infinite; will-change: transform; }
 
-/* 2. Photo Resizer Frame Pulse */
 @keyframes frameResizer {
   0%, 100% { stroke-dashoffset: 0; transform: scale(1); }
-  50% { stroke-dashoffset: 12; transform: scale(0.92); }
+  50% { stroke-dashoffset: 10; transform: scale(0.94); }
 }
-.anim-resizer-rect {
-  animation: frameResizer 3.2s ease-in-out infinite;
-  transform-origin: center;
-}
+.anim-resizer-rect { animation: frameResizer 3.2s ease-in-out infinite; transform-origin: center; }
 
-/* 3. SIP Investment Growth Chart Stems */
 @keyframes chartBarGrow {
   0%, 100% { transform: scaleY(0.4); }
   50% { transform: scaleY(1); }
 }
-.anim-bar-1 {
-  animation: chartBarGrow 2.8s ease-in-out infinite;
-  transform-origin: bottom;
-}
-.anim-bar-2 {
-  animation: chartBarGrow 2.8s ease-in-out infinite 0.4s;
-  transform-origin: bottom;
-}
-.anim-bar-3 {
-  animation: chartBarGrow 2.8s ease-in-out infinite 0.8s;
-  transform-origin: bottom;
-}
+.anim-bar-1 { animation: chartBarGrow 2.6s ease-in-out infinite; transform-origin: bottom; }
+.anim-bar-2 { animation: chartBarGrow 2.6s ease-in-out infinite 0.35s; transform-origin: bottom; }
+.anim-bar-3 { animation: chartBarGrow 2.6s ease-in-out infinite 0.7s; transform-origin: bottom; }
 
-/* 4. AI Translator Text Flip */
 @keyframes transCharCycle {
   0%, 45% { opacity: 1; transform: translateY(0); }
-  50% { opacity: 0; transform: translateY(-4px); }
-  55% { opacity: 0; transform: translateY(4px); }
+  50% { opacity: 0; transform: translateY(-3px); }
+  55% { opacity: 0; transform: translateY(3px); }
   60%, 100% { opacity: 1; transform: translateY(0); }
 }
-.anim-trans-char {
-  animation: transCharCycle 4s ease-in-out infinite;
-}
+.anim-trans-char { animation: transCharCycle 3.8s ease-in-out infinite; }
 
-/* 5. Govt Exam Checkmark Pulse */
 @keyframes badgeCheckPop {
-  0%, 100% { transform: scale(1); stroke-width: 2.2; }
-  50% { transform: scale(1.18); stroke-width: 2.8; }
+  0%, 100% { transform: scale(1); stroke-width: 2; }
+  50% { transform: scale(1.15); stroke-width: 2.6; }
 }
-.anim-gov-check {
-  animation: badgeCheckPop 2.6s ease-in-out infinite;
-  transform-origin: center;
-}
+.anim-gov-check { animation: badgeCheckPop 2.6s ease-in-out infinite; transform-origin: center; }
 
-/* 6. Passport Photo Grid Shimmer */
 @keyframes photoGridShimmer {
   0%, 100% { opacity: 0.55; }
   50% { opacity: 1; }
 }
-.anim-grid-cell {
-  animation: photoGridShimmer 2.4s ease-in-out infinite;
-}
+.anim-grid-cell { animation: photoGridShimmer 2.2s ease-in-out infinite; }
 
-/* ==========================================================================
-   ORBITAL FLOATING KEYFRAMES (Subtle 60fps levitation)
-   ========================================================================== */
-@keyframes floatOrbital1 {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(-3px, -8px); }
-}
-@keyframes floatOrbital2 {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(4px, -7px); }
-}
-@keyframes floatOrbital3 {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(-5px, 5px); }
-}
-@keyframes floatOrbital4 {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(6px, 4px); }
-}
-@keyframes floatOrbital5 {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(-4px, 7px); }
-}
-@keyframes floatOrbital6 {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(5px, 6px); }
-}
+/* --------------------------------------------------------------------------
+   4. ORBITAL FLOATING KEYFRAMES
+   -------------------------------------------------------------------------- */
+@keyframes floatOrbital1 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-3px, -6px); } }
+@keyframes floatOrbital2 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(3px, -6px); } }
+@keyframes floatOrbital3 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-4px, 4px); } }
+@keyframes floatOrbital4 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(4px, 4px); } }
+@keyframes floatOrbital5 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-3px, 5px); } }
+@keyframes floatOrbital6 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(4px, 5px); } }
 
 @keyframes centralGlowPulse {
-  0%, 100% {
-    box-shadow: 0 16px 36px rgba(37, 99, 235, 0.45), 0 0 25px rgba(37, 99, 235, 0.25);
-  }
-  50% {
-    box-shadow: 0 20px 45px rgba(37, 99, 235, 0.6), 0 0 45px rgba(56, 189, 248, 0.4);
-  }
+  0%, 100% { box-shadow: 0 14px 32px rgba(37, 99, 235, 0.45), 0 0 25px rgba(37, 99, 235, 0.25); }
+  50% { box-shadow: 0 18px 40px rgba(37, 99, 235, 0.6), 0 0 35px rgba(56, 189, 248, 0.4); }
 }
 
-@keyframes orbitSpinClockwise {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-@keyframes orbitSpinCounterClockwise {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(-360deg); }
+@keyframes orbitSpinClockwise { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes orbitSpinCounterClockwise { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+
+/* --------------------------------------------------------------------------
+   5. SITE-WIDE SCROLL REVEAL & INTERACTIVE CARD ELEVATION
+   -------------------------------------------------------------------------- */
+/* Scroll-reveal smooth fade up */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
 }
 
-/* ==========================================================================
-   LIGHT MODE ADAPTATIONS
-   ========================================================================== */
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tool card interactive elevation & icon glow */
+.tool-card {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease !important;
+  will-change: transform, box-shadow;
+}
+
+.tool-card:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(37, 99, 235, 0.15) !important;
+  border-color: rgba(37, 99, 235, 0.4) !important;
+}
+
+.tool-card:hover .tool-icon-box {
+  transform: scale(1.12) rotate(2deg);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tool-icon-box {
+  transition: transform 0.25s ease;
+}
+
+/* Category Pill Interactive Pulse */
+.cat-pill {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.cat-pill:hover {
+  transform: translateY(-2px);
+}
+
+.cat-pill.active {
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4) !important;
+}
+
+/* Exam Tag Interactive Pill */
+.rozgar-exam-tag {
+  transition: all 0.2s ease !important;
+}
+
+.rozgar-exam-tag:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary) !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. LIGHT MODE COMPATIBILITY
+   -------------------------------------------------------------------------- */
 [data-theme="light"] .orbital-card {
   background: rgba(255, 255, 255, 0.95);
   border-color: rgba(15, 23, 42, 0.1);
-  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
 }
 
 [data-theme="light"] .orbital-card:hover {
-  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.16);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.18);
   border-color: var(--primary);
 }
 
-[data-theme="light"] .orbit-ring-inner {
-  border-color: rgba(37, 99, 235, 0.16);
+[data-theme="light"] .orbit-ring-inner { border-color: rgba(37, 99, 235, 0.18); }
+[data-theme="light"] .orbit-ring-outer { border-color: rgba(15, 23, 42, 0.08); }
+[data-theme="light"] .central-logo-card { box-shadow: 0 14px 28px rgba(37, 99, 235, 0.32); }
+
+[data-theme="light"] .tool-card:hover {
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.09), 0 0 18px rgba(37, 99, 235, 0.1) !important;
 }
 
-[data-theme="light"] .orbit-ring-outer {
-  border-color: rgba(15, 23, 42, 0.08);
-}
-
-[data-theme="light"] .central-logo-card {
-  box-shadow: 0 16px 32px rgba(37, 99, 235, 0.35);
-}
-
-/* ==========================================================================
-   RESPONSIVE DESIGN BREAKPOINTS
-   ========================================================================== */
-@media (max-width: 1120px) {
+/* --------------------------------------------------------------------------
+   7. BULLETPROOF RESPONSIVE BREAKPOINTS (Zero Overflow & Clean Alignment)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1080px) {
   .hero-two-col {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
-    padding: 2.5rem 0 1.5rem;
+    gap: 2rem;
+    padding: 2.25rem 0 1.5rem;
     text-align: center;
   }
   .hero-left-col {
@@ -491,37 +465,73 @@
   }
   .hero-right-col {
     order: -1;
-    min-height: 420px;
-    transform: scale(0.92);
+    min-height: 410px;
+    margin-bottom: 0.5rem;
   }
 }
 
 @media (max-width: 768px) {
   .hero-right-col {
-    min-height: 380px;
-    transform: scale(0.82);
-    margin: -1rem 0;
+    min-height: 360px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+  .orbital-stage {
+    transform: scale(0.84);
+    transform-origin: center center;
   }
   .hero-main-title {
-    font-size: clamp(1.85rem, 6.5vw, 2.35rem);
+    font-size: clamp(1.8rem, 6.2vw, 2.3rem);
   }
   .hero-trust-badges {
     font-size: 0.8rem;
-    gap: 0.9rem;
+    gap: 0.85rem;
   }
+  .card-pos-3 { left: 0px; }
+  .card-pos-4 { right: 0px; }
 }
 
 @media (max-width: 480px) {
+  .hero-two-col {
+    padding: 1.5rem 0 1rem;
+    gap: 1.25rem;
+  }
   .hero-right-col {
+    min-height: 300px;
+  }
+  .orbital-stage {
     transform: scale(0.68);
-    min-height: 320px;
-    margin: -2.5rem 0 -1.5rem;
+    transform-origin: center center;
   }
   .orbital-card {
-    padding: 0.5rem 0.75rem;
+    padding: 0.45rem 0.65rem;
+    max-width: 155px;
+  }
+  .orbital-title {
+    font-size: 0.78rem;
+  }
+  .orbital-desc {
+    font-size: 0.65rem;
   }
   .hero-main-title {
-    font-size: 1.75rem;
+    font-size: 1.65rem;
+    line-height: 1.22;
+  }
+  .hero-lead-desc {
+    font-size: 0.92rem;
+    margin-bottom: 1.25rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .orbital-stage {
+    transform: scale(0.58);
+  }
+  .hero-right-col {
+    min-height: 260px;
+  }
+  .hero-main-title {
+    font-size: 1.45rem;
   }
 }
 
@@ -537,8 +547,11 @@
   .anim-bar-3,
   .anim-trans-char,
   .anim-gov-check,
-  .anim-grid-cell {
+  .anim-grid-cell,
+  .reveal-on-scroll {
     animation: none !important;
+    transition: none !important;
     transform: none !important;
+    opacity: 1 !important;
   }
 }
