@@ -280,6 +280,14 @@ function initMobileMenu() {
     });
   }
 
+  const bottomMoreBtn = document.getElementById('bottom-bar-more-btn');
+  if (bottomMoreBtn) {
+    bottomMoreBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openDrawer();
+    });
+  }
+
   if (closeBtn) {
     closeBtn.addEventListener('click', closeDrawer);
   }
