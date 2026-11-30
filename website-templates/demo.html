@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full Website Demo Viewer | RozgarTools Website Studio</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #090d16; color: #f8fafc; height: 100vh; display: flex; flex-direction: column; }
+    .demo-bar {
+      min-height: 48px;
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
+      padding: 0.45rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+    .demo-actions { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .demo-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 7px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .demo-btn.active { background: #0f766e; border-color: #0f766e; }
+    .demo-btn.primary { background: #2563eb; border-color: #2563eb; }
+    .demo-stage { flex: 1; display: flex; justify-content: center; background: #060911; overflow: hidden; }
+    iframe { width: 100%; height: 100%; border: none; background: #fff; transition: width 0.2s ease; }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <strong id="demo-title" style="font-size:0.9rem;">Loading Website Demo...</strong>
+    <div class="demo-actions">
+      <button type="button" class="demo-btn active" data-vp="desktop">💻 Desktop</button>
+      <button type="button" class="demo-btn" data-vp="tablet">📱 Tablet</button>
+      <button type="button" class="demo-btn" data-vp="mobile">📲 Mobile</button>
+      <a href="/website-templates/index.html" class="demo-btn">← Templates</a>
+      <a id="customize-link" href="/tools/website-demo-builder.html" class="demo-btn primary">🎨 Customize This Template</a>
+    </div>
+  </div>
+  <div class="demo-stage">
+    <iframe id="demo-frame" title="Full Website Demo" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+  </div>
+
+  <script type="module">
+    import { TEMPLATE_REGISTRY, loadTemplateModule } from '/website-studio/registry/templates-registry.js';
+    import { compileWebsite } from '/website-studio/renderer/site-compiler.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const hashId = (window.location.hash || '').replace(/^#/, '').trim();
+    const reqId = params.get('template') || hashId;
+    const tplId = TEMPLATE_REGISTRY.some((t) => t.id === reqId) ? reqId : 'medical-modern-01';
+
+    document.getElementById('customize-link').href = `/tools/website-demo-builder.html?template=${encodeURIComponent(tplId)}#${encodeURIComponent(tplId)}`;
+
+    const frame = document.getElementById('demo-frame');
+    const titleEl = document.getElementById('demo-title');
+    let tplMod = null;
+    let activePage = 'home';
+    let activeProductId = '';
+
+    function render() {
+      const res = compileWebsite(tplMod, {}, { mode: 'preview', activePage, activeProductId });
+      frame.srcdoc = res.activeHtml;
+      titleEl.textContent = `${res.config.identity.businessName} — Live Demo (${activePage})`;
+    }
+
+    document.querySelectorAll('[data-vp]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-vp]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const vp = btn.getAttribute('data-vp');
+        frame.style.width = vp === 'mobile' ? '390px' : vp === 'tablet' ? '768px' : '100%';
+      });
+    });
+
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'WS_NAVIGATE') {
+        activePage = e.data.page || 'home';
+        activeProductId = e.data.productId || '';
+        render();
+      }
+    });
+
+    try {
+      tplMod = await loadTemplateModule(tplId);
+      render();
+    } catch (err) {
+      titleEl.textContent = 'Demo Load Error';
+      frame.srcdoc = `<div style="font-family:sans-serif;padding:2rem;"><h2>Could not load template</h2><p>${String(err?.message || err)}</p></div>`;
+    }
+  </script>
+</body>
+</html>

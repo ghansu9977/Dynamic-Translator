@@ -39,6 +39,16 @@ if (fs.existsSync('assets')) {
   copyDirSync('assets', path.join(distDir, 'assets'));
 }
 
+// Copy website-studio/
+if (fs.existsSync('website-studio')) {
+  copyDirSync('website-studio', path.join(distDir, 'website-studio'));
+}
+
+// Copy website-templates/
+if (fs.existsSync('website-templates')) {
+  copyDirSync('website-templates', path.join(distDir, 'website-templates'));
+}
+
 // Copy all root HTML, TXT, XML, and favicon files
 const files = fs.readdirSync('.');
 for (const file of files) {
