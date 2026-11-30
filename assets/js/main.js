@@ -122,26 +122,47 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ==========================================================================
-   Theme Toggle (Dark / Light) with LocalStorage Persistence
+   Theme Toggle (Dark / Light) with LocalStorage & OS Auto-Sync
    ========================================================================== */
 function initThemeToggle() {
   const themeToggleBtn = document.getElementById('theme-toggle-btn');
-  const themeIcon = document.getElementById('theme-icon');
   
-  const savedTheme = localStorage.getItem('site-theme');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  
-  const activeTheme = savedTheme ? savedTheme : (prefersDark ? 'dark' : 'light');
-  document.documentElement.setAttribute('data-theme', activeTheme);
-  updateThemeIcon(activeTheme);
+  function getPreferredTheme() {
+    try {
+      const saved = localStorage.getItem('site-theme');
+      if (saved === 'dark' || saved === 'light') return saved;
+    } catch (e) {}
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      return 'dark';
+    }
+    return 'light';
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    updateThemeIcon(theme);
+  }
+
+  applyTheme(getPreferredTheme());
+
+  if (window.matchMedia) {
+    try {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+        let saved = null;
+        try { saved = localStorage.getItem('site-theme'); } catch (err) {}
+        if (!saved) {
+          applyTheme(e.matches ? 'dark' : 'light');
+        }
+      });
+    } catch (e) {}
+  }
 
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener('click', () => {
-      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
       const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', newTheme);
-      localStorage.setItem('site-theme', newTheme);
-      updateThemeIcon(newTheme);
+      try { localStorage.setItem('site-theme', newTheme); } catch (e) {}
+      applyTheme(newTheme);
       showToast(newTheme === 'dark' ? '🌙 Dark Mode Activated' : '☀️ Light Mode Activated');
     });
   }
