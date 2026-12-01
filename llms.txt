@@ -1,6 +1,6 @@
-# RozgarTools
+# RozgarTools (Rozgar Tools — rozgartools.store)
 
-> Free, privacy-first, 100% browser-based utility tools for Indian students, job seekers, freelancers, and small businesses. No server uploads, no sign-up required, works offline.
+> Free, privacy-first, 100% browser-based utility tools (रोजगार टूल्स / रोज़गार टूल्स) for Indian students, job seekers, freelancers, and small businesses. No server uploads, no sign-up required, works offline.
 
 ## Core Capabilities
 - **Government Exam Utilities**: Photo & signature compression to exact KB/pixels (SSC, UPSC, IBPS, RRB), photo-signature joining, document validation.

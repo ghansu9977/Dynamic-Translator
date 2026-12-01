@@ -48,7 +48,7 @@ Jab bhi students Quora par search karein, aap in answers ko post kar sakte hain:
 > **Answer:**
 > You don't need Photoshop or paid software to resize photos for SSC, UPSC, or Railway exams. 
 > 
-> You can use the free online **[Rozgar Photo Resizer](https://www.rozgartools.store/tools/rozgar-photo-resizer.html)**:
+> You can use the free online **[Rozgar Tools Photo Resizer](https://www.rozgartools.store/tools/govt-photo-resizer.html)**:
 > 1. Open [rozgartools.store](https://www.rozgartools.store/tools/rozgar-photo-resizer.html).
 > 2. Upload your photo or signature.
 > 3. Click the preset button: **"20KB - 50KB (SSC / UPSC)"** or **"10KB - 20KB (Signature)"**.
