@@ -15,7 +15,10 @@ function initImageToPdf() {
   const generateBtn = document.getElementById('generate-pdf-btn');
   const clearBtn = document.getElementById('clear-all-images-btn');
   const orientationSelect = document.getElementById('pdf-orientation');
+  const pageSizeSelect = document.getElementById('pdf-page-size');
   const marginSelect = document.getElementById('pdf-margin');
+  const qualitySelect = document.getElementById('pdf-quality');
+  const filenameInput = document.getElementById('pdf-filename');
   const imageCountBadge = document.getElementById('uploaded-count-badge');
 
   let uploadedImages = []; // Array of { id, file, dataUrl, name }
@@ -106,19 +109,20 @@ function initImageToPdf() {
       item.style.justifyContent = 'space-between';
       item.style.marginBottom = '0.75rem';
 
+      const safeName = escapeHtml(imgObj.name);
       item.innerHTML = `
         <div style="display: flex; align-items: center; gap: 1rem; overflow: hidden;">
           <span style="font-weight: 700; color: var(--primary); min-width: 24px;">#${index + 1}</span>
-          <img src="${imgObj.dataUrl}" style="width: 50px; height: 50px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border);" alt="${imgObj.name}" />
+          <img src="${imgObj.dataUrl}" style="width: 50px; height: 50px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border);" alt="${safeName}" />
           <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 240px;">
-            <div style="font-weight: 600; font-size: 0.9rem;">${imgObj.name}</div>
+            <div style="font-weight: 600; font-size: 0.9rem;">${safeName}</div>
             <div style="font-size: 0.75rem; color: var(--text-dim);">${(imgObj.file.size / 1024).toFixed(1)} KB</div>
           </div>
         </div>
         <div style="display: flex; align-items: center; gap: 0.4rem;">
-          <button class="btn btn-secondary btn-sm" onclick="moveImageUp(${index})" ${index === 0 ? 'disabled' : ''} title="Move Up">↑</button>
-          <button class="btn btn-secondary btn-sm" onclick="moveImageDown(${index})" ${index === uploadedImages.length - 1 ? 'disabled' : ''} title="Move Down">↓</button>
-          <button class="btn btn-sm" style="background: rgba(244, 63, 94, 0.15); color: var(--accent-rose); border: 1px solid rgba(244, 63, 94, 0.3);" onclick="removeImage(${index})" title="Remove">✕</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="moveImageUp(${index})" ${index === 0 ? 'disabled' : ''} title="Move Up">↑</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="moveImageDown(${index})" ${index === uploadedImages.length - 1 ? 'disabled' : ''} title="Move Down">↓</button>
+          <button type="button" class="btn btn-sm" style="background: rgba(244, 63, 94, 0.15); color: var(--accent-rose); border: 1px solid rgba(244, 63, 94, 0.3);" onclick="removeImage(${index})" title="Remove">✕</button>
         </div>
       `;
       imageListElem.appendChild(item);
@@ -167,30 +171,53 @@ function initImageToPdf() {
       try {
         const { jsPDF } = window.jspdf;
         const orientation = orientationSelect ? orientationSelect.value : 'portrait';
+        const pageSizeMode = pageSizeSelect ? pageSizeSelect.value : 'a4';
         const marginMm = marginSelect ? parseInt(marginSelect.value, 10) : 10;
+        const jpegQuality = qualitySelect ? parseFloat(qualitySelect.value) : 0.75;
+        const maxDim = jpegQuality >= 0.9 ? 2400 : (jpegQuality >= 0.7 ? 1750 : 1250);
 
-        const doc = new jsPDF({
-          orientation: orientation,
-          unit: 'mm',
-          format: 'a4'
-        });
-
-        const pageWidth = orientation === 'portrait' ? 210 : 297;
-        const pageHeight = orientation === 'portrait' ? 297 : 210;
-
-        const maxContentWidth = pageWidth - (marginMm * 2);
-        const maxContentHeight = pageHeight - (marginMm * 2);
+        let doc = null;
 
         for (let i = 0; i < uploadedImages.length; i++) {
-          if (i > 0) {
-            doc.addPage('a4', orientation);
+          const imgElem = await loadImage(uploadedImages[i].dataUrl);
+          const normalizedJpeg = renderCompressedJpeg(imgElem, maxDim, jpegQuality);
+          const imgRatio = imgElem.width / imgElem.height;
+
+          let pageWidth;
+          let pageHeight;
+          let pageFormat = pageSizeMode === 'letter' ? 'letter' : 'a4';
+          let pageOrient = orientation;
+
+          if (pageSizeMode === 'fit') {
+            // Convert pixel dimensions to mm (at 96 DPI approx, capped reasonably)
+            const pxToMm = 25.4 / 96;
+            const imgWmm = Math.max(40, imgElem.width * pxToMm);
+            const imgHmm = Math.max(40, imgElem.height * pxToMm);
+            pageWidth = imgWmm + (marginMm * 2);
+            pageHeight = imgHmm + (marginMm * 2);
+            pageFormat = [pageWidth, pageHeight];
+            pageOrient = pageWidth >= pageHeight ? 'landscape' : 'portrait';
+          } else {
+            const baseW = pageSizeMode === 'letter' ? 215.9 : 210;
+            const baseH = pageSizeMode === 'letter' ? 279.4 : 297;
+            pageWidth = orientation === 'portrait' ? baseW : baseH;
+            pageHeight = orientation === 'portrait' ? baseH : baseW;
           }
 
-          const imgData = uploadedImages[i].dataUrl;
-          const imgElem = await loadImage(imgData);
+          if (!doc) {
+            doc = new jsPDF({
+              orientation: pageOrient,
+              unit: 'mm',
+              format: pageFormat,
+              compress: true
+            });
+          } else {
+            doc.addPage(pageFormat, pageOrient);
+          }
 
-          // Calculate aspect ratio fit inside margins
-          const imgRatio = imgElem.width / imgElem.height;
+          const maxContentWidth = Math.max(10, pageWidth - (marginMm * 2));
+          const maxContentHeight = Math.max(10, pageHeight - (marginMm * 2));
+
           let drawWidth = maxContentWidth;
           let drawHeight = maxContentWidth / imgRatio;
 
@@ -199,14 +226,19 @@ function initImageToPdf() {
             drawWidth = maxContentHeight * imgRatio;
           }
 
-          // Center the image on the page
           const posX = marginMm + ((maxContentWidth - drawWidth) / 2);
           const posY = marginMm + ((maxContentHeight - drawHeight) / 2);
 
-          doc.addImage(imgData, 'JPEG', posX, posY, drawWidth, drawHeight);
+          doc.addImage(normalizedJpeg, 'JPEG', posX, posY, drawWidth, drawHeight, undefined, 'FAST');
         }
 
-        doc.save('converted_images.pdf');
+        let rawName = filenameInput && filenameInput.value ? filenameInput.value.trim() : 'rozgartools_images.pdf';
+        rawName = rawName.replace(/[<>:"/\\|?*]+/g, '_');
+        if (!rawName.toLowerCase().endsWith('.pdf')) {
+          rawName += '.pdf';
+        }
+
+        doc.save(rawName);
 
         if (window.showToast) {
           window.showToast('📄 PDF downloaded successfully!');
@@ -216,9 +248,43 @@ function initImageToPdf() {
         alert('Error generating PDF. Please try again.');
       } finally {
         generateBtn.disabled = false;
-        generateBtn.textContent = '📄 Download PDF';
+        generateBtn.textContent = '📄 Download Combined PDF';
       }
     });
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function renderCompressedJpeg(imgElem, maxDim, quality) {
+    let targetW = imgElem.naturalWidth || imgElem.width;
+    let targetH = imgElem.naturalHeight || imgElem.height;
+
+    if (targetW > maxDim || targetH > maxDim) {
+      if (targetW >= targetH) {
+        targetH = Math.round((targetH * maxDim) / targetW);
+        targetW = maxDim;
+      } else {
+        targetW = Math.round((targetW * maxDim) / targetH);
+        targetH = maxDim;
+      }
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = targetW;
+    canvas.height = targetH;
+    const ctx = canvas.getContext('2d');
+    // White background prevents transparent PNG/WebP from turning black in JPEG
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, targetW, targetH);
+    ctx.drawImage(imgElem, 0, 0, targetW, targetH);
+    return canvas.toDataURL('image/jpeg', quality);
   }
 
   function loadImage(src) {

@@ -32,7 +32,11 @@
 - [SIP Calculator](https://www.rozgartools.store/tools/sip-calculator.html): Calculate mutual fund returns with annual step-up compounding and wealth growth projections.
 - [Salary Hike Calculator](https://www.rozgartools.store/tools/salary-hike-calculator.html): Calculate appraisal increments, new CTC, and estimated in-hand salary.
 
-### Productivity & Career Tools
+### Career & Document / PDF Tools
+- [Image to PDF Converter](https://www.rozgartools.store/tools/image-to-pdf.html): Convert multiple JPG, PNG, and WebP images into a clean A4 or fitted PDF document with compression presets and zero watermarks.
+- [Merge PDF](https://www.rozgartools.store/tools/merge-pdf.html): Combine multiple PDF documents into a single organized PDF file locally in the browser.
+- [Split PDF](https://www.rozgartools.store/tools/split-pdf.html): Extract selected pages or split multi-page PDF documents into separate files.
+- [PDF to JPG Converter](https://www.rozgartools.store/tools/pdf-to-jpg.html): Convert PDF pages into high-resolution JPG images offline in your browser.
 - [ATS Resume Checker](https://www.rozgartools.store/tools/ats-resume-checker.html): Analyze resume compatibility against job descriptions and highlight missing keywords.
 - [Image to Text OCR](https://www.rozgartools.store/tools/image-to-text.html): Extract Hindi, English, and mixed language text from images and screenshots in the browser.
 - [Typing Speed Test](https://www.rozgartools.store/tools/typing-test.html): Test English typing speed (WPM) and accuracy with 1-minute and 2-minute modes.
