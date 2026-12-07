@@ -8,38 +8,30 @@
 
 :root {
   color-scheme: dark;
-  /* Core Brand Colors - Next-Gen Tech Precision (Cobalt & Slate) */
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --primary-light: rgba(37, 99, 235, 0.12);
-  --primary-glow: rgba(37, 99, 235, 0.25);
-  
-  --accent-blue: #3b82f6;
-  --accent-cyan: #0284c7;
-  --accent-emerald: #10b981;
-  --accent-amber: #f59e0b;
-  --accent-rose: #f43f5e;
-  --accent-indigo: #4f46e5;
-  --accent-violet: #8b5cf6;
+  /* Core Brand Colors - Obsidian Charcoal & Warm Amber/Orange */
+  --primary: #f97316;
+  --primary-hover: #ea580c;
+  --primary-light: rgba(249, 115, 22, 0.14);
+  --primary-glow: rgba(249, 115, 22, 0.25);
 
-  /* Dark Theme (Default) - Deep Obsidian Slate with High Contrast */
-  --bg-main: #0a0f1d;
-  --bg-surface: #111a2e;
-  --bg-card: #152238;
-  --bg-card-hover: #1c2d4a;
-  --bg-glass: rgba(255, 255, 255, 0.05);
-  --border: rgba(255, 255, 255, 0.12);
-  --border-focus: rgba(56, 189, 248, 0.7);
-  --grid-dot: rgba(255, 255, 255, 0.08);
+  /* Dark Theme (Default) - Obsidian Charcoal */
+  --bg-main: #0b0d12;
+  --bg-surface: #12151e;
+  --bg-card: #161a24;
+  --bg-card-hover: #1d2230;
+  --bg-glass: rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-focus: #f97316;
+  --grid-dot: rgba(255, 255, 255, 0.05);
   
-  --text-main: #ffffff;
+  --text-main: #f8fafc;
   --text-muted: #cbd5e1;
   --text-dim: #94a3b8;
   
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
-  --shadow-glow: 0 0 25px rgba(37, 99, 235, 0.2);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.32);
+  --shadow-lg: 0 12px 28px -6px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 20px rgba(52, 211, 153, 0.15);
   
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -54,23 +46,28 @@
 /* Light Theme Variables - Crisp Architectural High-Contrast Paper */
 [data-theme="light"] {
   color-scheme: light;
-  --bg-main: #f1f5f9;
+  --primary: #ea580c;
+  --primary-hover: #c2410c;
+  --primary-light: rgba(234, 88, 12, 0.1);
+  --primary-glow: rgba(234, 88, 12, 0.18);
+
+  --bg-main: #f8fafc;
   --bg-surface: #ffffff;
   --bg-card: #ffffff;
-  --bg-card-hover: #f8fafc;
+  --bg-card-hover: #fff7ed;
   --bg-glass: rgba(0, 0, 0, 0.03);
-  --border: #cbd5e1;
-  --border-focus: #2563eb;
-  --grid-dot: rgba(15, 23, 42, 0.06);
+  --border: #e2e8f0;
+  --border-focus: #ea580c;
+  --grid-dot: rgba(23, 35, 28, 0.05);
   
-  --text-main: #0f172a;
-  --text-muted: #334155;
-  --text-dim: #64748b;
+  --text-main: #17231c;
+  --text-muted: #52645a;
+  --text-dim: #52645a;
   
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 12px 28px -6px rgba(15, 23, 42, 0.08);
-  --shadow-glow: 0 0 25px rgba(37, 99, 235, 0.12);
+  --shadow-lg: 0 12px 28px -6px rgba(23, 35, 28, 0.08);
+  --shadow-glow: 0 0 20px rgba(4, 120, 87, 0.12);
 }
 
 /* Base Styles */
@@ -81,7 +78,7 @@
 }
 
 html {
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: var(--bg-main);
   color: var(--text-main);
   line-height: 1.6;
@@ -5381,4 +5378,124 @@ nav[aria-label="Breadcrumb"] {
   border-color: var(--primary);
   color: var(--primary);
   background: var(--primary-glow);
+}
+
+/* === Emerald + Charcoal Card & Back-to-Top Polish === */
+.back-to-top,
+#backToTop,
+.scroll-top {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-md) !important;
+  transition: transform 0.18s ease, background-color 0.18s ease !important;
+}
+
+.back-to-top:hover,
+#backToTop:hover,
+.scroll-top:hover {
+  background: var(--primary-hover) !important;
+  transform: translateY(-2px);
+}
+
+.tool-card,
+.popular-tool-card,
+.category-card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-sm) !important;
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.tool-card:hover,
+.popular-tool-card:hover,
+.category-card:hover {
+  background: var(--bg-card-hover) !important;
+  border-color: var(--primary) !important;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md) !important;
+}
+
+/* === Guides Section & Tool Card Button Contrast Polish === */
+.guides-section,
+.guides-hub-card,
+.knowledge-hub-box,
+[class*="guides-container"],
+[class*="knowledge-hub"] {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.tool-card .btn-primary,
+.tool-card .open-tool-btn,
+.tool-card a[class*="btn"],
+.featured-tool-card .btn-primary {
+  background: var(--primary) !important;
+  color: #101412 !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  border: none !important;
+}
+
+[data-theme="light"] .tool-card .btn-primary,
+[data-theme="light"] .tool-card .open-tool-btn,
+[data-theme="light"] .tool-card a[class*="btn"],
+[data-theme="light"] .featured-tool-card .btn-primary {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+}
+
+.tool-card .btn-primary:hover,
+.tool-card .open-tool-btn:hover,
+.tool-card a[class*="btn"]:hover {
+  background: var(--primary-hover) !important;
+}
+
+/* === Modern Card Design & Subtle Shimmer Effect === */
+.tool-card,
+.popular-tool-card,
+.category-card {
+  position: relative;
+  overflow: hidden;
+  padding: 20px !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tool-card::after,
+.popular-tool-card::after,
+.category-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(52, 211, 153, 0.08),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.tool-card:hover::after,
+.popular-tool-card:hover::after,
+.category-card:hover::after {
+  left: 140%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-card::after,
+  .popular-tool-card::after,
+  .category-card::after {
+    display: none;
+  }
 }

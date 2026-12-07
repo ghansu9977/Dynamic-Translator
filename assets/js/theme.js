@@ -13,7 +13,7 @@
     if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
       return 'dark';
     }
-    return 'light'; // Default to clean light mode for daytime/standard users
+    return 'dark'; // Default to Obsidian Dark + Warm Orange theme
   }
 
   function applyTheme(theme) {

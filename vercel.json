@@ -17,6 +17,21 @@
       "source": "/tools/rozgar-typing-test(.*)",
       "destination": "/tools/typing-test.html",
       "permanent": true
+    },
+    {
+      "source": "/tools/:slug((?!.*\\.html$)[^/]+)",
+      "destination": "/tools/:slug.html",
+      "permanent": true
+    },
+    {
+      "source": "/guides/:slug((?!.*\\.html$)[^/]+)",
+      "destination": "/guides/:slug.html",
+      "permanent": true
+    },
+    {
+      "source": "/:slug(about-us|contact-us|terms|privacy-policy|disclaimer)",
+      "destination": "/:slug.html",
+      "permanent": true
     }
   ],
   "headers": [

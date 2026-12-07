@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    ROZGARTOOLS — PREMIUM 2-COLUMN HERO & SITE-WIDE INTERACTIVE ANIMATIONS
    Production-Tuned: Lightweight, 60fps GPU transforms, Zero layout shift,
    100% Responsive without horizontal overflow, Dark/Light Mode adapt.
@@ -76,7 +76,7 @@
 }
 
 .hero-main-title .gradient-text-hero {
-  background: linear-gradient(135deg, var(--primary) 0%, #38bdf8 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, #f59e0b 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
@@ -149,14 +149,14 @@
   z-index: 10;
   width: 104px;
   height: 104px;
-  background: linear-gradient(145deg, #1d4ed8, #2563eb);
+  background: linear-gradient(145deg, #ea580c, #f97316);
   border-radius: 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   color: #ffffff;
-  box-shadow: 0 14px 32px rgba(37, 99, 235, 0.45), 0 0 25px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   border: 2px solid rgba(255, 255, 255, 0.22);
   animation: centralGlowPulse 4s ease-in-out infinite;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -209,8 +209,8 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #38bdf8;
-  box-shadow: 0 0 8px #38bdf8, 0 0 14px #38bdf8;
+  background: #f59e0b;
+  box-shadow: 0 0 8px #f59e0b, 0 0 14px #f97316;
   top: -3px;
   left: 50%;
   transform: translateX(-50%);
@@ -240,7 +240,7 @@
 .orbital-card:hover {
   transform: translateY(-4px) scale(1.05) !important;
   border-color: var(--primary);
-  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
   z-index: 15;
 }
 
@@ -368,7 +368,7 @@
 }
 
 .hero-main-title .gradient-text-hero {
-  background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 50%, #6366f1 100%);
+  background: linear-gradient(135deg, #f59e0b 0%, #f97316 55%, #fbbf24 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -449,7 +449,7 @@
 }
 
 .tool-card:hover .tool-card-btn {
-  background: linear-gradient(135deg, #1d4ed8, #2563eb) !important;
+  background: linear-gradient(135deg, #ea580c, #f97316) !important;
   box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4) !important;
 }
 
@@ -477,7 +477,7 @@
 
 .rozgar-exam-tag:hover {
   transform: translateY(-2px);
-  border-color: #38bdf8 !important;
+  border-color: var(--primary) !important;
   color: var(--text-main) !important;
   box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25) !important;
 }
@@ -732,4 +732,62 @@
     transition: none !important;
     transform: none !important;
   }
+}
+
+/* === Human-Crafted Clean SaaS Overrides (No AI Neon/Orbit Clutter) === */
+.orbit-ring,
+.orbital-ring,
+.orbit-dot {
+  display: none !important;
+}
+
+.orbital-stage {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.orbital-card {
+  background: var(--bg-card) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-md) !important;
+  backdrop-filter: none !important;
+  transition: transform 0.2s ease, border-color 0.2s ease !important;
+}
+
+.orbital-card .orbital-title {
+  color: var(--text-main) !important;
+}
+
+.orbital-card .orbital-desc {
+  color: var(--text-dim) !important;
+}
+
+.orbital-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: var(--primary) !important;
+}
+
+/* Remove blue glow shadow on hero center badge */
+.orbital-center,
+.orbital-core,
+.center-hub,
+.orbital-stage > div[class*="center"] {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Replace orbital diagram with user's hero showcase image */
+.desktop-only-orbital > *:not(.hero-showcase-img) {
+  display: none !important;
+}
+
+.hero-showcase-img {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  display: block;
+  margin: 0 auto;
 }
