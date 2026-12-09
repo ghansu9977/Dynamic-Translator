@@ -295,8 +295,8 @@ img {
   top: calc(100% + 10px);
   left: 50%;
   transform: translateX(-50%) translateY(8px);
-  width: 720px;
-  max-width: 95vw;
+  width: 1040px;
+  max-width: 94vw;
   max-height: 82vh;
   overflow-y: auto;
   background: var(--bg-surface);

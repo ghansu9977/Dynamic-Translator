@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(){try{var s=localStorage.getItem('site-theme');var t=s?s:('dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Find SHA-1 and SHA-256 Keys in Google Play Console (2026 – New UI Guide) | RozgarTools</title>
+  <meta name="description" content="Step-by-step 2026 guide to finding SHA-1 and SHA-256 certificate fingerprints in the new Google Play Console UI (Protected with Play), fixing Google Sign-In on Play Store, and configuring Firebase.">
+  <meta name="keywords" content="how to get sha1 from google play console, how to get sha256 from google play console, google play console sha1 key, google play console sha256 key, app integrity settings have moved, protected with play sha1, google sign in not working after publishing app, google sign in developer error 10, firebase sha1 play console, manage play app signing, play console app signing key, sha1 key for google login, app signing key vs upload key, google play console new ui 2026, flutter google sign in not working on play store, react native google sign in release build not working">
+  <meta name="author" content="RozgarTools Developer Desk">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://www.rozgartools.store/guides/how-to-find-sha1-sha256-google-play-console.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.rozgartools.store/guides/how-to-find-sha1-sha256-google-play-console.html">
+  <meta property="og:title" content="How to Find SHA-1 and SHA-256 Keys in Google Play Console (2026 – New UI Guide)">
+  <meta property="og:description" content="Learn where App Integrity moved in Google Play Console, how to copy SHA-1 and SHA-256 from Protected with Play, and how to fix production Google Sign-In.">
+  <meta property="og:image" content="https://www.rozgartools.store/assets/images/guides/play-console-sha1-sha256/thumbnail.jpg">
+  <meta property="og:site_name" content="RozgarTools Knowledge Hub">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KHNBCZ0Q3Q"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-KHNBCZ0Q3Q');
+  </script>
+
+  <!-- Google AdSense Verification -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8683798796115175" crossorigin="anonymous"></script>
+
+  <!-- Fonts & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=3.6">
+  <link rel="stylesheet" href="../assets/css/responsive.css?v=3.6">
+
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Find SHA-1 and SHA-256 Keys in Google Play Console (2026 – New UI Guide)",
+        "description": "Step-by-step guide to finding SHA-1 and SHA-256 certificate fingerprints in Google Play Console under Protected with Play, configuring Firebase Authentication, and fixing Google Sign-In after publishing.",
+        "image": "https://www.rozgartools.store/assets/images/guides/play-console-sha1-sha256/thumbnail.jpg",
+        "author": {
+          "@type": "Organization",
+          "name": "RozgarTools Developer Desk"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "RozgarTools",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.rozgartools.store/assets/logo.png"
+          }
+        },
+        "datePublished": "2026-12-09",
+        "dateModified": "2026-12-09",
+        "mainEntityOfPage": "https://www.rozgartools.store/guides/how-to-find-sha1-sha256-google-play-console.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Where can I find SHA-1 in the new Google Play Console?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open your application in Google Play Console, navigate to Protected with Play, expand Play Store protection, and click Manage Play app signing. You will find SHA-1 under the App signing key section."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where has App Integrity moved in Google Play Console?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In the updated interface, App Integrity settings are accessible through Protected with Play in the left navigation sidebar."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is SHA-256 required for Google Sign-In?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Android Google Sign-In primarily requires the SHA-1 fingerprint associated with the application's signing certificate. SHA-256 is used by other security and authentication-related services, such as Android App Links."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I use the Upload key or App signing key for Firebase?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For the app distributed through Google Play App Signing, register the App signing key fingerprint. For locally installed APKs, register the fingerprint of the certificate actually used to sign that APK."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I add multiple SHA-1 fingerprints to Firebase?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Firebase allows multiple certificate fingerprints for an Android application, which is useful when supporting debug builds, local release builds, and Google Play Store versions."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    .guide-figure {
+      margin: 1.5rem 0;
+      text-align: center;
+    }
+    .guide-figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+    .guide-figure figcaption {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+    .guide-table-wrap {
+      overflow-x: auto;
+      margin: 1.5rem 0;
+    }
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .guide-table th,
+    .guide-table td {
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    .guide-table th {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-weight: 600;
+    }
+    .guide-callout {
+      background: var(--bg-surface);
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.25rem;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 1.5rem 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="../index.html" class="brand-logo" id="home-logo-link">
+        <img src="../assets/logo.png" alt="RozgarTools Logo" class="brand-icon-img" width="38" height="38" loading="lazy">
+        <div class="brand-text">Rozgar<span>Tools</span></div>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html"><span>🏠</span> Home</a></li>
+          <li><a href="../guides/index.html" class="active"><span>📚</span> Knowledge Hub</a></li>
+          <li><a href="../tools/govt-photo-resizer.html"><span>📸</span> Photo Resizer</a></li>
+          <li><a href="../tools/passport-photo-sheet-maker.html"><span>🖨️</span> Photo Sheet</a></li>
+          <li><a href="../tools/resume-builder.html"><span>📄</span> Resume Builder</a></li>
+          <li><a href="../about-us.html"><span>ℹ️</span> About Us</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle theme">
+          <span class="theme-icon light-icon">☀️</span>
+          <span class="theme-icon dark-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Article Content -->
+  <main class="container" style="max-width: 900px; margin: 2rem auto; padding: 0 1rem;">
+    <!-- Breadcrumb -->
+    <nav style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;" aria-label="Breadcrumb">
+      <a href="../index.html" style="color: var(--primary);">Home</a> &gt; 
+      <a href="index.html" style="color: var(--primary);">Knowledge Hub</a> &gt; 
+      <span>Google Play Console SHA-1 &amp; SHA-256 Guide</span>
+    </nav>
+
+    <article class="seo-article" style="margin: 0; padding: 2.5rem 3rem;">
+      <header style="margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 1.5rem;">
+        <span style="display: inline-block; background: rgba(16, 185, 129, 0.12); color: #10b981; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.35rem 0.75rem; border-radius: 999px; margin-bottom: 0.75rem;">
+          Android &amp; Play Console • 2026 UI Guide
+        </span>
+        <h1 style="font-size: 2.2rem; line-height: 1.25; margin-bottom: 0.75rem; color: var(--text-main);">
+          How to Find SHA-1 and SHA-256 Keys in Google Play Console (2026 – New UI Guide)
+        </h1>
+        <p style="font-size: 0.95rem; color: var(--text-muted); margin: 0;">
+          Step-by-step walkthrough to locate your App Signing Key fingerprints under <strong>Protected with Play</strong>, configure Firebase Authentication, and fix Google Sign-In after publishing.
+        </p>
+      </header>
+
+      <!-- Featured Thumbnail -->
+      <figure class="guide-figure" style="margin: 0 0 2rem 0;">
+        <img src="../assets/images/guides/play-console-sha1-sha256/thumbnail.jpg" alt="How to Find SHA-1 and SHA-256 Keys in Google Play Console (2026 – New UI Guide)" style="width: 100%; border-radius: var(--radius-lg);">
+      </figure>
+
+      <!-- Editorial Info -->
+      <div style="background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; margin: 2rem 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 700;">
+            📱
+          </div>
+          <div>
+            <div style="font-weight: 700; color: var(--text-main); font-size: 0.95rem;">RozgarTools Developer Desk</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">Android Publishing &amp; App Store Troubleshooting</div>
+          </div>
+        </div>
+        <div style="font-size: 0.8rem; color: var(--text-dim); text-align: right;">
+          <div><strong>Last Verified:</strong> 2026-12-09</div>
+          <div><strong>Estimated Reading Time:</strong> 8 min read</div>
+        </div>
+      </div>
+
+      <section>
+        <p>Is Google Sign-In working perfectly in your Android app during development but suddenly failing after downloading the app from the Google Play Store?</p>
+        <p>Or are you trying to find your SHA-1 and SHA-256 certificate fingerprints in Google Play Console but cannot locate the App Integrity settings anymore?</p>
+        <p>If you are facing either of these problems, this guide will help you.</p>
+        <p>In the updated Google Play Console interface, App Integrity settings can be accessed through the <strong>Protected with Play</strong> section. This navigation change can make it difficult for beginners and Android developers to locate their app signing certificates.</p>
+        <p>In this step-by-step guide, you will learn how to find SHA-1 and SHA-256 certificate fingerprints, configure Firebase Authentication, and troubleshoot Google Sign-In issues after publishing your Android application.</p>
+      </section>
+
+      <section>
+        <h2>Quick Answer: Where Are SHA-1 and SHA-256 in Google Play Console?</h2>
+        <p>To find your app signing certificate fingerprints, follow this navigation path:</p>
+        <div class="guide-callout">
+          <strong>Google Play Console → Select Your App → Protected with Play → Play Store protection → Manage Play app signing → App signing key</strong>
+        </div>
+        <p>You can copy both SHA-1 and SHA-256 certificate fingerprints from the App signing key section.</p>
+      </section>
+
+      <section>
+        <h2>What Are SHA-1 and SHA-256 Certificate Fingerprints?</h2>
+        <p>SHA-1 and SHA-256 are cryptographic fingerprints generated from your application's signing certificate. These fingerprints help external services identify the signing certificate associated with your Android application.</p>
+        <p>They are commonly used when configuring:</p>
+        <ul>
+          <li>Google Sign-In</li>
+          <li>Firebase Authentication</li>
+          <li>Android OAuth 2.0 clients</li>
+          <li>Firebase phone authentication</li>
+          <li>Android App Links</li>
+          <li>Firebase App Check with Play Integrity</li>
+          <li>Other certificate-based API integrations</li>
+        </ul>
+        <p>Different services require different fingerprints. For example, Android Google Sign-In uses the SHA-1 fingerprint along with your application's package name, while Android App Links use SHA-256.</p>
+      </section>
+
+      <section>
+        <h2>Why Does Google Sign-In Stop Working After Publishing an App?</h2>
+        <p>Many Android developers encounter the following situation:</p>
+        <ul>
+          <li>Google Sign-In works in Android Studio.</li>
+          <li>Google Sign-In works in a locally installed APK.</li>
+          <li>The app is successfully published on Google Play Store.</li>
+          <li>Google Sign-In stops working in the Play Store version.</li>
+        </ul>
+        <p>One common reason is a signing certificate mismatch.</p>
+        <p>When you develop an application locally, it may be signed using a debug or local release keystore. However, when you distribute your application through Google Play App Signing, Google signs the distributed application using its app signing key.</p>
+        <p>If the corresponding certificate fingerprint is not registered in your Firebase or Google Cloud project, Google Sign-In may fail. The solution is to register the correct SHA-1 certificate fingerprint from Google Play Console.</p>
+      </section>
+
+      <section>
+        <h2>How to Get SHA-1 and SHA-256 from Google Play Console</h2>
+        <p>Follow these six simple steps.</p>
+
+        <h3>Step 1: Open Google Play Console</h3>
+        <p>Visit the official Google Play Console at <a href="https://play.google.com/console/" target="_blank" rel="noopener noreferrer">https://play.google.com/console/</a> and sign in using your Google Play Developer account.</p>
+        <p>Select the Android application for which you want to obtain the SHA certificate fingerprints. You will be redirected to your application's dashboard.</p>
+        <figure class="guide-figure">
+          <img src="../assets/images/guides/play-console-sha1-sha256/01-dashboard.png" alt="Google Play Console Dashboard" loading="lazy">
+          <figcaption>Screenshot 1: Google Play Console Dashboard</figcaption>
+        </figure>
+
+        <h3>Step 2: Open the Protected with Play Section</h3>
+        <p>On the left side of your application dashboard, locate the navigation sidebar. Hover over the sidebar icons to expand the menu if necessary.</p>
+        <p>Find the <strong>Protected with Play</strong> option, represented by a shield icon, and click on it.</p>
+        <figure class="guide-figure">
+          <img src="../assets/images/guides/play-console-sha1-sha256/02-protected-with-play-sidebar.png" alt="Protected with Play option in the left sidebar" loading="lazy">
+          <figcaption>Screenshot 2: Protected with Play option in the left sidebar</figcaption>
+        </figure>
+
+        <h3>Step 3: What If You Cannot Find App Integrity?</h3>
+        <p>In the previous Google Play Console navigation, developers could find signing certificates under <strong>Test and release → App integrity</strong>.</p>
+        <p>If you open App Integrity in the updated interface, you may see the message: <strong>“App integrity settings have moved.”</strong></p>
+        <p>Click the <strong>Go to Protected with Play</strong> button to be redirected to the appropriate protection settings page.</p>
+        <figure class="guide-figure">
+          <img src="../assets/images/guides/play-console-sha1-sha256/03-app-integrity-navigation.png" alt="App Integrity navigation in Google Play Console" loading="lazy">
+          <figcaption>Screenshot 3: App Integrity navigation</figcaption>
+        </figure>
+        <figure class="guide-figure">
+          <img src="../assets/images/guides/play-console-sha1-sha256/04-app-integrity-settings-moved.png" alt="App integrity settings have moved message" loading="lazy">
+          <figcaption>Screenshot 4: App integrity settings have moved message</figcaption>
+        </figure>
+        <p><em>Note: The exact menu layout may vary depending on your account, permissions, and Play Console interface.</em></p>
+
+        <h3>Step 4: Expand Play Store Protection</h3>
+        <p>Once you are on the Protected with Play page, you will see several security and protection sections, including:</p>
+        <ul>
+          <li>Automatic protection</li>
+          <li>Play Integrity API</li>
+          <li>Play Store protection</li>
+          <li>Play Billing protection</li>
+        </ul>
+        <p>Find the <strong>Play Store protection</strong> section and click the downward arrow on the right side to expand it.</p>
+        <figure class="guide-figure">
+          <img src="../assets/images/guides/play-console-sha1-sha256/05-protected-with-play.png" alt="Play Store protection section" loading="lazy">
+          <figcaption>Screenshot 5: Play Store protection section</figcaption>
+        </figure>
+
+        <h3>Step 5: Click Manage Play App Signing</h3>
+        <p>Inside the expanded Play Store protection section, locate the <strong>Protect app signing key</strong> option. If your application uses Google Play App Signing, you may see the status: <strong>Releases signed by Play</strong>.</p>
+        <p>Click the <strong>Manage Play app signing</strong> button to open your application's App signing page.</p>
+        <figure class="guide-figure">
+          <img src="../assets/images/guides/play-console-sha1-sha256/06-manage-play-app-signing.png" alt="Manage Play app signing button" loading="lazy">
+          <figcaption>Screenshot 6: Manage Play app signing button</figcaption>
+        </figure>
+
+        <h3>Step 6: Copy SHA-1 and SHA-256 Certificate Fingerprints</h3>
+        <p>On the App signing page, you will find two important sections:</p>
+        <ol>
+          <li>App signing key (In use)</li>
+          <li>Upload key</li>
+        </ol>
+        <p>Under the <strong>App signing key (In use)</strong> section, locate <strong>SHA-1 certificate fingerprint</strong> and <strong>SHA-256 certificate fingerprint</strong>, and copy both using their respective copy options.</p>
+        <figure class="guide-figure">
+          <img src="../assets/images/guides/play-console-sha1-sha256/07-sha1-sha256-app-signing.png" alt="App signing key SHA-1 and SHA-256 fingerprints" loading="lazy">
+          <figcaption>Screenshot 7: App signing key SHA-1 and SHA-256 fingerprints</figcaption>
+        </figure>
+        <div class="guide-callout">
+          <strong>Important:</strong> If you are fixing Google Sign-In for an application downloaded from the Google Play Store, use the fingerprint from the <strong>App signing key</strong> section, not just the Upload key section.
+        </div>
+      </section>
+
+      <section>
+        <h2>App Signing Key vs Upload Key: What Is the Difference?</h2>
+        <p>Google Play Console displays different signing certificates, which often creates confusion among new developers.</p>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>App Signing Key</th>
+                <th>Upload Key</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Purpose</td>
+                <td>Signs the distributed Android app</td>
+                <td>Authenticates uploaded app bundles or APKs</td>
+              </tr>
+              <tr>
+                <td>Used by</td>
+                <td>Google Play App Signing</td>
+                <td>Application developer</td>
+              </tr>
+              <tr>
+                <td>Play Store installation</td>
+                <td>Yes</td>
+                <td>Not normally</td>
+              </tr>
+              <tr>
+                <td>Production Google Sign-In</td>
+                <td>Register this fingerprint</td>
+                <td>Not sufficient on its own</td>
+              </tr>
+              <tr>
+                <td>Local APK testing</td>
+                <td>Only if signed with this key</td>
+                <td>Applicable if the APK uses this key</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The upload key is used to verify that an uploaded application release comes from an authorized developer. The app signing key is used to sign the application delivered to users through Google Play. Both certificates can be different.</p>
+      </section>
+
+      <section>
+        <h2>How to Add SHA-1 and SHA-256 to Firebase</h2>
+        <p>After copying the fingerprints from Google Play Console, follow these steps to configure your Firebase project.</p>
+
+        <h3>Step 1: Open Firebase Console</h3>
+        <p>Visit <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer">https://console.firebase.google.com/</a>, sign in, and select the Firebase project connected to your Android application.</p>
+
+        <h3>Step 2: Open Project Settings</h3>
+        <p>Click the settings icon next to Project Overview, select <strong>Project settings</strong>, and open the <strong>General</strong> tab. Scroll down to the <strong>Your apps</strong> section and select your Android application.</p>
+
+        <h3>Step 3: Add Certificate Fingerprints</h3>
+        <p>Find the <strong>SHA certificate fingerprints</strong> section, click <strong>Add fingerprint</strong>, paste the SHA-1 certificate fingerprint copied from the App signing key section of Google Play Console, and click <strong>Save</strong>. Repeat the process to register the SHA-256 fingerprint if your Firebase features require it.</p>
+        <p>You can register multiple certificate fingerprints for the same Firebase Android application, including debug, local release, and Play Store signing fingerprints. You do not need to remove your existing debug SHA-1 fingerprint.</p>
+
+        <h3>Step 4: Enable Google Authentication</h3>
+        <p>In Firebase Console, navigate to <strong>Authentication → Sign-in method → Google</strong>. Enable the Google authentication provider if it is not already enabled, configure the required project support email, and save your changes.</p>
+
+        <h3>Step 5: Update google-services.json</h3>
+        <p>Go back to your Firebase project settings, download the updated <code>google-services.json</code> configuration file, and replace the existing file in your Android project:</p>
+        <ul>
+          <li>Native Android: <code>app/google-services.json</code></li>
+          <li>React Native &amp; Flutter: <code>android/app/google-services.json</code></li>
+        </ul>
+        <p>If the configuration file or application code has changed, rebuild your Android application and prepare an updated release. Test Google Sign-In using a version distributed through a Google Play testing track before rolling out the update to production.</p>
+      </section>
+
+      <section>
+        <h2>How to Configure SHA-1 in Google Cloud Console</h2>
+        <p>If your application uses Google OAuth directly instead of Firebase Authentication, you may need to configure an Android OAuth client in Google Cloud:</p>
+        <ol>
+          <li>Open <a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">https://console.cloud.google.com/</a></li>
+          <li>Select the Google Cloud project associated with your application.</li>
+          <li>Open Google Auth Platform and navigate to <strong>Clients</strong>, or use <strong>APIs &amp; Services → Credentials</strong> where available.</li>
+          <li>Create or locate an Android OAuth 2.0 Client ID.</li>
+          <li>Enter the exact Android package name.</li>
+          <li>Enter the SHA-1 certificate fingerprint from Google Play Console.</li>
+          <li>Save your configuration.</li>
+        </ol>
+        <p>For example, if your Android application package name is <code>com.example.myapp</code>, the same package name must be registered in your Android OAuth client configuration. Android OAuth clients use SHA-1 for certificate identification — do not enter SHA-256 in the SHA-1 field.</p>
+        <p>If your application requests Google ID tokens for a backend service, also verify that you are using the correct Web or server OAuth Client ID wherever required by your authentication SDK.</p>
+      </section>
+
+      <section>
+        <h2>How to Find Your Local Debug SHA-1 and SHA-256</h2>
+        <p>If you also want to support Google Sign-In during local development, you can obtain your debug certificate fingerprints using Gradle:</p>
+        <ul>
+          <li>Windows: <code>gradlew.bat signingReport</code></li>
+          <li>macOS or Linux: <code>./gradlew signingReport</code></li>
+        </ul>
+        <p>React Native and Flutter developers should normally run these commands inside the <code>android</code> directory. The signing report displays the build variant, keystore location, SHA-1 fingerprint, and SHA-256 fingerprint.</p>
+        <p>Remember that the local signing report does not automatically provide the Google-managed app signing certificate. For your Play Store version, obtain the app signing fingerprint directly from Google Play Console.</p>
+      </section>
+
+      <section>
+        <h2>Common Google Sign-In Errors and Their Solutions</h2>
+        <h3>1. Google Sign-In Developer Error 10</h3>
+        <p>This error is commonly associated with an incorrect Google Sign-In configuration in legacy Android authentication integrations. Check the following:</p>
+        <ul>
+          <li>Correct SHA-1 fingerprint</li>
+          <li>Correct Android package name</li>
+          <li>Correct OAuth Client ID</li>
+          <li>Updated <code>google-services.json</code> file</li>
+          <li>Correct Firebase or Google Cloud project</li>
+        </ul>
+
+        <h3>2. Google Sign-In Works Locally but Not on Play Store</h3>
+        <p>Check whether you have registered the App signing key SHA-1 fingerprint from Google Play Console. Registering only the debug or upload certificate fingerprint may not authorize the Play Store version.</p>
+
+        <h3>3. App Integrity Option Is Missing</h3>
+        <p>Open <strong>Protected with Play</strong> from the left sidebar, expand <strong>Play Store protection</strong>, and select <strong>Manage Play app signing</strong>. If the option remains unavailable, check your Play Console account permissions and whether your application uses Play App Signing.</p>
+
+        <h3>4. Google Sign-In Is Still Not Working After Adding SHA-1</h3>
+        <p>Verify that Google authentication is enabled, the package name matches the installed app, the fingerprint belongs to the certificate used to sign the installed app, the correct Firebase project is connected, the OAuth consent configuration is appropriate, the correct Web Client ID is used if required, and any updated configuration file is included in the application build.</p>
+
+        <h3>5. SHA-1 Already Exists in Another Project</h3>
+        <p>This can happen when the same package name and certificate fingerprint combination is associated with an existing OAuth client in another Google Cloud project. Identify the project that owns the existing credentials before making changes, and do not delete production OAuth credentials without understanding which applications depend on them.</p>
+      </section>
+
+      <section>
+        <h2>Production Google Sign-In Checklist</h2>
+        <ul>
+          <li>Correct Android package name.</li>
+          <li>Debug SHA-1 registered for development.</li>
+          <li>Google Play App signing SHA-1 registered for production.</li>
+          <li>SHA-256 registered where required.</li>
+          <li>Google authentication provider enabled.</li>
+          <li>Correct OAuth Client ID configured.</li>
+          <li>Updated Firebase configuration included if required.</li>
+          <li>Google Sign-In tested on a Play Store-distributed build.</li>
+          <li>Production authentication verified before full rollout.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <div class="faq-item" style="padding: 1.25rem;">
+            <h4 style="margin: 0 0 0.5rem 0; color: var(--text-main);">1. Where can I find SHA-1 in the new Google Play Console?</h4>
+            <p style="margin: 0; color: var(--text-muted); line-height: 1.6;">
+              Open your application in Google Play Console, navigate to Protected with Play, expand Play Store protection, and click Manage Play app signing. You will find SHA-1 under the App signing key section.
+            </p>
+          </div>
+          <div class="faq-item" style="padding: 1.25rem;">
+            <h4 style="margin: 0 0 0.5rem 0; color: var(--text-main);">2. Where has App Integrity moved in Google Play Console?</h4>
+            <p style="margin: 0; color: var(--text-muted); line-height: 1.6;">
+              In the updated interface shown in this guide, App Integrity settings are accessible through Protected with Play.
+            </p>
+          </div>
+          <div class="faq-item" style="padding: 1.25rem;">
+            <h4 style="margin: 0 0 0.5rem 0; color: var(--text-main);">3. Is SHA-256 required for Google Sign-In?</h4>
+            <p style="margin: 0; color: var(--text-muted); line-height: 1.6;">
+              Android Google Sign-In primarily requires the SHA-1 fingerprint associated with the application's signing certificate. SHA-256 is used by other security and authentication-related services, depending on their requirements.
+            </p>
+          </div>
+          <div class="faq-item" style="padding: 1.25rem;">
+            <h4 style="margin: 0 0 0.5rem 0; color: var(--text-main);">4. Should I use the Upload key or App signing key for Firebase?</h4>
+            <p style="margin: 0; color: var(--text-muted); line-height: 1.6;">
+              For the app distributed through Google Play App Signing, register the App signing key fingerprint. For locally installed APKs, register the fingerprint of the certificate actually used to sign that APK.
+            </p>
+          </div>
+          <div class="faq-item" style="padding: 1.25rem;">
+            <h4 style="margin: 0 0 0.5rem 0; color: var(--text-main);">5. Can I add multiple SHA-1 fingerprints to Firebase?</h4>
+            <p style="margin: 0; color: var(--text-muted); line-height: 1.6;">
+              Yes. Firebase allows multiple certificate fingerprints for an Android application. This is useful when supporting debug builds, local release builds, and Google Play Store versions.
+            </p>
+          </div>
+          <div class="faq-item" style="padding: 1.25rem;">
+            <h4 style="margin: 0 0 0.5rem 0; color: var(--text-main);">6. Can I get SHA-1 without Android Studio?</h4>
+            <p style="margin: 0; color: var(--text-muted); line-height: 1.6;">
+              Yes. If your application uses Google Play App Signing, you can obtain the app signing SHA-1 and SHA-256 fingerprints directly from Google Play Console without opening Android Studio.
+            </p>
+          </div>
+          <div class="faq-item" style="padding: 1.25rem;">
+            <h4 style="margin: 0 0 0.5rem 0; color: var(--text-main);">7. Do I need to publish my app again after adding SHA-1?</h4>
+            <p style="margin: 0; color: var(--text-muted); line-height: 1.6;">
+              Not necessarily. If the problem is only a missing server-side certificate registration, it may be resolved without publishing a new version. However, if you change your application's configuration file, OAuth Client ID, or authentication code, you will need to rebuild and distribute the updated application.
+            </p>
+          </div>
+          <div class="faq-item" style="padding: 1.25rem;">
+            <h4 style="margin: 0 0 0.5rem 0; color: var(--text-main);">8. Is it safe to share SHA-1 and SHA-256 certificate fingerprints?</h4>
+            <p style="margin: 0; color: var(--text-muted); line-height: 1.6;">
+              Certificate fingerprints are public certificate identifiers, not private signing keys. However, you should never share your private keystore, keystore passwords, signing credentials, or confidential developer account information.
+            </p>
+          </div>
+          <div class="faq-item" style="padding: 1.25rem;">
+            <h4 style="margin: 0 0 0.5rem 0; color: var(--text-main);">9. Do these steps work for Flutter and React Native apps?</h4>
+            <p style="margin: 0; color: var(--text-muted); line-height: 1.6;">
+              Yes. The signing certificate configuration applies to Android applications built using Flutter, React Native, Kotlin, Java, and other Android development frameworks.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Conclusion</h2>
+        <p>Finding SHA-1 and SHA-256 certificate fingerprints in Google Play Console is straightforward once you know where the signing settings are located. In the updated interface, navigate to <strong>Protected with Play</strong>, expand <strong>Play Store protection</strong>, and open <strong>Manage Play app signing</strong>.</p>
+        <p>Always register the certificate fingerprint associated with the actual installed application, particularly when configuring Firebase Authentication or Google Sign-In for a production release.</p>
+      </section>
+
+      <section>
+        <h2>Official References</h2>
+        <ul>
+          <li>Android App Signing: <a href="https://developer.android.com/studio/publish/app-signing" target="_blank" rel="noopener noreferrer">developer.android.com/studio/publish/app-signing</a></li>
+          <li>Firebase Google Authentication: <a href="https://firebase.google.com/docs/auth/android/google-signin" target="_blank" rel="noopener noreferrer">firebase.google.com/docs/auth/android/google-signin</a></li>
+          <li>Google Client Authentication: <a href="https://developers.google.com/android/guides/client-auth" target="_blank" rel="noopener noreferrer">developers.google.com/android/guides/client-auth</a></li>
+          <li>Google OAuth Credentials: <a href="https://developers.google.com/workspace/guides/create-credentials" target="_blank" rel="noopener noreferrer">developers.google.com/workspace/guides/create-credentials</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer" style="margin-top: 4rem;">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-logo" style="margin-bottom: 1rem;">
+          <div class="brand-icon">⚡</div>
+          <div class="brand-text">Rozgar<span>Tools</span></div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+          RozgarTools is a premier open-access utility portal providing 100% free, client-side document processing, career utilities, and calculation tools for students, job aspirants, and working professionals across India.
+        </p>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 1rem;">Popular Utilities</h4>
+        <ul style="list-style: none; font-size: 0.9rem; line-height: 2;">
+          <li><a href="../tools/govt-photo-resizer.html">Govt Photo Resizer (20KB - 50KB)</a></li>
+          <li><a href="../tools/passport-photo-sheet-maker.html">Passport Photo Sheet Maker</a></li>
+          <li><a href="../tools/resume-builder.html">ATS Resume Builder</a></li>
+          <li><a href="../tools/typing-test.html">Typing Speed Test (30/35 WPM)</a></li>
+          <li><a href="../tools/salary-calculator.html">In-Hand Salary Calculator</a></li>
+          <li><a href="../tools/merge-pdf.html">Merge PDF Documents</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 1rem;">Knowledge &amp; Legal</h4>
+        <ul style="list-style: none; font-size: 0.9rem; line-height: 2;">
+          <li><a href="../guides/index.html"><strong>Knowledge Hub (All Guides)</strong></a></li>
+          <li><a href="../about-us.html">About Us &amp; Editorial Team</a></li>
+          <li><a href="../privacy-policy.html">Privacy Policy (Zero Data Retention)</a></li>
+          <li><a href="../terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="../disclaimer.html">Disclaimer</a></li>
+          <li><a href="../contact-us.html">Contact Us &amp; Support</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+        <span>© 2026 RozgarTools. All rights reserved.</span>
+        <span>🔒 100% Client-Side Privacy • Zero Server Uploads</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/js/theme.js"></script>
+</body>
+</html>

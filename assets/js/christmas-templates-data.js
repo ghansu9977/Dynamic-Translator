@@ -1,5 +1,117 @@
 window.CHRISTMAS_TEMPLATES = [
   {
+    "id": "00-storybook-santa",
+    "name": "3D Storybook Santa (Trending)",
+    "category": "premium",
+    "width": 1200,
+    "height": 800,
+    "svg": "premium/00-storybook-santa.svg",
+    "thumbnail": "thumbnails/premium/00-storybook-santa.jpg",
+    "editableText": [
+      {
+        "id": "heading",
+        "default": "Merry Christmas",
+        "x": 710,
+        "y": 235,
+        "fontSize": 76,
+        "fill": "#9e1118",
+        "fontFamily": "serif",
+        "textAnchor": "middle",
+        "fontWeight": "bold"
+      },
+      {
+        "id": "wish",
+        "default": "Wishing you love, peace & countless blessings",
+        "x": 710,
+        "y": 330,
+        "fontSize": 25,
+        "fill": "#2d241e",
+        "fontFamily": "sans-serif",
+        "textAnchor": "middle",
+        "fontWeight": "normal"
+      },
+      {
+        "id": "year",
+        "default": "From:",
+        "x": 555,
+        "y": 598,
+        "fontSize": 26,
+        "fill": "#8b1e24",
+        "fontFamily": "serif",
+        "textAnchor": "start",
+        "fontWeight": "bold"
+      },
+      {
+        "id": "name",
+        "default": "Your Name",
+        "x": 710,
+        "y": 650,
+        "fontSize": 42,
+        "fill": "#14532d",
+        "fontFamily": "serif",
+        "textAnchor": "middle",
+        "fontWeight": "bold"
+      }
+    ],
+    "photoSlots": []
+  },
+  {
+    "id": "00-royal-gold-ai",
+    "name": "Royal Gold & Emerald (New)",
+    "category": "premium",
+    "width": 1080,
+    "height": 1350,
+    "svg": "premium/00-royal-gold-ai.svg",
+    "thumbnail": "thumbnails/premium/00-royal-gold-ai.jpg",
+    "editableText": [
+      {
+        "id": "heading",
+        "default": "Merry Christmas",
+        "x": 540,
+        "y": 420,
+        "fontSize": 86,
+        "fill": "#f7e29c",
+        "fontFamily": "serif",
+        "textAnchor": "middle",
+        "fontWeight": "bold"
+      },
+      {
+        "id": "year",
+        "default": "2 0 2 6",
+        "x": 540,
+        "y": 485,
+        "fontSize": 32,
+        "fill": "#e7c57d",
+        "fontFamily": "sans-serif",
+        "textAnchor": "middle",
+        "fontWeight": "normal"
+      },
+      {
+        "id": "wish",
+        "default": "Wishing you joy, peace & prosperity",
+        "x": 540,
+        "y": 875,
+        "fontSize": 32,
+        "fill": "#fff8e7",
+        "fontFamily": "sans-serif",
+        "textAnchor": "middle",
+        "fontWeight": "normal"
+      },
+      {
+        "id": "name",
+        "default": "Your Name",
+        "x": 540,
+        "y": 945,
+        "fontSize": 46,
+        "fill": "#f7e29c",
+        "fontFamily": "serif",
+        "textAnchor": "middle",
+        "fontWeight": "bold"
+      }
+    ],
+    "photoSlots": []
+  },
+  {
     "id": "01-evergreen-premium",
     "name": "Evergreen Premium",
     "category": "premium",
