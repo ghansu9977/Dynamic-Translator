@@ -1977,5 +1977,16 @@
 
   <!-- Core JavaScript -->
   <script src="assets/js/main.js?v=3.6" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var navItems = document.querySelectorAll('.mobile-bottom-app-bar .bottom-nav-item');
+      navItems.forEach(function (item) {
+        item.addEventListener('click', function () {
+          navItems.forEach(function (el) { el.classList.remove('active'); });
+          item.classList.add('active');
+        });
+      });
+    });
+  </script>
 </body>
 </html>
