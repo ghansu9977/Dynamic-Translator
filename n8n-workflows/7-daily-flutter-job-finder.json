@@ -1,0 +1,93 @@
+{
+  "name": "7. Daily Job Finder (MERN + Flutter + Backend | 2 Yrs Exp)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "daily-9am",
+      "name": "Daily 9 AM Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://remoteok.com/api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "User-Agent", "value": "JobFinderBot/1.0" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "fetch-remoteok",
+      "name": "Fetch RemoteOK Jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [420, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://remotive.com/api/remote-jobs?limit=50",
+        "options": {}
+      },
+      "id": "fetch-arbeitnow",
+      "name": "Fetch Remotive Jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "executeOnce": true,
+      "position": [640, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const keywords = ['flutter', 'mern', 'react', 'node', 'nodejs', 'full stack', 'fullstack', 'backend', 'mongodb', 'express', 'javascript', 'typescript'];\nconst avoidSenior = ['senior', 'lead', 'principal', 'staff', 'architect', 'manager', 'director', '5+ years', '7+ years', '10+ years'];\nconst sevenDaysAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;\n\nconst matchesSkill = (text) => {\n  const t = (text || '').toLowerCase();\n  const hasSkill = keywords.some(k => t.includes(k));\n  const isTooSenior = avoidSenior.some(s => t.includes(s));\n  return hasSkill && !isTooSenior;\n};\n\nconst remoteOkRaw = $('Fetch RemoteOK Jobs').all().map(i => i.json).filter(j => j && j.position);\nconst remotiveRaw = $('Fetch Remotive Jobs').first().json.jobs || [];\n\nconst results = [];\n\nfor (const j of remoteOkRaw) {\n  const postTime = j.epoch ? j.epoch * 1000 : Date.parse(j.date || '');\n  if (postTime && postTime < sevenDaysAgo) continue;\n  const text = `${j.position} ${(j.tags || []).join(' ')}`;\n  if (matchesSkill(text)) {\n    results.push({ title: j.position, company: j.company, url: j.url });\n  }\n  if (results.length >= 6) break;\n}\n\nfor (const j of remotiveRaw) {\n  const postTime = Date.parse(j.publication_date || '');\n  if (postTime && postTime < sevenDaysAgo) continue;\n  const text = `${j.title} ${(j.tags || []).join(' ')}`;\n  if (matchesSkill(text)) {\n    results.push({ title: j.title, company: j.company_name, url: j.url });\n  }\n  if (results.length >= 12) break;\n}\n\nif (results.length === 0) {\n  return [{ json: { message: '💼 Pichle 7 din mein MERN / Flutter / Backend (2 Yrs Exp) ke liye koi naya matching job nahi mila.' } }];\n}\n\nconst lines = ['💼 *Latest MERN + Flutter + Backend Jobs (Last 7 Days)*\\n'];\nfor (const r of results) {\n  lines.push(`• *${r.title}* — ${r.company}\\n  ${r.url}`);\n}\n\nreturn [{ json: { message: lines.join('\\n') } }];"
+      },
+      "id": "filter-jobs",
+      "name": "Filter MERN & Flutter Jobs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [860, 300]
+    },
+    {
+      "parameters": {
+        "chatId": "1385441760",
+        "text": "={{ $json.message }}",
+        "additionalFields": {
+          "parse_mode": "Markdown",
+          "disable_web_page_preview": true,
+          "appendAttribution": false
+        }
+      },
+      "id": "send-jobs",
+      "name": "Send Jobs on Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.1,
+      "position": [1080, 300]
+    }
+  ],
+  "connections": {
+    "Daily 9 AM Trigger": {
+      "main": [[{ "node": "Fetch RemoteOK Jobs", "type": "main", "index": 0 }]]
+    },
+    "Fetch RemoteOK Jobs": {
+      "main": [[{ "node": "Fetch Remotive Jobs", "type": "main", "index": 0 }]]
+    },
+    "Fetch Remotive Jobs": {
+      "main": [[{ "node": "Filter MERN & Flutter Jobs", "type": "main", "index": 0 }]]
+    },
+    "Filter MERN & Flutter Jobs": {
+      "main": [[{ "node": "Send Jobs on Telegram", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "3. API Key Generation Alert & Welcome Email",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "new-api-key",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook (New API Key)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "=🔑 *New API Key Generated!*\nEmail: {{ $json.body.email || 'Anonymous' }}\nKey Prefix: {{ ($json.body.apiKey || '').slice(0, 8) }}...",
+        "additionalFields": { "parse_mode": "Markdown", "appendAttribution": false }
+      },
+      "id": "notify-admin",
+      "name": "Notify Admin (Telegram)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.1,
+      "position": [480, 200]
+    },
+    {
+      "parameters": {
+        "fromEmail": "noreply@yourdomain.com",
+        "toEmail": "={{ $json.body.email }}",
+        "subject": "Your Dynamic Translator API Key is Ready 🚀",
+        "text": "Hi there,\n\nThanks for generating an API key on Dynamic Translator!\n\nYou can test your key directly in our Playground or start making POST requests.\n\nHappy coding!"
+      },
+      "id": "send-welcome",
+      "name": "Send Welcome Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [480, 400]
+    }
+  ],
+  "connections": {
+    "Webhook (New API Key)": {
+      "main": [
+        [
+          { "node": "Notify Admin (Telegram)", "type": "main", "index": 0 },
+          { "node": "Send Welcome Email", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

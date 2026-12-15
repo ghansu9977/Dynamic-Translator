@@ -1,0 +1,82 @@
+{
+  "name": "2. Auto SEO Blog & Dev.to Cross-Poster",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 3,
+              "triggerAtHour": 10
+            }
+          ]
+        }
+      },
+      "id": "blog-schedule",
+      "name": "Every 3 Days Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const topics = [\n  'How to Add Instant Multi-Language Support to a React App',\n  'Best Free Translation API Alternatives for Node.js Developers',\n  'Why Dynamic API Translation Beats Static JSON i18n Files',\n  'How to Localize Your SaaS Landing Page in 5 Minutes'\n];\nconst topic = topics[Math.floor(Math.random() * topics.length)];\nreturn [{ json: { topic } }];"
+      },
+      "id": "pick-topic",
+      "name": "Pick SEO Topic",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [420, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=YOUR_GEMINI_API_KEY",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [{\n    \"parts\": [{\n      \"text\": \"Write a concise, developer-focused SEO blog post in clean Markdown about: {{ $json.topic }}. Include a short code example using a REST Translation API and mention trying the live Playground at Dynamic Translator. Output ONLY the Markdown article body (no JSON, no wrapping code fences).\"\n    }]\n  }]\n}",
+        "options": {}
+      },
+      "id": "gemini-generate",
+      "name": "Generate Blog (Gemini Free)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [640, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://dev.to/api/articles",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "api-key", "value": "YOUR_DEVTO_API_KEY" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"article\": {\n    \"title\": \"{{ $('Pick SEO Topic').first().json.topic }}\",\n    \"published\": false,\n    \"body_markdown\": {{ JSON.stringify($json.candidates[0].content.parts[0].text) }},\n    \"tags\": [\"webdev\", \"javascript\", \"api\", \"i18n\"]\n  }\n}",
+        "options": {}
+      },
+      "id": "devto-draft",
+      "name": "Save Draft on Dev.to",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [880, 300]
+    }
+  ],
+  "connections": {
+    "Every 3 Days Trigger": {
+      "main": [[{ "node": "Pick SEO Topic", "type": "main", "index": 0 }]]
+    },
+    "Pick SEO Topic": {
+      "main": [[{ "node": "Generate Blog (Gemini Free)", "type": "main", "index": 0 }]]
+    },
+    "Generate Blog (Gemini Free)": {
+      "main": [[{ "node": "Save Draft on Dev.to", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

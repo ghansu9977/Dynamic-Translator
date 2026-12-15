@@ -1,0 +1,90 @@
+{
+  "name": "1. Daily Lead & Opportunity Finder (Reddit + HackerNews -> Telegram)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Daily 9 AM Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://hn.algolia.com/api/v1/search_by_date?query=translation%20API%20OR%20i18n&tags=story,ask_hn&hitsPerPage=10",
+        "options": {}
+      },
+      "id": "hn-search",
+      "name": "Search HackerNews",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [440, 200]
+    },
+    {
+      "parameters": {
+        "url": "https://dev.to/api/articles?tag=i18n&per_page=5",
+        "options": {}
+      },
+      "id": "reddit-search",
+      "name": "Search Dev.to",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [440, 400]
+    },
+    {
+      "parameters": {
+        "jsCode": "const hnHits = $('Search HackerNews').first().json.hits || [];\nconst devtoPosts = $('Search Dev.to').all().map(i => i.json).filter(p => p && p.title);\n\nlet lines = ['🔍 *Daily Translation / i18n Leads*\\n'];\n\nif (hnHits.length > 0) {\n  lines.push('*HackerNews:*');\n  for (const h of hnHits.slice(0, 5)) {\n    const url = h.url || `https://news.ycombinator.com/item?id=${h.objectID}`;\n    lines.push(`• ${h.title}\\n  ${url}`);\n  }\n}\n\nif (devtoPosts.length > 0) {\n  lines.push('\\n*Dev.to:*');\n  for (const p of devtoPosts.slice(0, 5)) {\n    lines.push(`• ${p.title}\\n  ${p.url}`);\n  }\n}\n\nreturn [{ json: { message: lines.join('\\n') } }];"
+      },
+      "id": "format-leads",
+      "name": "Format Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "={{ $json.message }}",
+        "additionalFields": {
+          "parse_mode": "Markdown",
+          "disable_web_page_preview": true,
+          "appendAttribution": false
+        }
+      },
+      "id": "telegram-send",
+      "name": "Send to Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.1,
+      "position": [900, 300]
+    }
+  ],
+  "connections": {
+    "Daily 9 AM Trigger": {
+      "main": [
+        [
+          { "node": "Search HackerNews", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Search HackerNews": {
+      "main": [[{ "node": "Search Dev.to", "type": "main", "index": 0 }]]
+    },
+    "Search Dev.to": {
+      "main": [[{ "node": "Format Digest", "type": "main", "index": 0 }]]
+    },
+    "Format Digest": {
+      "main": [[{ "node": "Send to Telegram", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}
