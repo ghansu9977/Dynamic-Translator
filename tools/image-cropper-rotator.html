@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <script>(function(){try{var s=localStorage.getItem('site-theme');var t=s?s:('dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Cropper &amp; Rotator Online Free (Passport, Signature, 90° &amp; Straighten) | RozgarTools</title>
+  <meta name="description" content="Free online Image Cropper & Rotator. Crop photos to Freeform, Passport (35x45mm), Signature (7:3), 1:1, or 16:9. Rotate 90°, straighten tilted documents, flip, and export in JPG/PNG/WebP under 20KB/50KB.">
+  <meta name="keywords" content="image cropper online, photo rotator online, crop passport photo online, rotate image 90 degrees, straighten scanned document, flip image horizontal, signature cropper ssc, image crop 20kb 50kb, free photo cropper no watermark">
+  <meta name="author" content="RozgarTools & Dynamic AI">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://www.rozgartools.store/tools/image-cropper-rotator.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.rozgartools.store/tools/image-cropper-rotator.html">
+  <meta property="og:title" content="Image Cropper & Rotator Online Free | RozgarTools">
+  <meta property="og:description" content="Crop, rotate 90°, straighten tilted photos/documents, flip & compress to exact KB. 100% private client-side tool.">
+  <meta property="og:image" content="https://www.rozgartools.store/assets/logo.png">
+  <meta property="og:site_name" content="RozgarTools">
+  <meta property="og:locale" content="hi_IN">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Image Cropper & Rotator Online Free | RozgarTools">
+  <meta name="twitter:description" content="Crop, rotate, straighten & flip photos online with Passport, Signature & 1:1 presets.">
+  <meta name="twitter:image" content="https://www.rozgartools.store/assets/logo.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KHNBCZ0Q3Q"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-KHNBCZ0Q3Q');
+  </script>
+
+  <!-- Google AdSense Verification -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8683798796115175" crossorigin="anonymous"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap">
+  </noscript>
+  <link rel="stylesheet" href="../assets/css/style.css?v=3.6">
+  <link rel="stylesheet" href="../assets/css/responsive.css?v=3.6">
+
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Image Cropper & Rotator Online",
+        "url": "https://www.rozgartools.store/tools/image-cropper-rotator.html",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.rozgartools.store/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.rozgartools.store/#tools-container" },
+          { "@type": "ListItem", "position": 3, "name": "Image Cropper & Rotator", "item": "https://www.rozgartools.store/tools/image-cropper-rotator.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .crop-workspace {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .crop-workspace { grid-template-columns: 1fr; }
+    }
+    .crop-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+    }
+    .crop-stage-box {
+      background: var(--bg-surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 520px;
+      position: relative;
+      text-align: center;
+    }
+    .canvas-container {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      user-select: none;
+      touch-action: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    #cropCanvas {
+      display: block;
+      max-width: 100%;
+      max-height: 560px;
+      height: auto;
+      cursor: crosshair;
+    }
+    .upload-zone {
+      border: 2px dashed var(--border-focus);
+      background: var(--primary-light);
+      border-radius: var(--radius-md);
+      padding: 1.4rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-bottom: 1rem;
+    }
+    .upload-zone:hover, .upload-zone.drag-over {
+      background: rgba(37, 99, 235, 0.2);
+      border-color: var(--primary);
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+    .form-control {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-size: 0.9rem;
+    }
+    .form-control:focus {
+      border-color: var(--primary);
+      outline: none;
+    }
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+    }
+    .ratio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+    }
+    .chip-btn {
+      padding: 0.5rem 0.45rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+    }
+    .chip-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+    }
+    .chip-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .chip-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-action {
+      width: 100%;
+      padding: 0.82rem 1rem;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-size: 0.95rem;
+      background: var(--primary);
+      color: #fff;
+      transition: transform 0.15s ease, background 0.2s;
+    }
+    .btn-action:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-action:active:not(:disabled) { transform: scale(0.98); }
+    .btn-action:disabled { opacity: 0.5; cursor: not-allowed; }
+    .section-divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 1rem 0;
+    }
+    .badge-free {
+      background: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .stage-topbar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .dim-pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(59, 130, 246, 0.14);
+      color: #60a5fa;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="../index.html" class="brand-logo">
+        <img src="../assets/logo.png" alt="RozgarTools Logo" class="brand-icon-img" width="38" height="38" loading="lazy">
+        <div class="brand-text">Rozgar<span>Tools</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="sarkari-rozgar-tools.html">Rozgar Portal</a>
+        <a href="photo-background-remover.html">BG Remover</a>
+        <a href="govt-photo-resizer.html">Photo Resizer</a>
+        <a href="../about-us.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="theme-toggle" aria-label="Toggle Theme">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container" style="padding-top: 1.5rem; padding-bottom: 3rem;">
+    <!-- Breadcrumb -->
+    <nav style="font-size: 0.85rem; color: var(--text-dim); margin-bottom: 0.75rem;">
+      <a href="../index.html" style="color: var(--primary);">Home</a> /
+      <a href="../index.html#tools-container" style="color: var(--primary);">Tools</a> /
+      <span>Image Cropper &amp; Rotator</span>
+    </nav>
+
+    <div style="text-align: center; max-width: 820px; margin: 0 auto 1.25rem;">
+      <span class="badge-free">⚡ 100% Free &amp; Client-Side • Zero Watermark</span>
+      <h1 style="font-size: clamp(1.6rem, 3vw, 2.3rem); margin: 0.5rem 0; font-weight: 800;">
+        Image Cropper &amp; Rotator Online
+      </h1>
+      <p style="color: var(--text-muted); font-size: 0.95rem;">
+        किसी भी फोटो, सिग्नेचर या डॉक्यूमेंट को आसानी से <strong>Crop</strong> करें, <strong>90° Rotate</strong> करें, तिरछी फोटो को <strong>Straighten</strong> करें और JPG/PNG/WebP में डाउनलोड करें।
+      </p>
+    </div>
+
+    <!-- Workspace -->
+    <div class="crop-workspace">
+      <!-- Left Controls -->
+      <div class="crop-panel">
+        <div class="upload-zone" id="uploadZone" onclick="document.getElementById('photoInput').click()">
+          <div style="font-size: 2rem; margin-bottom: 0.35rem;">✂️</div>
+          <strong style="color: var(--text-main); font-size: 0.95rem;">Upload Image (फोटो अपलोड करें)</strong>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">
+            Click, Drag &amp; Drop, or Ctrl+V Paste (JPG, PNG, WebP)
+          </p>
+          <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" style="display: none;">
+        </div>
+
+        <!-- Aspect Ratio Presets -->
+        <div class="form-group">
+          <label>Crop Aspect Ratio (फोटो अनुपात)</label>
+          <div class="ratio-grid" id="ratioGrid">
+            <button type="button" class="chip-btn active" data-ratio="free">Freeform</button>
+            <button type="button" class="chip-btn" data-ratio="0.7778">Passport (35×45)</button>
+            <button type="button" class="chip-btn" data-ratio="2.3333">Sign (7:3)</button>
+            <button type="button" class="chip-btn" data-ratio="1">Square (1:1)</button>
+            <button type="button" class="chip-btn" data-ratio="1.7778">16:9 Wide</button>
+            <button type="button" class="chip-btn" data-ratio="0.7071">A4 Doc</button>
+          </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- Rotate & Flip -->
+        <div class="form-group">
+          <label>Rotate &amp; Flip (घुमाएं और पलटें)</label>
+          <div class="btn-grid">
+            <button type="button" class="chip-btn" id="rotLeftBtn" disabled>⟲ Rotate -90°</button>
+            <button type="button" class="chip-btn" id="rotRightBtn" disabled>⟳ Rotate +90°</button>
+            <button type="button" class="chip-btn" id="flipHBtn" disabled>⇄ Flip Horizontal</button>
+            <button type="button" class="chip-btn" id="flipVBtn" disabled>⇅ Flip Vertical</button>
+          </div>
+        </div>
+
+        <!-- Fine Straighten -->
+        <div class="form-group">
+          <label for="straightenSlider">
+            <span>Fine Straighten (तिरछापन ठीक करें)</span>
+            <span id="straightenVal">0°</span>
+          </label>
+          <input type="range" id="straightenSlider" min="-45" max="45" value="0" step="0.5" class="form-control" style="padding: 0;" disabled>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- Export Settings -->
+        <div class="form-group">
+          <label for="formatSelect">Output Format</label>
+          <select id="formatSelect" class="form-control">
+            <option value="image/jpeg">JPG (Best for Forms &amp; Photos)</option>
+            <option value="image/png">PNG (Lossless Quality)</option>
+            <option value="image/webp">WebP (Smallest Web Size)</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="kbGroup">
+          <label for="targetKbSelect">Target File Size (Optional Compression)</label>
+          <select id="targetKbSelect" class="form-control">
+            <option value="0">High Quality (95%)</option>
+            <option value="50">Under 50 KB (SSC / UPSC Photo)</option>
+            <option value="20">Under 20 KB (Signature / Small Form)</option>
+            <option value="100">Under 100 KB (Document / NEET)</option>
+            <option value="200">Under 200 KB</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn-action" id="downloadBtn" disabled>
+          ⬇️ Crop &amp; Download Image
+        </button>
+        <p id="exportInfo" style="font-size: 0.78rem; color: var(--text-muted); text-align: center; margin-top: 0.55rem; min-height: 1.1rem;"></p>
+      </div>
+
+      <!-- Right Canvas Stage -->
+      <div class="crop-stage-box" id="stageDropZone">
+        <div class="stage-topbar">
+          <div class="dim-pill" id="cropDimPill">Upload an image to start cropping</div>
+          <div style="display:flex; gap:0.5rem;">
+            <button type="button" class="chip-btn" id="selectAllBtn" disabled>⛶ Full Image</button>
+            <button type="button" class="chip-btn" id="resetAllBtn" disabled>🔄 Reset</button>
+          </div>
+        </div>
+
+        <div id="emptyState" style="padding: 3rem 1rem; max-width: 420px;">
+          <div style="font-size: 3.2rem; margin-bottom: 0.75rem;">🖼️✂️</div>
+          <h3 style="margin-bottom: 0.5rem;">Drag, Resize &amp; Rotate Any Image</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+            मोबाइल से खींची गई तिरछी मार्कशीट, आधार कार्ड, सिग्नेचर या पासपोर्ट फोटो को सीधा करें और सही साइज में क्रॉप करें।
+          </p>
+        </div>
+
+        <div class="canvas-container" id="canvasWrap" style="display: none;">
+          <canvas id="cropCanvas"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Tools -->
+    <section style="margin-top: 2.5rem;">
+      <h3 style="margin-bottom: 1rem;">Related Photo &amp; Cyber Cafe Tools</h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+        <a href="photo-background-remover.html" style="display: flex; gap: 0.75rem; align-items: center; padding: 1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); text-decoration: none; color: inherit;">
+          <span style="font-size: 1.8rem;">🪄</span>
+          <div>
+            <strong style="display: block; font-size: 0.95rem;">BG Remover (White/Blue)</strong>
+            <span style="font-size: 0.8rem; color: var(--text-dim);">1-Click AI Background</span>
+          </div>
+        </a>
+        <a href="govt-photo-resizer.html" style="display: flex; gap: 0.75rem; align-items: center; padding: 1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); text-decoration: none; color: inherit;">
+          <span style="font-size: 1.8rem;">📐</span>
+          <div>
+            <strong style="display: block; font-size: 0.95rem;">Govt Photo Resizer</strong>
+            <span style="font-size: 0.8rem; color: var(--text-dim);">Exact 20KB &amp; 50KB</span>
+          </div>
+        </a>
+        <a href="passport-photo-sheet-maker.html" style="display: flex; gap: 0.75rem; align-items: center; padding: 1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); text-decoration: none; color: inherit;">
+          <span style="font-size: 1.8rem;">🖨️</span>
+          <div>
+            <strong style="display: block; font-size: 0.95rem;">Passport Photo Sheet</strong>
+            <span style="font-size: 0.8rem; color: var(--text-dim);">4x6 &amp; A4 Print Grid</span>
+          </div>
+        </a>
+        <a href="image-to-pdf.html" style="display: flex; gap: 0.75rem; align-items: center; padding: 1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); text-decoration: none; color: inherit;">
+          <span style="font-size: 1.8rem;">📑</span>
+          <div>
+            <strong style="display: block; font-size: 0.95rem;">Image to PDF</strong>
+            <span style="font-size: 0.8rem; color: var(--text-dim);">Documents to PDF</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- SEO Guide -->
+    <article style="margin-top: 2.5rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem;">
+      <h2 style="font-size: 1.4rem; margin-bottom: 0.85rem;">Why Use RozgarTools Image Cropper &amp; Rotator?</h2>
+      <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 1rem;">
+        ऑनलाइन फॉर्म भरते समय अक्सर फोटो या सिग्नेचर उल्टा अपलोड हो जाता है, या मोबाइल से खींचा गया डॉक्यूमेंट थोड़ा तिरछा होता है। यह टूल बिना किसी ऐप इंस्टॉल किए ब्राउज़र में ही 90° रोटेशन, -45° से +45° स्ट्रेटनिंग, और Passport/Signature क्रॉपिंग देता है।
+      </p>
+      <ul style="color: var(--text-muted); line-height: 1.8; margin-left: 1.25rem;">
+        <li><strong>Passport &amp; Signature Presets:</strong> 35×45mm पासपोर्ट रेशियो और 7:3 सिग्नेचर रेशियो पहले से सेट हैं।</li>
+        <li><strong>Fine Straighten:</strong> तिरछी मार्कशीट या सर्टिफिकेट को 0.5° की सटीकता से सीधा करें।</li>
+        <li><strong>Direct KB Compression:</strong> क्रॉप करने के बाद सीधे 20KB या 50KB के अंदर JPG डाउनलोड करें।</li>
+      </ul>
+    </article>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-logo" style="margin-bottom: 1rem;">
+          <div class="brand-icon">⚡</div>
+          <div class="brand-text">Rozgar<span>Tools</span></div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">
+          Free, fast, and 100% private web utilities and document tools for students, cyber cafes, and job seekers.
+        </p>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 1rem;">Popular Tools</h4>
+        <ul style="list-style: none; font-size: 0.9rem; line-height: 2;">
+          <li><a href="image-cropper-rotator.html">Image Cropper &amp; Rotator</a></li>
+          <li><a href="photo-background-remover.html">Photo Background Remover</a></li>
+          <li><a href="govt-photo-resizer.html">Photo Resizer (20KB/50KB)</a></li>
+          <li><a href="passport-photo-sheet-maker.html">Passport Photo Sheet Maker</a></li>
+          <li><a href="image-to-pdf.html">Image to PDF Converter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 1rem;">Important Links</h4>
+        <ul style="list-style: none; font-size: 0.9rem; line-height: 2;">
+          <li><a href="../about-us.html">About Us</a></li>
+          <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="../terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="../disclaimer.html">Disclaimer</a></li>
+          <li><a href="../contact-us.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+        <span>© 2026 RozgarTools. All rights reserved.</span>
+        <span>100% Privacy-First &amp; Client-Side</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js?v=3.6" defer></script>
+  <script>
+    (function() {
+      const photoInput = document.getElementById('photoInput');
+      const uploadZone = document.getElementById('uploadZone');
+      const stageDropZone = document.getElementById('stageDropZone');
+      const emptyState = document.getElementById('emptyState');
+      const canvasWrap = document.getElementById('canvasWrap');
+      const cropCanvas = document.getElementById('cropCanvas');
+      const ctx = cropCanvas.getContext('2d');
+
+      const cropDimPill = document.getElementById('cropDimPill');
+      const ratioGrid = document.getElementById('ratioGrid');
+      const rotLeftBtn = document.getElementById('rotLeftBtn');
+      const rotRightBtn = document.getElementById('rotRightBtn');
+      const flipHBtn = document.getElementById('flipHBtn');
+      const flipVBtn = document.getElementById('flipVBtn');
+      const straightenSlider = document.getElementById('straightenSlider');
+      const straightenVal = document.getElementById('straightenVal');
+      const formatSelect = document.getElementById('formatSelect');
+      const kbGroup = document.getElementById('kbGroup');
+      const targetKbSelect = document.getElementById('targetKbSelect');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const exportInfo = document.getElementById('exportInfo');
+      const selectAllBtn = document.getElementById('selectAllBtn');
+      const resetAllBtn = document.getElementById('resetAllBtn');
+
+      let sourceImg = null;
+      let rot90 = 0;       // 0, 90, 180, 270
+      let tiltDeg = 0;     // -45 .. 45
+      let flipH = false;
+      let flipV = false;
+      let aspectRatio = null; // null = freeform, else number w/h
+
+      // Offscreen transformed image canvas (full rotated/flipped image)
+      const workCanvas = document.createElement('canvas');
+      const workCtx = workCanvas.getContext('2d');
+
+      // Crop box in workCanvas coordinates
+      let crop = { x: 0, y: 0, w: 0, h: 0 };
+      let dragMode = null; // 'move', 'nw', 'ne', 'sw', 'se', 'n', 's', 'e', 'w'
+      let dragStart = { x: 0, y: 0, crop: null };
+
+      function loadFile(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          sourceImg = img;
+          rot90 = 0;
+          tiltDeg = 0;
+          flipH = false;
+          flipV = false;
+          straightenSlider.value = 0;
+          straightenVal.textContent = '0°';
+
+          emptyState.style.display = 'none';
+          canvasWrap.style.display = 'inline-block';
+
+          [rotLeftBtn, rotRightBtn, flipHBtn, flipVBtn, straightenSlider, downloadBtn, selectAllBtn, resetAllBtn].forEach(el => {
+            el.disabled = false;
+          });
+
+          rebuildTransformed(true);
+        };
+        img.src = url;
+      }
+
+      function rebuildTransformed(resetCrop = false) {
+        if (!sourceImg) return;
+        const totalRad = ((rot90 + tiltDeg) * Math.PI) / 180;
+        const iw = sourceImg.naturalWidth;
+        const ih = sourceImg.naturalHeight;
+
+        const absCos = Math.abs(Math.cos(totalRad));
+        const absSin = Math.abs(Math.sin(totalRad));
+        const outW = Math.max(1, Math.round(iw * absCos + ih * absSin));
+        const outH = Math.max(1, Math.round(iw * absSin + ih * absCos));
+
+        workCanvas.width = outW;
+        workCanvas.height = outH;
+        workCtx.save();
+        workCtx.clearRect(0, 0, outW, outH);
+        workCtx.translate(outW / 2, outH / 2);
+        workCtx.rotate(totalRad);
+        workCtx.scale(flipH ? -1 : 1, flipV ? -1 : 1);
+        workCtx.drawImage(sourceImg, -iw / 2, -ih / 2);
+        workCtx.restore();
+
+        if (resetCrop) {
+          initDefaultCrop();
+        } else {
+          clampCrop();
+        }
+        drawStage();
+      }
+
+      function initDefaultCrop() {
+        const W = workCanvas.width;
+        const H = workCanvas.height;
+        if (!aspectRatio) {
+          const padX = Math.round(W * 0.08);
+          const padY = Math.round(H * 0.08);
+          crop = { x: padX, y: padY, w: Math.max(20, W - padX * 2), h: Math.max(20, H - padY * 2) };
+        } else {
+          let cw = W * 0.84;
+          let ch = cw / aspectRatio;
+          if (ch > H * 0.84) {
+            ch = H * 0.84;
+            cw = ch * aspectRatio;
+          }
+          crop = {
+            x: Math.round((W - cw) / 2),
+            y: Math.round((H - ch) / 2),
+            w: Math.round(cw),
+            h: Math.round(ch)
+          };
+        }
+      }
+
+      function clampCrop() {
+        const W = workCanvas.width;
+        const H = workCanvas.height;
+        crop.w = Math.max(24, Math.min(crop.w, W));
+        crop.h = Math.max(24, Math.min(crop.h, H));
+        crop.x = Math.max(0, Math.min(crop.x, W - crop.w));
+        crop.y = Math.max(0, Math.min(crop.y, H - crop.h));
+      }
+
+      function drawStage() {
+        if (!sourceImg) return;
+        const W = workCanvas.width;
+        const H = workCanvas.height;
+        cropCanvas.width = W;
+        cropCanvas.height = H;
+
+        // Draw transformed image
+        ctx.clearRect(0, 0, W, H);
+        ctx.drawImage(workCanvas, 0, 0);
+
+        // Darken outside crop box
+        ctx.save();
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.58)';
+        ctx.beginPath();
+        ctx.rect(0, 0, W, H);
+        ctx.rect(crop.x, crop.y, crop.w, crop.h);
+        ctx.fill('evenodd');
+        ctx.restore();
+
+        // Crop border
+        const scale = Math.max(1, W / 700);
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2 * scale;
+        ctx.strokeRect(crop.x, crop.y, crop.w, crop.h);
+
+        // Rule of thirds grid
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+        ctx.lineWidth = 1 * scale;
+        ctx.beginPath();
+        ctx.moveTo(crop.x + crop.w / 3, crop.y);
+        ctx.lineTo(crop.x + crop.w / 3, crop.y + crop.h);
+        ctx.moveTo(crop.x + (crop.w * 2) / 3, crop.y);
+        ctx.lineTo(crop.x + (crop.w * 2) / 3, crop.y + crop.h);
+        ctx.moveTo(crop.x, crop.y + crop.h / 3);
+        ctx.lineTo(crop.x + crop.w, crop.y + crop.h / 3);
+        ctx.moveTo(crop.x, crop.y + (crop.h * 2) / 3);
+        ctx.lineTo(crop.x + crop.w, crop.y + (crop.h * 2) / 3);
+        ctx.stroke();
+
+        // Corner & edge handles
+        const hs = 9 * scale;
+        const handles = [
+          [crop.x, crop.y],
+          [crop.x + crop.w / 2, crop.y],
+          [crop.x + crop.w, crop.y],
+          [crop.x + crop.w, crop.y + crop.h / 2],
+          [crop.x + crop.w, crop.y + crop.h],
+          [crop.x + crop.w / 2, crop.y + crop.h],
+          [crop.x, crop.y + crop.h],
+          [crop.x, crop.y + crop.h / 2]
+        ];
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#0284c7';
+        ctx.lineWidth = 1.5 * scale;
+        for (const [hx, hy] of handles) {
+          ctx.fillRect(hx - hs / 2, hy - hs / 2, hs, hs);
+          ctx.strokeRect(hx - hs / 2, hy - hs / 2, hs, hs);
+        }
+
+        cropDimPill.textContent = `Crop Size: ${Math.round(crop.w)} × ${Math.round(crop.h)} px`;
+      }
+
+      function getPointerPos(e) {
+        const rect = cropCanvas.getBoundingClientRect();
+        return {
+          x: ((e.clientX - rect.left) / rect.width) * cropCanvas.width,
+          y: ((e.clientY - rect.top) / rect.height) * cropCanvas.height
+        };
+      }
+
+      function hitTest(px, py) {
+        const tol = Math.max(18, (cropCanvas.width / 500) * 18);
+        const nearL = Math.abs(px - crop.x) <= tol;
+        const nearR = Math.abs(px - (crop.x + crop.w)) <= tol;
+        const nearT = Math.abs(py - crop.y) <= tol;
+        const nearB = Math.abs(py - (crop.y + crop.h)) <= tol;
+
+        if (nearL && nearT) return 'nw';
+        if (nearR && nearT) return 'ne';
+        if (nearL && nearB) return 'sw';
+        if (nearR && nearB) return 'se';
+        if (nearT && px >= crop.x && px <= crop.x + crop.w) return 'n';
+        if (nearB && px >= crop.x && px <= crop.x + crop.w) return 's';
+        if (nearL && py >= crop.y && py <= crop.y + crop.h) return 'w';
+        if (nearR && py >= crop.y && py <= crop.y + crop.h) return 'e';
+        if (px >= crop.x && px <= crop.x + crop.w && py >= crop.y && py <= crop.y + crop.h) return 'move';
+        return null;
+      }
+
+      cropCanvas.addEventListener('pointerdown', (e) => {
+        if (!sourceImg) return;
+        const pos = getPointerPos(e);
+        dragMode = hitTest(pos.x, pos.y);
+        if (!dragMode) return;
+        dragStart = { x: pos.x, y: pos.y, crop: { ...crop } };
+        cropCanvas.setPointerCapture(e.pointerId);
+      });
+
+      cropCanvas.addEventListener('pointermove', (e) => {
+        if (!sourceImg) return;
+        const pos = getPointerPos(e);
+
+        if (!dragMode) {
+          const hit = hitTest(pos.x, pos.y);
+          const cursors = {
+            nw: 'nwse-resize', se: 'nwse-resize',
+            ne: 'nesw-resize', sw: 'nesw-resize',
+            n: 'ns-resize', s: 'ns-resize',
+            e: 'ew-resize', w: 'ew-resize',
+            move: 'move'
+          };
+          cropCanvas.style.cursor = cursors[hit] || 'default';
+          return;
+        }
+
+        const dx = pos.x - dragStart.x;
+        const dy = pos.y - dragStart.y;
+        const sc = dragStart.crop;
+        const W = workCanvas.width;
+        const H = workCanvas.height;
+        const minSize = 30;
+
+        if (dragMode === 'move') {
+          crop.x = Math.max(0, Math.min(W - sc.w, sc.x + dx));
+          crop.y = Math.max(0, Math.min(H - sc.h, sc.y + dy));
+        } else {
+          let nx = sc.x, ny = sc.y, nw = sc.w, nh = sc.h;
+
+          if (dragMode.includes('e')) nw = Math.max(minSize, Math.min(W - sc.x, sc.w + dx));
+          if (dragMode.includes('s')) nh = Math.max(minSize, Math.min(H - sc.y, sc.h + dy));
+          if (dragMode.includes('w')) {
+            const maxDx = sc.w - minSize;
+            const clampedDx = Math.max(-sc.x, Math.min(maxDx, dx));
+            nx = sc.x + clampedDx;
+            nw = sc.w - clampedDx;
+          }
+          if (dragMode.includes('n')) {
+            const maxDy = sc.h - minSize;
+            const clampedDy = Math.max(-sc.y, Math.min(maxDy, dy));
+            ny = sc.y + clampedDy;
+            nh = sc.h - clampedDy;
+          }
+
+          if (aspectRatio) {
+            if (dragMode === 'n' || dragMode === 's') {
+              nw = nh * aspectRatio;
+            } else {
+              nh = nw / aspectRatio;
+            }
+            if (nx + nw > W) { nw = W - nx; nh = nw / aspectRatio; }
+            if (ny + nh > H) { nh = H - ny; nw = nh * aspectRatio; }
+          }
+
+          crop = { x: Math.round(nx), y: Math.round(ny), w: Math.round(nw), h: Math.round(nh) };
+        }
+        drawStage();
+      });
+
+      window.addEventListener('pointerup', () => {
+        dragMode = null;
+      });
+
+      // Upload & Drag/Drop/Paste
+      photoInput.addEventListener('change', (e) => {
+        if (e.target.files[0]) loadFile(e.target.files[0]);
+      });
+
+      [uploadZone, stageDropZone].forEach((zone) => {
+        zone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          uploadZone.classList.add('drag-over');
+        });
+        zone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
+        zone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          uploadZone.classList.remove('drag-over');
+          if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+        });
+      });
+
+      window.addEventListener('paste', (e) => {
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (const item of items) {
+          if (item.type.startsWith('image/')) {
+            loadFile(item.getAsFile());
+            break;
+          }
+        }
+      });
+
+      // Aspect ratio buttons
+      ratioGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-ratio]');
+        if (!btn) return;
+        ratioGrid.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const val = btn.dataset.ratio;
+        aspectRatio = val === 'free' ? null : parseFloat(val);
+        if (sourceImg) {
+          initDefaultCrop();
+          drawStage();
+        }
+      });
+
+      // Rotate & Flip
+      rotLeftBtn.addEventListener('click', () => {
+        rot90 = (rot90 - 90 + 360) % 360;
+        rebuildTransformed(true);
+      });
+      rotRightBtn.addEventListener('click', () => {
+        rot90 = (rot90 + 90) % 360;
+        rebuildTransformed(true);
+      });
+      flipHBtn.addEventListener('click', () => {
+        flipH = !flipH;
+        rebuildTransformed(false);
+      });
+      flipVBtn.addEventListener('click', () => {
+        flipV = !flipV;
+        rebuildTransformed(false);
+      });
+      straightenSlider.addEventListener('input', () => {
+        tiltDeg = parseFloat(straightenSlider.value);
+        straightenVal.textContent = `${tiltDeg}°`;
+        rebuildTransformed(false);
+      });
+
+      selectAllBtn.addEventListener('click', () => {
+        if (!sourceImg) return;
+        crop = { x: 0, y: 0, w: workCanvas.width, h: workCanvas.height };
+        if (aspectRatio) {
+          let cw = workCanvas.width;
+          let ch = cw / aspectRatio;
+          if (ch > workCanvas.height) {
+            ch = workCanvas.height;
+            cw = ch * aspectRatio;
+          }
+          crop = {
+            x: Math.round((workCanvas.width - cw) / 2),
+            y: Math.round((workCanvas.height - ch) / 2),
+            w: Math.round(cw),
+            h: Math.round(ch)
+          };
+        }
+        drawStage();
+      });
+
+      resetAllBtn.addEventListener('click', () => {
+        if (!sourceImg) return;
+        rot90 = 0;
+        tiltDeg = 0;
+        flipH = false;
+        flipV = false;
+        straightenSlider.value = 0;
+        straightenVal.textContent = '0°';
+        rebuildTransformed(true);
+      });
+
+      formatSelect.addEventListener('change', () => {
+        kbGroup.style.display = formatSelect.value === 'image/png' ? 'none' : 'block';
+      });
+
+      function canvasToBlob(canvas, mime, quality) {
+        return new Promise((resolve) => canvas.toBlob(resolve, mime, quality));
+      }
+
+      async function exportWithTargetKb(outCanvas, mime, targetKb) {
+        if (mime === 'image/png' || !targetKb) {
+          return await canvasToBlob(outCanvas, mime, 0.95);
+        }
+        const maxBytes = targetKb * 1024;
+        let low = 0.08, high = 0.95;
+        let bestBlob = await canvasToBlob(outCanvas, mime, low);
+        for (let i = 0; i < 8; i++) {
+          const mid = (low + high) / 2;
+          const blob = await canvasToBlob(outCanvas, mime, mid);
+          if (blob.size <= maxBytes) {
+            bestBlob = blob;
+            low = mid;
+          } else {
+            high = mid;
+          }
+        }
+        return bestBlob;
+      }
+
+      downloadBtn.addEventListener('click', async () => {
+        if (!sourceImg) return;
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = Math.max(1, Math.round(crop.w));
+        outCanvas.height = Math.max(1, Math.round(crop.h));
+        const outCtx = outCanvas.getContext('2d');
+
+        const mime = formatSelect.value;
+        if (mime === 'image/jpeg') {
+          outCtx.fillStyle = '#ffffff';
+          outCtx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+        }
+        outCtx.drawImage(
+          workCanvas,
+          crop.x, crop.y, crop.w, crop.h,
+          0, 0, outCanvas.width, outCanvas.height
+        );
+
+        const targetKb = Number(targetKbSelect.value);
+        const blob = await exportWithTargetKb(outCanvas, mime, targetKb);
+        const ext = mime === 'image/png' ? 'png' : mime === 'image/webp' ? 'webp' : 'jpg';
+        const kbStr = (blob.size / 1024).toFixed(1);
+        exportInfo.textContent = `Downloaded ${ext.toUpperCase()} (${outCanvas.width}×${outCanvas.height} px • ${kbStr} KB)`;
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `rozgartools-cropped-${Date.now()}.${ext}`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+    })();
+  </script>
+</body>
+</html>

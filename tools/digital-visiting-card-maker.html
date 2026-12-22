@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <script>(function(){try{var s=localStorage.getItem('site-theme');var t=s?s:('dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Visiting Card Maker Online Free (QR Code, WhatsApp &amp; A4 Print) | RozgarTools</title>
+  <meta name="description" content="Free Digital Visiting Card Maker online. Create modern business & shop visiting cards with logo, vCard/WhatsApp QR code, and download PNG, JPG, or 10-card A4 print sheet.">
+  <meta name="keywords" content="digital visiting card maker online free, business card generator with qr code, visiting card kaise banaye, cyber cafe visiting card maker, whatsapp business card maker, vcard qr visiting card, a4 10 visiting cards print sheet">
+  <meta name="author" content="RozgarTools & Dynamic AI">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://www.rozgartools.store/tools/digital-visiting-card-maker.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.rozgartools.store/tools/digital-visiting-card-maker.html">
+  <meta property="og:title" content="Digital Visiting Card Maker Online Free | RozgarTools">
+  <meta property="og:description" content="Design Digital Business & Visiting Cards with scannable QR code & logo. Download PNG/JPG or 10-Card A4 Print Sheet.">
+  <meta property="og:image" content="https://www.rozgartools.store/assets/logo.png">
+  <meta property="og:site_name" content="RozgarTools">
+  <meta property="og:locale" content="hi_IN">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Digital Visiting Card Maker Online Free | RozgarTools">
+  <meta name="twitter:description" content="Create Digital Visiting Cards with QR Code & Logo for WhatsApp & A4 Print.">
+  <meta name="twitter:image" content="https://www.rozgartools.store/assets/logo.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KHNBCZ0Q3Q"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-KHNBCZ0Q3Q');
+  </script>
+
+  <!-- Google AdSense Verification -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8683798796115175" crossorigin="anonymous"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap">
+  </noscript>
+  <link rel="stylesheet" href="../assets/css/style.css?v=3.6">
+  <link rel="stylesheet" href="../assets/css/responsive.css?v=3.6">
+
+  <!-- QRCode library for scannable vCard / WhatsApp QR -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Digital Visiting Card Maker Online",
+        "url": "https://www.rozgartools.store/tools/digital-visiting-card-maker.html",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.rozgartools.store/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.rozgartools.store/#tools-container" },
+          { "@type": "ListItem", "position": 3, "name": "Digital Visiting Card Maker", "item": "https://www.rozgartools.store/tools/digital-visiting-card-maker.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .vc-workspace {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 1020px) {
+      .vc-workspace { grid-template-columns: 1fr; }
+    }
+    .vc-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .vc-preview-box {
+      background: var(--bg-surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: sticky;
+      top: 1rem;
+    }
+    .canvas-wrap {
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      max-width: 100%;
+    }
+    #vcCanvas {
+      display: block;
+      max-width: 100%;
+      max-height: 520px;
+      width: auto;
+      height: auto;
+    }
+    .sec-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 1rem 0 0.6rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+    @media (max-width: 500px) {
+      .form-grid-2 { grid-template-columns: 1fr; }
+    }
+    .form-group { margin-bottom: 0.7rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+    .form-control {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-size: 0.86rem;
+    }
+    .form-control:focus {
+      border-color: var(--primary);
+      outline: none;
+    }
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+    .chip-btn {
+      padding: 0.5rem 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .chip-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .tpl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .tpl-card {
+      padding: 0.55rem 0.4rem;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .tpl-card:hover { border-color: var(--primary); }
+    .tpl-card.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .tpl-mini {
+      height: 30px;
+      border-radius: 4px;
+      margin-bottom: 0.35rem;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .btn-row {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      width: 100%;
+      max-width: 580px;
+      margin-top: 1.1rem;
+    }
+    .btn-action {
+      flex: 1;
+      min-width: 135px;
+      padding: 0.75rem 0.9rem;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-size: 0.88rem;
+    }
+    .btn-primary-action { background: var(--primary); color: #fff; }
+    .btn-emerald-action { background: #059669; color: #fff; }
+    .btn-secondary-action {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+    .badge-free {
+      background: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+    @media print {
+      @page { size: A4; margin: 8mm; }
+      body * { visibility: hidden; }
+      #printSheetArea, #printSheetArea * { visibility: visible; }
+      #printSheetArea {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="../index.html" class="brand-logo">
+        <img src="../assets/logo.png" alt="RozgarTools Logo" class="brand-icon-img" width="38" height="38" loading="lazy">
+        <div class="brand-text">Rozgar<span>Tools</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="sarkari-rozgar-tools.html">Rozgar Portal</a>
+        <a href="school-id-card-designer.html">ID Card Designer</a>
+        <a href="biodata-maker.html">Biodata Maker</a>
+        <a href="../about-us.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="theme-toggle" aria-label="Toggle Theme">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container" style="padding-top: 1.5rem; padding-bottom: 3rem;">
+    <!-- Breadcrumb -->
+    <nav style="font-size: 0.85rem; color: var(--text-dim); margin-bottom: 0.75rem;">
+      <a href="../index.html" style="color: var(--primary);">Home</a> /
+      <a href="../index.html#tools-container" style="color: var(--primary);">Tools</a> /
+      <span>Digital Visiting Card Maker</span>
+    </nav>
+
+    <div style="text-align: center; max-width: 820px; margin: 0 auto 1.25rem;">
+      <span class="badge-free">⚡ 100% Free • Scannable vCard/WhatsApp QR • 10-Card A4 Print</span>
+      <h1 style="font-size: clamp(1.6rem, 3vw, 2.3rem); margin: 0.5rem 0; font-weight: 800;">
+        Digital Visiting Card Maker Online
+      </h1>
+      <p style="color: var(--text-muted); font-size: 0.95rem;">
+        अपनी दुकान, साइबर कैफे, क्लिनिक या बिज़नेस के लिए प्रीमियम <strong>Digital Visiting Card</strong> बनाएं। लोगो और <strong>QR Code</strong> जोड़कर WhatsApp JPG या <strong>10-Card A4 Print Sheet</strong> डाउनलोड करें।
+      </p>
+    </div>
+
+    <!-- Workspace -->
+    <div class="vc-workspace">
+      <!-- Left Form -->
+      <div class="vc-panel">
+        <div class="sec-title" style="margin-top:0;">✨ Choose Template Design (10 Modern Styles)</div>
+        <div class="tpl-grid" id="templateGrid">
+          <button type="button" class="tpl-card active" data-style="oceanDark">
+            <div class="tpl-mini" style="background: linear-gradient(135deg, #0b132b 55%, #1d4ed8 100%);"></div>
+            Ocean Wave Dark
+          </button>
+          <button type="button" class="tpl-card" data-style="skyWave">
+            <div class="tpl-mini" style="background: linear-gradient(135deg, #ffffff 65%, #38bdf8 100%);"></div>
+            Clean Sky Wave
+          </button>
+          <button type="button" class="tpl-card" data-style="neonPurple">
+            <div class="tpl-mini" style="background: linear-gradient(135deg, #4c1d95 0%, #9333ea 55%, #1e1b4b 100%);"></div>
+            Neon Purple
+          </button>
+          <button type="button" class="tpl-card" data-style="amberTech">
+            <div class="tpl-mini" style="background: linear-gradient(135deg, #111827 70%, #f59e0b 100%);"></div>
+            Dark Amber Tech
+          </button>
+          <button type="button" class="tpl-card" data-style="cscPro">
+            <div class="tpl-mini" style="background: linear-gradient(180deg, #ffffff 65%, #e0f2fe 100%); border-top: 4px solid #2563eb;"></div>
+            Cyber Cafe / CSC
+          </button>
+          <button type="button" class="tpl-card" data-style="sunsetWave">
+            <div class="tpl-mini" style="background: linear-gradient(135deg, #fb923c 0%, #ffffff 35%, #ffffff 70%, #f59e0b 100%);"></div>
+            Sunset Corner
+          </button>
+          <button type="button" class="tpl-card" data-style="coralModern">
+            <div class="tpl-mini" style="background: linear-gradient(135deg, #ffffff 65%, #f43f5e 100%);"></div>
+            Coral Modern
+          </button>
+          <button type="button" class="tpl-card" data-style="freelanceBanner">
+            <div class="tpl-mini" style="background: linear-gradient(180deg, #7c3aed 38%, #ffffff 39%);"></div>
+            Purple Header
+          </button>
+          <button type="button" class="tpl-card" data-style="emeraldFresh">
+            <div class="tpl-mini" style="background: linear-gradient(135deg, #ffffff 62%, #10b981 100%);"></div>
+            Emerald Fresh
+          </button>
+          <button type="button" class="tpl-card" data-style="diagonal">
+            <div class="tpl-mini" style="background: linear-gradient(125deg, #f97316 42%, #9ca3af 43%, #9ca3af 50%, #374151 51%);"></div>
+            Bold Diagonal
+          </button>
+        </div>
+
+        <div class="sec-title">🎨 Color Theme &amp; Format</div>
+        <div class="theme-grid" id="themeGrid">
+          <button type="button" class="chip-btn active" data-theme="orangeCharcoal">
+            <span class="dot" style="background:#f97316;"></span> Orange &amp; Charcoal
+          </button>
+          <button type="button" class="chip-btn" data-theme="cyanDark">
+            <span class="dot" style="background:#06b6d4;"></span> Cyan &amp; Slate
+          </button>
+          <button type="button" class="chip-btn" data-theme="goldMidnight">
+            <span class="dot" style="background:#eab308;"></span> Gold &amp; Midnight
+          </button>
+          <button type="button" class="chip-btn" data-theme="crimsonDark">
+            <span class="dot" style="background:#ef4444;"></span> Crimson &amp; Black
+          </button>
+          <button type="button" class="chip-btn" data-theme="emeraldDark">
+            <span class="dot" style="background:#10b981;"></span> Emerald &amp; Dark
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label>Skills / Services Pills (comma separated)</label>
+          <input type="text" class="form-control vc-input" data-field="skills" value="Online Forms, Passport Photo, PAN &amp; CSC, Print &amp; Scan">
+        </div>
+        <div class="form-group">
+          <label>QR / Action Label</label>
+          <input type="text" class="form-control vc-input" data-field="ctaText" value="Scan to Connect">
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="cardFormat">Card Size / Format</label>
+            <select id="cardFormat" class="form-control">
+              <option value="standard">Standard Card (3.5×2 in)</option>
+              <option value="whatsapp">WhatsApp Status (4:5)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="qrMode">QR Code Type</label>
+            <select id="qrMode" class="form-control">
+              <option value="vcard">Save Contact (vCard QR)</option>
+              <option value="whatsapp">Direct WhatsApp Chat</option>
+              <option value="website">Website / URL QR</option>
+              <option value="none">No QR Code</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sec-title">🏢 Business &amp; Personal Info</div>
+        <div class="form-group">
+          <label>Business / Shop / Brand Name</label>
+          <input type="text" class="form-control vc-input" data-field="bizName" value="SHARMA CYBER &amp; DIGITAL HUB">
+        </div>
+        <div class="form-group">
+          <label>Tagline / Services</label>
+          <input type="text" class="form-control vc-input" data-field="tagline" value="Online Forms • Passport Photo • Print &amp; PAN Services">
+        </div>
+        <div class="form-group">
+          <label>Skills / Services Pills (comma separated)</label>
+          <input type="text" class="form-control vc-input" data-field="skills" value="Online Forms, Passport Photo, PAN &amp; CSC, Print &amp; Scan">
+        </div>
+        <div class="form-group">
+          <label>QR / Action Label</label>
+          <input type="text" class="form-control vc-input" data-field="ctaText" value="Scan to Connect">
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" class="form-control vc-input" data-field="personName" value="Rahul Sharma">
+          </div>
+          <div class="form-group">
+            <label>Designation / Role</label>
+            <input type="text" class="form-control vc-input" data-field="role" value="Founder &amp; CSC Operator">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Upload Logo or Photo (Optional)</label>
+          <input type="file" id="logoInput" accept="image/*" class="form-control" style="padding:0.4rem;">
+        </div>
+
+        <div class="sec-title">📞 Contact Details</div>
+        <div class="form-group">
+          <label>Skills / Services Pills (comma separated)</label>
+          <input type="text" class="form-control vc-input" data-field="skills" value="Online Forms, Passport Photo, PAN &amp; CSC, Print &amp; Scan">
+        </div>
+        <div class="form-group">
+          <label>QR / Action Label</label>
+          <input type="text" class="form-control vc-input" data-field="ctaText" value="Scan to Connect">
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Phone / WhatsApp</label>
+            <input type="text" class="form-control vc-input" data-field="phone" value="+91 98765 43210">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="text" class="form-control vc-input" data-field="email" value="contact@sharmahub.in">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Website / Instagram</label>
+          <input type="text" class="form-control vc-input" data-field="website" value="https://www.rozgartools.store">
+        </div>
+        <div class="form-group">
+          <label>Shop / Office Address</label>
+          <input type="text" class="form-control vc-input" data-field="address" value="Shop 12, Main Market, Vaishali Nagar, Jaipur">
+        </div>
+      </div>
+
+      <!-- Right Preview -->
+      <div class="vc-preview-box">
+        <div class="canvas-wrap">
+          <canvas id="vcCanvas" width="1050" height="600"></canvas>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-action btn-primary-action" id="downloadJpgBtn">
+            ⬇️ Download JPG (WhatsApp)
+          </button>
+          <button type="button" class="btn-action btn-emerald-action" id="downloadPngBtn">
+            ⬇️ Download PNG
+          </button>
+          <button type="button" class="btn-action btn-secondary-action" id="downloadSheetBtn">
+            🖨️ 10-Card A4 Sheet
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="printSheetArea" style="display:none;">
+      <img id="printSheetImg" alt="A4 Visiting Card Sheet" style="width:100%;height:auto;">
+    </div>
+
+    <!-- Related Tools -->
+    <section style="margin-top: 2.5rem;">
+      <h3 style="margin-bottom: 1rem;">Related Business &amp; Print Tools</h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+        <a href="qr-generator.html" style="display: flex; gap: 0.75rem; align-items: center; padding: 1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); text-decoration: none; color: inherit;">
+          <span style="font-size: 1.8rem;">📱</span>
+          <div>
+            <strong style="display: block; font-size: 0.95rem;">QR Code Generator</strong>
+            <span style="font-size: 0.8rem; color: var(--text-dim);">UPI, WiFi &amp; URL QR</span>
+          </div>
+        </a>
+        <a href="school-id-card-designer.html" style="display: flex; gap: 0.75rem; align-items: center; padding: 1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); text-decoration: none; color: inherit;">
+          <span style="font-size: 1.8rem;">🪪</span>
+          <div>
+            <strong style="display: block; font-size: 0.95rem;">School ID Card Designer</strong>
+            <span style="font-size: 0.8rem; color: var(--text-dim);">CR80 &amp; A4 Print</span>
+          </div>
+        </a>
+        <a href="upi-payment-standee-maker.html" style="display: flex; gap: 0.75rem; align-items: center; padding: 1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); text-decoration: none; color: inherit;">
+          <span style="font-size: 1.8rem;">💳</span>
+          <div>
+            <strong style="display: block; font-size: 0.95rem;">UPI Payment Standee</strong>
+            <span style="font-size: 0.8rem; color: var(--text-dim);">Shop QR Standee</span>
+          </div>
+        </a>
+        <a href="biodata-maker.html" style="display: flex; gap: 0.75rem; align-items: center; padding: 1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); text-decoration: none; color: inherit;">
+          <span style="font-size: 1.8rem;">📜</span>
+          <div>
+            <strong style="display: block; font-size: 0.95rem;">Biodata Maker</strong>
+            <span style="font-size: 0.8rem; color: var(--text-dim);">Marriage &amp; Job Bio</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-logo" style="margin-bottom: 1rem;">
+          <div class="brand-icon">⚡</div>
+          <div class="brand-text">Rozgar<span>Tools</span></div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">
+          Free, fast, and 100% private web utilities and document tools for businesses, cyber cafes, and students.
+        </p>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 1rem;">Popular Tools</h4>
+        <ul style="list-style: none; font-size: 0.9rem; line-height: 2;">
+          <li><a href="digital-visiting-card-maker.html">Digital Visiting Card Maker</a></li>
+          <li><a href="school-id-card-designer.html">School ID Card Designer</a></li>
+          <li><a href="biodata-maker.html">Marriage &amp; Job Biodata Maker</a></li>
+          <li><a href="photo-background-remover.html">Photo Background Remover</a></li>
+          <li><a href="image-cropper-rotator.html">Image Cropper &amp; Rotator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 1rem;">Important Links</h4>
+        <ul style="list-style: none; font-size: 0.9rem; line-height: 2;">
+          <li><a href="../about-us.html">About Us</a></li>
+          <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="../terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="../disclaimer.html">Disclaimer</a></li>
+          <li><a href="../contact-us.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+        <span>© 2026 RozgarTools. All rights reserved.</span>
+        <span>100% Privacy-First &amp; Client-Side</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js?v=3.6" defer></script>
+  <script>
+    (function() {
+      const canvas = document.getElementById('vcCanvas');
+      const ctx = canvas.getContext('2d');
+
+      const THEMES = {
+        orangeCharcoal: { dark: '#374151', darker: '#1f2937', accent: '#f97316', mid: '#9ca3af', light: '#f3f4f6', textLight: '#ffffff', textDark: '#111827' },
+        cyanDark:       { dark: '#0f172a', darker: '#020617', accent: '#06b6d4', mid: '#64748b', light: '#f1f5f9', textLight: '#ffffff', textDark: '#0f172a' },
+        goldMidnight:   { dark: '#18181b', darker: '#09090b', accent: '#eab308', mid: '#71717a', light: '#fafaf9', textLight: '#ffffff', textDark: '#18181b' },
+        crimsonDark:    { dark: '#1f2937', darker: '#111827', accent: '#ef4444', mid: '#9ca3af', light: '#f8fafc', textLight: '#ffffff', textDark: '#111827' },
+        emeraldDark:    { dark: '#1e293b', darker: '#0f172a', accent: '#10b981', mid: '#94a3b8', light: '#f0fdf4', textLight: '#ffffff', textDark: '#064e3b' }
+      };
+
+      let activeTheme = 'orangeCharcoal';
+      let activeStyle = 'oceanDark';
+      let logoImg = null;
+      const qrCanvas = document.createElement('canvas');
+
+      const templateGrid = document.getElementById('templateGrid');
+      const themeGrid = document.getElementById('themeGrid');
+      const cardFormat = document.getElementById('cardFormat');
+      const qrMode = document.getElementById('qrMode');
+      const logoInput = document.getElementById('logoInput');
+
+      function getVal(field) {
+        const el = document.querySelector(`[data-field="${field}"]`);
+        return el ? el.value.trim() : '';
+      }
+
+      function buildQrPayload() {
+        const mode = qrMode.value;
+        if (mode === 'none') return '';
+        const phone = getVal('phone').replace(/[^0-9+]/g, '');
+        if (mode === 'whatsapp') {
+          const digits = phone.replace(/^\+/, '');
+          return `https://wa.me/${digits}`;
+        }
+        if (mode === 'website') {
+          return getVal('website') || 'https://www.rozgartools.store';
+        }
+        // vCard
+        return [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          `FN:${getVal('personName')}`,
+          `ORG:${getVal('bizName')}`,
+          `TITLE:${getVal('role')}`,
+          `TEL:${phone}`,
+          `EMAIL:${getVal('email')}`,
+          `URL:${getVal('website')}`,
+          `ADR:;;${getVal('address')}`,
+          'END:VCARD'
+        ].join('\n');
+      }
+
+      async function updateQrCanvas() {
+        const payload = buildQrPayload();
+        if (!payload || typeof QRCode === 'undefined') return false;
+        try {
+          await QRCode.toCanvas(qrCanvas, payload, { width: 220, margin: 1, color: { dark: '#0f172a', light: '#ffffff' } });
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function drawCover(img, x, y, w, h) {
+        const ia = img.width / img.height;
+        const ba = w / h;
+        let dw, dh;
+        if (ia > ba) { dh = h; dw = dh * ia; }
+        else { dw = w; dh = dw / ia; }
+        ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+      }
+
+      function drawDefaultHexLogo(cx, cy, size, primaryCol, secondaryCol) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        const r = size / 2;
+        ctx.fillStyle = primaryCol;
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const a = (Math.PI / 3) * i - Math.PI / 2;
+          const px = Math.cos(a) * r;
+          const py = Math.sin(a) * r;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+
+        // Inner crisp geometric cut
+        ctx.strokeStyle = secondaryCol;
+        ctx.lineWidth = Math.max(4, size * 0.08);
+        ctx.beginPath();
+        ctx.moveTo(0, -r * 0.72);
+        ctx.lineTo(0, r * 0.72);
+        ctx.moveTo(-r * 0.45, -r * 0.25);
+        ctx.lineTo(-r * 0.45, r * 0.35);
+        ctx.moveTo(r * 0.45, -r * 0.25);
+        ctx.lineTo(r * 0.45, r * 0.35);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawOutlineIcon(type, cx, cy, r, strokeCol) {
+        ctx.save();
+        ctx.strokeStyle = strokeCol;
+        ctx.fillStyle = strokeCol;
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.globalAlpha = 0.25;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        if (type === 'phone') {
+          ctx.beginPath();
+          ctx.moveTo(cx - 5, cy - 6);
+          ctx.lineTo(cx - 2, cy - 6);
+          ctx.lineTo(cx - 1, cy - 2);
+          ctx.lineTo(cx - 3, cy);
+          ctx.quadraticCurveTo(cx - 1, cy + 3, cx + 2, cy + 3);
+          ctx.lineTo(cx + 4, cy + 1);
+          ctx.lineTo(cx + 7, cy + 3);
+          ctx.lineTo(cx + 6, cy + 7);
+          ctx.quadraticCurveTo(cx - 6, cy + 7, cx - 6, cy - 5);
+          ctx.closePath();
+          ctx.stroke();
+        } else if (type === 'email') {
+          ctx.strokeRect(cx - 7, cy - 5, 14, 10);
+          ctx.beginPath();
+          ctx.moveTo(cx - 7, cy - 5);
+          ctx.lineTo(cx, cy + 1);
+          ctx.lineTo(cx + 7, cy - 5);
+          ctx.stroke();
+        } else if (type === 'web') {
+          ctx.beginPath();
+          ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, 3.2, 7, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(cx - 7, cy);
+          ctx.lineTo(cx + 7, cy);
+          ctx.stroke();
+        } else if (type === 'pin') {
+          ctx.beginPath();
+          ctx.arc(cx, cy - 2, 4.5, Math.PI, 0);
+          ctx.lineTo(cx, cy + 7);
+          ctx.closePath();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx, cy - 2, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawSkillPills(skills, x, y, bgCol, textCol, borderCol, maxW) {
+        let cx = x;
+        let cy = y;
+        ctx.font = '700 17px "Inter", Arial, sans-serif';
+        for (const sk of skills.slice(0, 4)) {
+          const pw = ctx.measureText(sk).width + 26;
+          if (cx + pw > x + maxW) break;
+          ctx.save();
+          ctx.fillStyle = bgCol;
+          ctx.beginPath();
+          ctx.roundRect(cx, cy, pw, 32, 16);
+          ctx.fill();
+          if (borderCol) {
+            ctx.strokeStyle = borderCol;
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          }
+          ctx.restore();
+          ctx.fillStyle = textCol;
+          ctx.textAlign = 'center';
+          ctx.fillText(sk, cx + pw / 2, cy + 22);
+          cx += pw + 10;
+        }
+        ctx.textAlign = 'left';
+      }
+
+      function drawCheckList(skills, x, y, checkBg, checkFg, textCol, stepY = 44) {
+        ctx.font = '600 20px "Inter", Arial, sans-serif';
+        let cy = y;
+        for (const sk of skills.slice(0, 4)) {
+          ctx.fillStyle = checkBg;
+          ctx.beginPath();
+          ctx.arc(x + 12, cy - 6, 12, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = checkFg;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(x + 7, cy - 6);
+          ctx.lineTo(x + 11, cy - 2);
+          ctx.lineTo(x + 18, cy - 10);
+          ctx.stroke();
+
+          ctx.fillStyle = textCol;
+          ctx.textAlign = 'left';
+          ctx.fillText(sk.slice(0, 32), x + 34, cy);
+          cy += stepY;
+        }
+      }
+
+      function drawQrBox(qx, qy, qSize, label, bgCol, textCol, pillBg, pillTextCol) {
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.22)';
+        ctx.shadowBlur = 16;
+        ctx.shadowOffsetY = 4;
+        ctx.fillStyle = bgCol;
+        ctx.beginPath();
+        ctx.roundRect(qx - 10, qy - 10, qSize + 20, qSize + 20, 14);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.drawImage(qrCanvas, qx, qy, qSize, qSize);
+
+        if (label) {
+          if (pillBg) {
+            ctx.fillStyle = pillBg;
+            ctx.beginPath();
+            ctx.roundRect(qx - 8, qy + qSize + 18, qSize + 16, 32, 16);
+            ctx.fill();
+            ctx.fillStyle = pillTextCol || '#ffffff';
+          } else {
+            ctx.fillStyle = textCol;
+          }
+          ctx.textAlign = 'center';
+          ctx.font = '700 15px "Inter", Arial, sans-serif';
+          ctx.fillText(label.slice(0, 20), qx + qSize / 2, qy + qSize + 39);
+        }
+      }
+
+      async function renderCard() {
+        const t = THEMES[activeTheme];
+        const style = activeStyle;
+        const isStory = cardFormat.value === 'whatsapp';
+        const W = isStory ? 1080 : 1050;
+        const H = isStory ? 1350 : 600;
+        canvas.width = W;
+        canvas.height = H;
+
+        const hasQr = await updateQrCanvas();
+        const skills = getVal('skills').split(',').map(s => s.trim()).filter(Boolean);
+        const ctaText = getVal('ctaText') || 'Scan to Connect';
+
+        // Helper for standard modern gallery cards (1050x600)
+        if (!isStory && ['oceanDark', 'skyWave', 'neonPurple', 'sunsetWave', 'coralModern', 'emeraldFresh'].includes(style)) {
+          const isDark = style === 'oceanDark' || style === 'neonPurple';
+          const palettes = {
+            oceanDark:   { bg1: '#070f2b', bg2: '#1b1a55', wave1: '#1d4ed8', wave2: '#38bdf8', text: '#ffffff', sub: '#93c5fd', pillBg: 'rgba(56,189,248,0.18)', pillTxt: '#e0f2fe', pillBdr: '#38bdf855', icon: '#38bdf8' },
+            skyWave:     { bg1: '#ffffff', bg2: '#f8fafc', wave1: '#0284c7', wave2: '#7dd3fc', text: '#0f172a', sub: '#0284c7', pillBg: '#e0f2fe', pillTxt: '#0369a1', pillBdr: '#bae6fd', icon: '#0284c7' },
+            neonPurple:  { bg1: '#2e1065', bg2: '#581c87', wave1: '#9333ea', wave2: '#ec4899', text: '#ffffff', sub: '#e9d5ff', pillBg: 'rgba(255,255,255,0.16)', pillTxt: '#ffffff', pillBdr: 'rgba(255,255,255,0.35)', icon: '#f472b6' },
+            sunsetWave:  { bg1: '#ffffff', bg2: '#fffbeb', wave1: '#f97316', wave2: '#fbbf24', text: '#111827', sub: '#ea580c', pillBg: '#ffedd5', pillTxt: '#c2410c', pillBdr: '#fed7aa', icon: '#f97316' },
+            coralModern: { bg1: '#ffffff', bg2: '#fff1f2', wave1: '#e11d48', wave2: '#fb7185', text: '#0f172a', sub: '#e11d48', pillBg: '#ffe4e6', pillTxt: '#be123c', pillBdr: '#fecdd3', icon: '#e11d48' },
+            emeraldFresh:{ bg1: '#ffffff', bg2: '#f0fdf4', wave1: '#059669', wave2: '#34d399', text: '#064e3b', sub: '#059669', pillBg: '#d1fae5', pillTxt: '#047857', pillBdr: '#a7f3d0', icon: '#059669' }
+          };
+          const p = palettes[style];
+
+          const grad = ctx.createLinearGradient(0, 0, W, H);
+          grad.addColorStop(0, p.bg1);
+          grad.addColorStop(1, p.bg2);
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, W, H);
+
+          // Top-left & bottom-right smooth waves
+          ctx.save();
+          ctx.fillStyle = p.wave1;
+          ctx.globalAlpha = isDark ? 0.35 : 0.85;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(250, 0);
+          ctx.quadraticCurveTo(130, 110, 0, 180);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = p.wave2;
+          ctx.globalAlpha = isDark ? 0.25 : 0.85;
+          ctx.beginPath();
+          ctx.moveTo(W, H);
+          ctx.lineTo(W - 360, H);
+          ctx.quadraticCurveTo(W - 140, H - 95, W, H - 180);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+
+          // Circular Photo / Logo Top-Left
+          const px = 128, py = 132, pr = 72;
+          ctx.save();
+          ctx.shadowColor = 'rgba(0,0,0,0.22)';
+          ctx.shadowBlur = 14;
+          ctx.beginPath();
+          ctx.arc(px, py, pr, 0, Math.PI * 2);
+          ctx.clip();
+          if (logoImg) {
+            drawCover(logoImg, px - pr, py - pr, pr * 2, pr * 2);
+          } else {
+            ctx.fillStyle = p.wave1;
+            ctx.fillRect(px - pr, py - pr, pr * 2, pr * 2);
+            drawDefaultHexLogo(px, py, 90, '#ffffff', p.wave1);
+          }
+          ctx.restore();
+          ctx.strokeStyle = isDark ? p.wave2 : '#ffffff';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.arc(px, py, pr, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Name, Role & Business
+          const tx = 232;
+          ctx.textAlign = 'left';
+          ctx.fillStyle = p.text;
+          ctx.font = '800 38px "Outfit", Arial, sans-serif';
+          ctx.fillText(getVal('personName'), tx, 102);
+
+          ctx.fillStyle = p.sub;
+          ctx.font = '700 21px "Inter", Arial, sans-serif';
+          ctx.fillText(`${getVal('role')}  •  ${getVal('bizName')}`, tx, 138);
+
+          // Skill Pills
+          drawSkillPills(skills, tx, 162, p.pillBg, p.pillTxt, p.pillBdr, 520);
+
+          // Contact Info Left Bottom
+          const items = [
+            ['phone', getVal('phone')],
+            ['email', getVal('email')],
+            ['web', getVal('website')],
+            ['pin', getVal('address')]
+          ];
+          let ly = 300;
+          ctx.font = '600 20px "Inter", Arial, sans-serif';
+          for (const [iconType, val] of items) {
+            if (!val) continue;
+            drawOutlineIcon(iconType, 74, ly - 6, 15, p.icon);
+            ctx.fillStyle = p.text;
+            ctx.fillText(val.slice(0, 44), 104, ly);
+            ly += 56;
+          }
+
+          if (hasQr) {
+            drawQrBox(W - 245, 235, 175, ctaText, '#ffffff', p.text, isDark ? p.wave1 : p.wave1, '#ffffff');
+          }
+          return;
+        }
+
+        if (!isStory && style === 'amberTech') {
+          // DARK AMBER TECH (Dev / Freelancer / Digital Service)
+          const grad = ctx.createLinearGradient(0, 0, W, H);
+          grad.addColorStop(0, '#0f172a');
+          grad.addColorStop(1, '#18181b');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, W, H);
+
+          // Subtle code/tech glow top right
+          const glow = ctx.createRadialGradient(W - 90, 90, 10, W - 90, 90, 260);
+          glow.addColorStop(0, 'rgba(245,158,11,0.28)');
+          glow.addColorStop(1, 'transparent');
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, W, H);
+
+          // Top-right badge
+          if (logoImg) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(W - 110, 105, 48, 0, Math.PI * 2);
+            ctx.clip();
+            drawCover(logoImg, W - 158, 57, 96, 96);
+            ctx.restore();
+          } else {
+            ctx.fillStyle = '#f59e0b';
+            ctx.beginPath();
+            ctx.arc(W - 110, 105, 44, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#111827';
+            ctx.textAlign = 'center';
+            ctx.font = '800 32px monospace';
+            ctx.fillText('</>', W - 110, 116);
+          }
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 40px "Outfit", Arial, sans-serif';
+          ctx.fillText(getVal('personName'), 64, 102);
+
+          ctx.fillStyle = '#f59e0b';
+          ctx.font = '700 22px "Inter", Arial, sans-serif';
+          ctx.fillText(`${getVal('role')} — ${getVal('bizName')}`, 64, 140);
+
+          // Checkmark services list
+          drawCheckList(skills, 64, 232, 'rgba(245,158,11,0.22)', '#f59e0b', '#e5e7eb', 52);
+
+          // Bottom contact bar
+          ctx.fillStyle = '#9ca3af';
+          ctx.font = '600 18px "Inter", Arial, sans-serif';
+          ctx.fillText(`📞 ${getVal('phone')}   •   ✉️ ${getVal('email')}   •   📍 ${getVal('address').slice(0, 28)}`, 64, H - 46);
+
+          if (hasQr) {
+            drawQrBox(W - 235, 240, 168, ctaText, '#ffffff', '#ffffff', '#f59e0b', '#111827');
+          }
+          return;
+        }
+
+        if (!isStory && style === 'cscPro') {
+          // CYBER CAFE / CSC / SERVICE CENTER PRO
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, W, H);
+
+          // Bottom soft blue wave
+          ctx.fillStyle = '#dbeafe';
+          ctx.beginPath();
+          ctx.moveTo(0, H - 120);
+          ctx.quadraticCurveTo(W * 0.4, H - 40, W, H - 130);
+          ctx.lineTo(W, H);
+          ctx.lineTo(0, H);
+          ctx.closePath();
+          ctx.fill();
+
+          // Top Brand Icon + Name
+          if (logoImg) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.roundRect(56, 48, 84, 84, 14);
+            ctx.clip();
+            drawCover(logoImg, 56, 48, 84, 84);
+            ctx.restore();
+          } else {
+            drawDefaultHexLogo(98, 90, 76, '#2563eb', '#ffffff');
+          }
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#1e3a8a';
+          ctx.font = '800 36px "Outfit", Arial, sans-serif';
+          ctx.fillText(getVal('bizName'), 162, 88);
+
+          ctx.fillStyle = '#2563eb';
+          ctx.font = '600 19px "Inter", Arial, sans-serif';
+          ctx.fillText(`${getVal('personName')} (${getVal('role')})`, 162, 122);
+
+          // 4-Box Service Cards
+          const boxW = 165, boxH = 115, gap = 16;
+          let bx = 56, by = 185;
+          for (const sk of skills.slice(0, 4)) {
+            ctx.fillStyle = '#f8fafc';
+            ctx.strokeStyle = '#bfdbfe';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(bx, by, boxW, boxH, 14);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#2563eb';
+            ctx.beginPath();
+            ctx.arc(bx + boxW / 2, by + 36, 18, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'center';
+            ctx.font = 'bold 18px Arial';
+            ctx.fillText('✓', bx + boxW / 2, by + 42);
+
+            ctx.fillStyle = '#1e293b';
+            ctx.font = '700 16px "Inter", Arial, sans-serif';
+            ctx.fillText(sk.slice(0, 16), bx + boxW / 2, by + 84);
+            bx += boxW + gap;
+          }
+
+          // Contact row
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '700 19px "Inter", Arial, sans-serif';
+          ctx.fillText(`📞 ${getVal('phone')}   •   ✉️ ${getVal('email')}`, 56, H - 86);
+          ctx.fillStyle = '#334155';
+          ctx.font = '600 18px "Inter", Arial, sans-serif';
+          ctx.fillText(`📍 ${getVal('address')}`, 56, H - 46);
+
+          if (hasQr) {
+            drawQrBox(W - 230, 180, 165, ctaText, '#ffffff', '#1e3a8a', '#2563eb', '#ffffff');
+          }
+          return;
+        }
+
+        if (!isStory && style === 'freelanceBanner') {
+          // PURPLE / ACCENT HEADER BANNER
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, W, H);
+
+          const hdrGrad = ctx.createLinearGradient(0, 0, W, 165);
+          hdrGrad.addColorStop(0, '#4c1d95');
+          hdrGrad.addColorStop(1, '#7c3aed');
+          ctx.fillStyle = hdrGrad;
+          ctx.fillRect(0, 0, W, 165);
+
+          let bx = 60;
+          if (logoImg) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(105, 82, 46, 0, Math.PI * 2);
+            ctx.clip();
+            drawCover(logoImg, 59, 36, 92, 92);
+            ctx.restore();
+            bx = 172;
+          }
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 38px "Outfit", Arial, sans-serif';
+          ctx.fillText(getVal('bizName'), bx, 78);
+
+          ctx.fillStyle = '#ddd6fe';
+          ctx.font = '600 20px "Inter", Arial, sans-serif';
+          ctx.fillText(`${getVal('personName')}  •  ${getVal('role')}`, bx, 118);
+
+          drawCheckList(skills, 60, 240, '#ede9fe', '#6d28d9', '#1e293b', 50);
+
+          ctx.fillStyle = '#475569';
+          ctx.font = '600 18px "Inter", Arial, sans-serif';
+          ctx.fillText(`📞 ${getVal('phone')}   |   ✉️ ${getVal('email')}`, 60, H - 72);
+          ctx.fillText(`📍 ${getVal('address')}`, 60, H - 38);
+
+          if (hasQr) {
+            drawQrBox(W - 238, 225, 170, ctaText, '#ffffff', '#4c1d95', '#7c3aed', '#ffffff');
+          }
+          return;
+        }
+
+        if (!isStory && style === 'diagonal') {
+          // 1. BOLD DIAGONAL SPLIT (Inspired directly by pro agency mockup)
+          ctx.fillStyle = t.dark;
+          ctx.fillRect(0, 0, W, H);
+
+          // Silver/Grey diagonal stripe
+          ctx.fillStyle = t.mid;
+          ctx.beginPath();
+          ctx.moveTo(W * 0.62, 0);
+          ctx.lineTo(W * 0.72, 0);
+          ctx.lineTo(W * 0.24, H);
+          ctx.lineTo(W * 0.14, H);
+          ctx.closePath();
+          ctx.fill();
+
+          // Darker charcoal gap stripe
+          ctx.fillStyle = t.darker;
+          ctx.beginPath();
+          ctx.moveTo(W * 0.58, 0);
+          ctx.lineTo(W * 0.62, 0);
+          ctx.lineTo(W * 0.14, H);
+          ctx.lineTo(W * 0.10, H);
+          ctx.closePath();
+          ctx.fill();
+
+          // Bold Accent Left Diagonal Triangle
+          ctx.fillStyle = t.accent;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(W * 0.58, 0);
+          ctx.lineTo(W * 0.10, H);
+          ctx.lineTo(0, H);
+          ctx.closePath();
+          ctx.fill();
+
+          // Left Zone: Logo + Brand Name + Tagline
+          const brandX = 195;
+          if (logoImg) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(brandX, 155, 54, 0, Math.PI * 2);
+            ctx.clip();
+            drawCover(logoImg, brandX - 54, 101, 108, 108);
+            ctx.restore();
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(brandX, 155, 54, 0, Math.PI * 2);
+            ctx.stroke();
+          } else {
+            drawDefaultHexLogo(brandX, 155, 96, '#ffffff', t.accent);
+          }
+
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'center';
+          ctx.font = '800 30px "Outfit", Arial, sans-serif';
+          const bizParts = getVal('bizName').toUpperCase().split(' ');
+          const line1 = bizParts.slice(0, 2).join(' ');
+          const line2 = bizParts.slice(2).join(' ');
+          ctx.fillText(line1, brandX, 248);
+          if (line2) ctx.fillText(line2, brandX, 284);
+
+          ctx.fillStyle = 'rgba(255,255,255,0.92)';
+          ctx.font = '600 15px "Inter", Arial, sans-serif';
+          ctx.fillText(getVal('tagline').slice(0, 34), brandX, line2 ? 316 : 284);
+
+          // Compact QR in bottom-left if enabled
+          if (hasQr) {
+            const qSize = 118;
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.roundRect(42, H - qSize - 46, qSize + 16, qSize + 16, 10);
+            ctx.fill();
+            ctx.drawImage(qrCanvas, 50, H - qSize - 38, qSize, qSize);
+          }
+
+          // Right Zone: Name & Role (Top Right) + Clean Contact List
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 38px "Outfit", Arial, sans-serif';
+          ctx.fillText(getVal('personName').toUpperCase(), W - 54, 112);
+
+          ctx.fillStyle = t.accent;
+          ctx.font = '700 19px "Inter", Arial, sans-serif';
+          ctx.fillText(getVal('role').toUpperCase(), W - 54, 144);
+
+          // Subtle accent line
+          ctx.fillStyle = t.accent;
+          ctx.fillRect(W - 220, 162, 166, 3);
+
+          // Contact items aligned cleanly in dark right area
+          const items = [
+            ['email', getVal('email')],
+            ['phone', getVal('phone')],
+            ['pin', getVal('address')],
+            ['web', getVal('website')]
+          ];
+          const iconX = 565;
+          let ly = 265;
+          ctx.textAlign = 'left';
+          ctx.font = '500 21px "Inter", Arial, sans-serif';
+          for (const [iconType, val] of items) {
+            if (!val) continue;
+            drawOutlineIcon(iconType, iconX, ly - 6, 16, '#ffffff');
+            ctx.fillStyle = '#f3f4f6';
+            ctx.fillText(val.slice(0, 34), iconX + 32, ly);
+            ly += 56;
+          }
+          return;
+        }
+
+        if (!isStory && style === 'ribbon') {
+          // 2. LIGHT CLEAN + CORNER RIBBON & BOTTOM BAR (Second card style in sample!)
+          ctx.fillStyle = t.light;
+          ctx.fillRect(0, 0, W, H);
+
+          // Dark bottom bar
+          ctx.fillStyle = t.dark;
+          ctx.fillRect(0, H - 88, W, 88);
+
+          // Top-right bold accent triangle
+          ctx.fillStyle = t.accent;
+          ctx.beginPath();
+          ctx.moveTo(W * 0.62, 0);
+          ctx.lineTo(W, 0);
+          ctx.lineTo(W, H * 0.72);
+          ctx.closePath();
+          ctx.fill();
+
+          // Dark diagonal separator ribbon
+          ctx.fillStyle = t.dark;
+          ctx.beginPath();
+          ctx.moveTo(W * 0.54, 0);
+          ctx.lineTo(W * 0.60, 0);
+          ctx.lineTo(W, H * 0.72);
+          ctx.lineTo(W, H - 88);
+          ctx.lineTo(W * 0.90, H - 88);
+          ctx.closePath();
+          ctx.fill();
+
+          // Left Logo + Brand
+          if (logoImg) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(120, 155, 58, 0, Math.PI * 2);
+            ctx.clip();
+            drawCover(logoImg, 62, 97, 116, 116);
+            ctx.restore();
+          } else {
+            drawDefaultHexLogo(120, 155, 108, t.accent, t.light);
+          }
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = t.dark;
+          ctx.font = '800 36px "Outfit", Arial, sans-serif';
+          ctx.fillText(getVal('bizName').toUpperCase(), 202, 148);
+
+          ctx.fillStyle = t.accent;
+          ctx.font = '700 18px "Inter", Arial, sans-serif';
+          ctx.fillText(getVal('tagline'), 202, 182);
+
+          // Person Name & Role
+          ctx.fillStyle = t.textDark;
+          ctx.font = '800 34px "Outfit", Arial, sans-serif';
+          ctx.fillText(getVal('personName'), 68, 285);
+
+          ctx.fillStyle = t.accent;
+          ctx.font = '700 20px "Inter", Arial, sans-serif';
+          ctx.fillText(getVal('role'), 68, 318);
+
+          // Contact details in clean 2x2 or list above dark bar
+          ctx.fillStyle = t.textDark;
+          ctx.font = '600 19px "Inter", Arial, sans-serif';
+          ctx.fillText(`📞 ${getVal('phone')}   •   ✉️ ${getVal('email')}`, 68, 385);
+          ctx.fillText(`🌐 ${getVal('website')}`, 68, 425);
+
+          // Address on dark bottom bar
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '600 20px "Inter", Arial, sans-serif';
+          ctx.fillText(`📍 ${getVal('address')}`, 68, H - 36);
+
+          if (hasQr) {
+            const qSize = 148;
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.roundRect(W - qSize - 42, 42, qSize + 16, qSize + 16, 12);
+            ctx.fill();
+            ctx.drawImage(qrCanvas, W - qSize - 34, 50, qSize, qSize);
+          }
+          return;
+        }
+
+        if (!isStory && style === 'split') {
+          // 3. MODERN SPLIT PANEL (38% Solid Accent Left + 62% Crisp White Right)
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, W, H);
+
+          const leftW = 390;
+          ctx.fillStyle = t.accent;
+          ctx.fillRect(0, 0, leftW, H);
+
+          // Subtle dark geometric overlay on left bottom
+          ctx.fillStyle = 'rgba(0,0,0,0.14)';
+          ctx.beginPath();
+          ctx.moveTo(0, H * 0.68);
+          ctx.lineTo(leftW, H * 0.52);
+          ctx.lineTo(leftW, H);
+          ctx.lineTo(0, H);
+          ctx.closePath();
+          ctx.fill();
+
+          const lCx = leftW / 2;
+          if (logoImg) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(lCx, 145, 58, 0, Math.PI * 2);
+            ctx.clip();
+            drawCover(logoImg, lCx - 58, 87, 116, 116);
+            ctx.restore();
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(lCx, 145, 58, 0, Math.PI * 2);
+            ctx.stroke();
+          } else {
+            drawDefaultHexLogo(lCx, 145, 96, '#ffffff', t.accent);
+          }
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 28px "Outfit", Arial, sans-serif';
+          const words = getVal('bizName').toUpperCase().split(' ');
+          ctx.fillText(words.slice(0, 2).join(' '), lCx, 250);
+          if (words.length > 2) ctx.fillText(words.slice(2).join(' '), lCx, 286);
+
+          ctx.fillStyle = 'rgba(255,255,255,0.92)';
+          ctx.font = '600 15px "Inter", Arial, sans-serif';
+          ctx.fillText(getVal('tagline').slice(0, 34), lCx, words.length > 2 ? 320 : 286);
+
+          if (hasQr) {
+            const qSize = 140;
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.roundRect(lCx - qSize / 2 - 10, H - qSize - 48, qSize + 20, qSize + 20, 12);
+            ctx.fill();
+            ctx.drawImage(qrCanvas, lCx - qSize / 2, H - qSize - 38, qSize, qSize);
+          }
+
+          // Right Side: Crisp White
+          const rx = leftW + 56;
+          ctx.textAlign = 'left';
+          ctx.fillStyle = t.darker;
+          ctx.font = '800 40px "Outfit", Arial, sans-serif';
+          ctx.fillText(getVal('personName'), rx, 118);
+
+          ctx.fillStyle = t.accent;
+          ctx.font = '700 20px "Inter", Arial, sans-serif';
+          ctx.fillText(getVal('role').toUpperCase(), rx, 154);
+
+          ctx.fillStyle = t.accent;
+          ctx.fillRect(rx, 178, 90, 4);
+
+          const items = [
+            ['phone', getVal('phone')],
+            ['email', getVal('email')],
+            ['web', getVal('website')],
+            ['pin', getVal('address')]
+          ];
+          let ly = 256;
+          ctx.font = '600 20px "Inter", Arial, sans-serif';
+          for (const [iconType, val] of items) {
+            if (!val) continue;
+            drawOutlineIcon(iconType, rx + 16, ly - 6, 16, t.accent);
+            ctx.fillStyle = t.textDark;
+            ctx.fillText(val.slice(0, 38), rx + 46, ly);
+            ly += 62;
+          }
+          return;
+        }
+
+        if (!isStory && style === 'royal') {
+          // 4. ROYAL SYMMETRICAL FRAME (Luxury Double Border + Centered Emblem)
+          ctx.fillStyle = t.darker;
+          ctx.fillRect(0, 0, W, H);
+
+          ctx.strokeStyle = t.accent;
+          ctx.lineWidth = 4;
+          ctx.strokeRect(24, 24, W - 48, H - 48);
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(36, 36, W - 72, H - 72);
+
+          if (logoImg) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(W / 2, 108, 44, 0, Math.PI * 2);
+            ctx.clip();
+            drawCover(logoImg, W / 2 - 44, 64, 88, 88);
+            ctx.restore();
+            ctx.strokeStyle = t.accent;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(W / 2, 108, 44, 0, Math.PI * 2);
+            ctx.stroke();
+          } else {
+            drawDefaultHexLogo(W / 2, 104, 72, t.accent, t.darker);
+          }
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = t.accent;
+          ctx.font = '800 34px "Outfit", Arial, sans-serif';
+          ctx.fillText(getVal('bizName').toUpperCase(), W / 2, 186);
+
+          ctx.fillStyle = t.mid;
+          ctx.font = '600 17px "Inter", Arial, sans-serif';
+          ctx.fillText(getVal('tagline'), W / 2, 216);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 32px "Outfit", Arial, sans-serif';
+          ctx.fillText(getVal('personName'), W / 2, 290);
+
+          ctx.fillStyle = t.accent;
+          ctx.font = '700 18px "Inter", Arial, sans-serif';
+          ctx.fillText(getVal('role'), W / 2, 322);
+
+          ctx.fillStyle = '#e5e7eb';
+          ctx.font = '600 19px "Inter", Arial, sans-serif';
+          ctx.fillText(`${getVal('phone')}   |   ${getVal('email')}`, W / 2, 392);
+          ctx.fillText(`${getVal('website')}`, W / 2, 430);
+          ctx.fillStyle = t.mid;
+          ctx.fillText(`${getVal('address')}`, W / 2, 472);
+
+          if (hasQr) {
+            const qSize = 112;
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.roundRect(W - qSize - 64, H - qSize - 64, qSize + 14, qSize + 14, 8);
+            ctx.fill();
+            ctx.drawImage(qrCanvas, W - qSize - 57, H - qSize - 57, qSize, qSize);
+          }
+          return;
+        }
+
+        if (!isStory && style === 'tech') {
+          // 5. GLASS TECH (Glowing Circles + Frosted Glass Info Card)
+          const grad = ctx.createLinearGradient(0, 0, W, H);
+          grad.addColorStop(0, t.darker);
+          grad.addColorStop(1, t.dark);
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, W, H);
+
+          // Glowing ambient orbs
+          const orb1 = ctx.createRadialGradient(160, 120, 10, 160, 120, 260);
+          orb1.addColorStop(0, t.accent + '66');
+          orb1.addColorStop(1, 'transparent');
+          ctx.fillStyle = orb1;
+          ctx.fillRect(0, 0, W, H);
+
+          const orb2 = ctx.createRadialGradient(W - 140, H - 100, 10, W - 140, H - 100, 280);
+          orb2.addColorStop(0, t.accent + '55');
+          orb2.addColorStop(1, 'transparent');
+          ctx.fillStyle = orb2;
+          ctx.fillRect(0, 0, W, H);
+
+          // Frosted Glass Container
+          ctx.save();
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.07)';
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(42, 42, W - 84, H - 84, 24);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+
+          // Top Brand Row inside Glass
+          let bx = 84;
+          if (logoImg) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(124, 118, 40, 0, Math.PI * 2);
+            ctx.clip();
+            drawCover(logoImg, 84, 78, 80, 80);
+            ctx.restore();
+            bx = 184;
+          } else {
+            drawDefaultHexLogo(120, 118, 66, t.accent, t.darker);
+            bx = 172;
+          }
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 34px "Outfit", Arial, sans-serif';
+          ctx.fillText(getVal('bizName').toUpperCase(), bx, 114);
+
+          ctx.fillStyle = t.accent;
+          ctx.font = '600 18px "Inter", Arial, sans-serif';
+          ctx.fillText(getVal('tagline'), bx, 146);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 32px "Outfit", Arial, sans-serif';
+          ctx.fillText(getVal('personName'), 84, 242);
+
+          ctx.fillStyle = t.mid;
+          ctx.font = '600 19px "Inter", Arial, sans-serif';
+          ctx.fillText(getVal('role'), 84, 274);
+
+          const items = [
+            ['phone', getVal('phone')],
+            ['email', getVal('email')],
+            ['web', getVal('website')],
+            ['pin', getVal('address')]
+          ];
+          let ly = 338;
+          ctx.font = '600 19px "Inter", Arial, sans-serif';
+          for (const [iconType, val] of items) {
+            if (!val) continue;
+            drawOutlineIcon(iconType, 100, ly - 6, 15, t.accent);
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillText(val.slice(0, 44), 128, ly);
+            ly += 46;
+          }
+
+          if (hasQr) {
+            const qSize = 186;
+            const qx = W - 268;
+            const qy = 228;
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.roundRect(qx - 14, qy - 14, qSize + 28, qSize + 56, 16);
+            ctx.fill();
+            ctx.drawImage(qrCanvas, qx, qy, qSize, qSize);
+            ctx.fillStyle = '#0f172a';
+            ctx.textAlign = 'center';
+            ctx.font = '800 14px "Inter", Arial, sans-serif';
+            const qrLabel = qrMode.value === 'whatsapp' ? 'SCAN FOR WHATSAPP' : qrMode.value === 'website' ? 'SCAN TO VISIT' : 'SCAN TO SAVE';
+            ctx.fillText(qrLabel, qx + qSize / 2, qy + qSize + 26);
+          }
+          return;
+        }
+
+        // 3. EXECUTIVE WAVE / WHATSAPP PORTRAIT
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, t.darker);
+        grad.addColorStop(1, t.dark);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Bold geometric diagonal wave
+        ctx.save();
+        ctx.fillStyle = t.accent;
+        ctx.globalAlpha = 0.18;
+        ctx.beginPath();
+        ctx.moveTo(W * 0.56, 0);
+        ctx.quadraticCurveTo(W * 0.72, H * 0.45, W * 0.48, H);
+        ctx.lineTo(W, H);
+        ctx.lineTo(W, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        ctx.fillStyle = t.accent;
+        ctx.fillRect(0, 0, 18, H);
+        ctx.fillRect(0, H - 12, W, 12);
+
+        if (!isStory) {
+          let textStartX = 64;
+          if (logoImg) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(114, 106, 48, 0, Math.PI * 2);
+            ctx.clip();
+            drawCover(logoImg, 66, 58, 96, 96);
+            ctx.restore();
+            textStartX = 186;
+          } else {
+            drawDefaultHexLogo(110, 106, 76, t.accent, t.darker);
+            textStartX = 172;
+          }
+
+          ctx.fillStyle = t.accent;
+          ctx.textAlign = 'left';
+          ctx.font = '800 38px "Outfit", Arial, sans-serif';
+          ctx.fillText(getVal('bizName').toUpperCase(), textStartX, 102);
+
+          ctx.fillStyle = t.mid;
+          ctx.font = '600 19px "Inter", Arial, sans-serif';
+          ctx.fillText(getVal('tagline'), textStartX, 138);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 35px "Outfit", Arial, sans-serif';
+          ctx.fillText(getVal('personName'), 64, 238);
+
+          ctx.fillStyle = t.accent;
+          ctx.font = '700 20px "Inter", Arial, sans-serif';
+          ctx.fillText(getVal('role'), 64, 272);
+
+          const items = [
+            ['phone', getVal('phone')],
+            ['email', getVal('email')],
+            ['web', getVal('website')],
+            ['pin', getVal('address')]
+          ];
+          let ly = 338;
+          ctx.font = '600 20px "Inter", Arial, sans-serif';
+          for (const [iconType, val] of items) {
+            if (!val) continue;
+            drawOutlineIcon(iconType, 80, ly - 6, 15, t.accent);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText(val.slice(0, 48), 108, ly);
+            ly += 48;
+          }
+
+          if (hasQr) {
+            const qSize = 194;
+            const qx = W - 262;
+            const qy = 222;
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.roundRect(qx - 16, qy - 16, qSize + 32, qSize + 62, 16);
+            ctx.fill();
+            ctx.drawImage(qrCanvas, qx, qy, qSize, qSize);
+            ctx.fillStyle = '#0f172a';
+            ctx.textAlign = 'center';
+            ctx.font = '800 15px "Inter", Arial, sans-serif';
+            const qrLabel = qrMode.value === 'whatsapp' ? 'SCAN FOR WHATSAPP' : qrMode.value === 'website' ? 'SCAN TO VISIT' : 'SCAN TO SAVE CONTACT';
+            ctx.fillText(qrLabel, qx + qSize / 2, qy + qSize + 28);
+          }
+        } else {
+          // WhatsApp Status 1080x1350
+          let cy = 285;
+          if (logoImg) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(W / 2, 165, 84, 0, Math.PI * 2);
+            ctx.clip();
+            drawCover(logoImg, W / 2 - 84, 81, 168, 168);
+            ctx.restore();
+          } else {
+            drawDefaultHexLogo(W / 2, 165, 130, t.accent, t.darker);
+          }
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = t.accent;
+          ctx.font = '800 44px "Outfit", Arial, sans-serif';
+          ctx.fillText(getVal('bizName').toUpperCase(), W / 2, cy);
+
+          ctx.fillStyle = t.mid;
+          ctx.font = '600 23px "Inter", Arial, sans-serif';
+          ctx.fillText(getVal('tagline'), W / 2, cy + 44);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 42px "Outfit", Arial, sans-serif';
+          ctx.fillText(getVal('personName'), W / 2, cy + 145);
+
+          ctx.fillStyle = t.accent;
+          ctx.font = '700 25px "Inter", Arial, sans-serif';
+          ctx.fillText(getVal('role'), W / 2, cy + 188);
+
+          const items = [
+            ['phone', getVal('phone')],
+            ['email', getVal('email')],
+            ['web', getVal('website')],
+            ['pin', getVal('address')]
+          ];
+          let ly = cy + 275;
+          ctx.textAlign = 'left';
+          ctx.font = '600 25px "Inter", Arial, sans-serif';
+          for (const [iconType, val] of items) {
+            if (!val) continue;
+            drawOutlineIcon(iconType, 140, ly - 8, 19, t.accent);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText(val.slice(0, 44), 178, ly);
+            ly += 62;
+          }
+
+          if (hasQr) {
+            const qSize = 230;
+            const qx = (W - qSize) / 2;
+            const qy = H - 350;
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.roundRect(qx - 18, qy - 18, qSize + 36, qSize + 68, 18);
+            ctx.fill();
+            ctx.drawImage(qrCanvas, qx, qy, qSize, qSize);
+            ctx.fillStyle = '#0f172a';
+            ctx.textAlign = 'center';
+            ctx.font = '800 18px "Inter", Arial, sans-serif';
+            const qrLabel = qrMode.value === 'whatsapp' ? 'SCAN FOR WHATSAPP' : qrMode.value === 'website' ? 'SCAN TO VISIT' : 'SCAN TO SAVE CONTACT';
+            ctx.fillText(qrLabel, W / 2, qy + qSize + 30);
+          }
+        }
+      }
+
+      templateGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-style]');
+        if (!btn) return;
+        templateGrid.querySelectorAll('.tpl-card').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeStyle = btn.dataset.style;
+        renderCard();
+      });
+
+      themeGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-theme]');
+        if (!btn) return;
+        themeGrid.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeTheme = btn.dataset.theme;
+        renderCard();
+      });
+
+      document.querySelectorAll('.vc-input, #cardFormat, #qrMode').forEach(el => {
+        el.addEventListener('input', renderCard);
+        el.addEventListener('change', renderCard);
+      });
+
+      logoInput.addEventListener('change', () => {
+        const file = logoInput.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => { URL.revokeObjectURL(url); logoImg = img; renderCard(); };
+        img.src = url;
+      });
+
+      document.getElementById('downloadJpgBtn').addEventListener('click', () => {
+        const link = document.createElement('a');
+        const name = (getVal('bizName') || 'visiting-card').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        link.download = `${name}-visiting-card.jpg`;
+        link.href = canvas.toDataURL('image/jpeg', 0.95);
+        link.click();
+      });
+
+      document.getElementById('downloadPngBtn').addEventListener('click', () => {
+        const link = document.createElement('a');
+        const name = (getVal('bizName') || 'visiting-card').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        link.download = `${name}-visiting-card.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+
+      document.getElementById('downloadSheetBtn').addEventListener('click', async () => {
+        // Ensure standard landscape card for 10-card A4 print
+        const prevFmt = cardFormat.value;
+        cardFormat.value = 'standard';
+        await renderCard();
+
+        const sheet = document.createElement('canvas');
+        sheet.width = 1240;
+        sheet.height = 1754;
+        const sCtx = sheet.getContext('2d');
+        sCtx.fillStyle = '#ffffff';
+        sCtx.fillRect(0, 0, sheet.width, sheet.height);
+
+        const cols = 2, rows = 5;
+        const cardW = 525, cardH = 300;
+        const gapX = 36, gapY = 30;
+        const startX = (sheet.width - (cols * cardW + gapX)) / 2;
+        const startY = (sheet.height - (rows * cardH + (rows - 1) * gapY)) / 2;
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const x = startX + c * (cardW + gapX);
+            const y = startY + r * (cardH + gapY);
+            sCtx.drawImage(canvas, x, y, cardW, cardH);
+            sCtx.strokeStyle = '#cbd5e1';
+            sCtx.lineWidth = 1.5;
+            sCtx.setLineDash([6, 4]);
+            sCtx.strokeRect(x, y, cardW, cardH);
+            sCtx.setLineDash([]);
+          }
+        }
+
+        const link = document.createElement('a');
+        link.download = 'visiting-cards-10x-a4-sheet.jpg';
+        link.href = sheet.toDataURL('image/jpeg', 0.95);
+        link.click();
+
+        if (prevFmt !== 'standard') {
+          cardFormat.value = prevFmt;
+          await renderCard();
+        }
+      });
+
+      renderCard();
+    })();
+  </script>
+</body>
+</html>
