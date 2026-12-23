@@ -4,6 +4,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/ads.txt",
+      "destination": "https://srv.adstxtmanager.com/19390/rozgartools.store",
+      "permanent": true
+    },
+    {
       "source": "/tools/rozgar-photo-resizer(.*)",
       "destination": "/tools/govt-photo-resizer.html",
       "permanent": true
