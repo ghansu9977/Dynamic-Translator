@@ -256,10 +256,9 @@
   </header>
 
   <!-- Main Article Content -->
-  <main class="container" style="max-width: 900px; margin: 2rem auto; padding: 0 1rem;">
-
-    <!-- Adsterra Responsive Banner Ad (Desktop 728x90 / Mobile 320x50) -->
-  <div class="adsterra-banner-wrap" style="display:flex; justify-content:center; align-items:center; width:100%; max-width:100%; overflow:hidden; margin: 24px auto; padding: 0 12px; box-sizing: border-box;">
+  
+  <!-- Adsterra Top Responsive Banner Ad (Desktop 728x90 / Mobile 320x50) -->
+  <div class="adsterra-banner-wrap adsterra-top" style="display:flex; justify-content:center; align-items:center; width:100%; max-width:100%; overflow:hidden; margin: 14px auto; padding: 0 8px; box-sizing: border-box;">
     <script>
       if (window.innerWidth < 768) {
         atOptions = {
@@ -282,6 +281,8 @@
       }
     </script>
   </div>
+
+  <main class="container" style="max-width: 900px; margin: 2rem auto; padding: 0 1rem;">
 
     <!-- Breadcrumb -->
     <nav style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;" aria-label="Breadcrumb">
@@ -338,20 +339,6 @@
           app, and a client app together. In this guide, we will walk through practical classification examples and
           explain why the <strong>Get started</strong> button may appear disabled.</p>
       </section>
-
-  <!-- Adsterra Middle Banner Ad (300x250) -->
-  <div class="adsterra-banner-wrap adsterra-middle" style="display:flex; justify-content:center; align-items:center; width:100%; max-width:100%; overflow:hidden; margin: 28px auto; padding: 0 12px; box-sizing: border-box;">
-    <script>
-      atOptions = {
-        'key' : '1f9a3aa82c3bbe62c0418fd93310ce8b',
-        'format' : 'iframe',
-        'height' : 250,
-        'width' : 300,
-        'params' : {}
-      };
-    </script>
-    <script data-cfasync="false" src="https://bauval.org/22/1f9a3aa82c3bbe62c0418fd93310ce8b"></script>
-  </div>
 
 
       <section>
@@ -530,21 +517,40 @@
     </article>
   </main>
 
-  <!-- Site Footer -->
-
-  
-  <!-- Adsterra Bottom Banner Ad (468x60) -->
-  <div class="adsterra-banner-wrap adsterra-bottom" style="display:flex; justify-content:center; align-items:center; width:100%; max-width:100%; overflow-x:auto; margin: 24px auto; padding: 0 12px; box-sizing: border-box;">
+  <!-- Adsterra Middle Banner Ad (300x250) -->
+  <div class="adsterra-banner-wrap adsterra-middle" style="display:flex; justify-content:center; align-items:center; width:100%; max-width:100%; overflow:hidden; margin: 24px auto; padding: 0 8px; box-sizing: border-box;">
     <script>
       atOptions = {
-        'key' : 'a760e730a82afcabfbde0d17eb518bdd',
+        'key' : '1f9a3aa82c3bbe62c0418fd93310ce8b',
         'format' : 'iframe',
-        'height' : 60,
-        'width' : 468,
+        'height' : 250,
+        'width' : 300,
         'params' : {}
       };
     </script>
-    <script data-cfasync="false" src="https://bauval.org/22/a760e730a82afcabfbde0d17eb518bdd"></script>
+    <script data-cfasync="false" src="https://bauval.org/22/1f9a3aa82c3bbe62c0418fd93310ce8b"></script>
+  </div>
+
+
+  <!-- Site Footer -->
+
+  
+  <!-- Adsterra Bottom Banner Ad (468x60 Desktop/Tablet only) -->
+  <div class="adsterra-banner-wrap adsterra-bottom" style="display:flex; justify-content:center; align-items:center; width:100%; max-width:100%; overflow:hidden; margin: 20px auto; padding: 0 8px; box-sizing: border-box;">
+    <script>
+      if (window.innerWidth >= 520) {
+        atOptions = {
+          'key' : 'a760e730a82afcabfbde0d17eb518bdd',
+          'format' : 'iframe',
+          'height' : 60,
+          'width' : 468,
+          'params' : {}
+        };
+        document.write('<scr' + 'ipt data-cfasync="false" src="https://bauval.org/22/a760e730a82afcabfbde0d17eb518bdd"><\/scr' + 'ipt>');
+      } else {
+        document.currentScript.parentElement.style.display = 'none';
+      }
+    </script>
   </div>
 
   <footer class="site-footer" style="margin-top: 4rem;">

@@ -145,10 +145,9 @@
     <a href="../website-templates/index.html">🌐 Website Studio</a>
   </nav>
 
-  <main class="container" style="padding-top:1.5rem; padding-bottom:3rem;">
-
-    <!-- Adsterra Responsive Banner Ad (Desktop 728x90 / Mobile 320x50) -->
-  <div class="adsterra-banner-wrap" style="display:flex; justify-content:center; align-items:center; width:100%; max-width:100%; overflow:hidden; margin: 24px auto; padding: 0 12px; box-sizing: border-box;">
+  
+  <!-- Adsterra Top Responsive Banner Ad (Desktop 728x90 / Mobile 320x50) -->
+  <div class="adsterra-banner-wrap adsterra-top" style="display:flex; justify-content:center; align-items:center; width:100%; max-width:100%; overflow:hidden; margin: 14px auto; padding: 0 8px; box-sizing: border-box;">
     <script>
       if (window.innerWidth < 768) {
         atOptions = {
@@ -171,6 +170,8 @@
       }
     </script>
   </div>
+
+  <main class="container" style="padding-top:1.5rem; padding-bottom:3rem;">
 
     <nav class="tool-breadcrumb no-print" aria-label="Breadcrumb">
       <a href="../index.html">Home</a><span>›</span><a href="../index.html#tools-container">Tools</a><span>›</span><span style="color:var(--primary);">Free GST Invoice Generator (India)</span>
@@ -228,20 +229,6 @@
       <div style="margin-bottom:0.85rem;"><h3 style="font-size:0.98rem; margin-bottom:0.25rem;">When should I select CGST+SGST vs IGST?</h3><p style="font-size:0.88rem; color:var(--text-muted);">Select CGST+SGST for intra-state sales (within same state) and IGST for inter-state sales.</p></div>
     </section>
 
-  <!-- Adsterra Middle Banner Ad (300x250) -->
-  <div class="adsterra-banner-wrap adsterra-middle" style="display:flex; justify-content:center; align-items:center; width:100%; max-width:100%; overflow:hidden; margin: 28px auto; padding: 0 12px; box-sizing: border-box;">
-    <script>
-      atOptions = {
-        'key' : '1f9a3aa82c3bbe62c0418fd93310ce8b',
-        'format' : 'iframe',
-        'height' : 250,
-        'width' : 300,
-        'params' : {}
-      };
-    </script>
-    <script data-cfasync="false" src="https://bauval.org/22/1f9a3aa82c3bbe62c0418fd93310ce8b"></script>
-  </div>
-
   <section class="t3-card t3-faq-wrap no-print" style="margin-top:2rem;">
       <h2 style="font-size:1.3rem; margin-bottom:1rem;">Frequently Asked Questions</h2>
       <div style="margin-bottom:0.85rem;"><h3 style="font-size:0.98rem; margin-bottom:0.25rem;">How do I generate a GST invoice online free?</h3><p style="font-size:0.88rem; color:var(--text-muted);">Enter your company details (GSTIN, address), client info, add products/services with HSN code and GST rate — CGST/SGST or IGST is auto-calculated. Click Print to save as PDF.</p></div>
@@ -265,6 +252,21 @@
       </div>
     </section>
   </main>
+
+  <!-- Adsterra Middle Banner Ad (300x250) -->
+  <div class="adsterra-banner-wrap adsterra-middle" style="display:flex; justify-content:center; align-items:center; width:100%; max-width:100%; overflow:hidden; margin: 24px auto; padding: 0 8px; box-sizing: border-box;">
+    <script>
+      atOptions = {
+        'key' : '1f9a3aa82c3bbe62c0418fd93310ce8b',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bauval.org/22/1f9a3aa82c3bbe62c0418fd93310ce8b"></script>
+  </div>
+
 
   <script src="../assets/js/theme.js"></script>
   <script>
@@ -299,18 +301,22 @@
       renderGs();</script>
 
 
-  <!-- Adsterra Bottom Banner Ad (468x60) -->
-  <div class="adsterra-banner-wrap adsterra-bottom" style="display:flex; justify-content:center; align-items:center; width:100%; max-width:100%; overflow-x:auto; margin: 24px auto; padding: 0 12px; box-sizing: border-box;">
+  <!-- Adsterra Bottom Banner Ad (468x60 Desktop/Tablet only) -->
+  <div class="adsterra-banner-wrap adsterra-bottom" style="display:flex; justify-content:center; align-items:center; width:100%; max-width:100%; overflow:hidden; margin: 20px auto; padding: 0 8px; box-sizing: border-box;">
     <script>
-      atOptions = {
-        'key' : 'a760e730a82afcabfbde0d17eb518bdd',
-        'format' : 'iframe',
-        'height' : 60,
-        'width' : 468,
-        'params' : {}
-      };
+      if (window.innerWidth >= 520) {
+        atOptions = {
+          'key' : 'a760e730a82afcabfbde0d17eb518bdd',
+          'format' : 'iframe',
+          'height' : 60,
+          'width' : 468,
+          'params' : {}
+        };
+        document.write('<scr' + 'ipt data-cfasync="false" src="https://bauval.org/22/a760e730a82afcabfbde0d17eb518bdd"><\/scr' + 'ipt>');
+      } else {
+        document.currentScript.parentElement.style.display = 'none';
+      }
     </script>
-    <script data-cfasync="false" src="https://bauval.org/22/a760e730a82afcabfbde0d17eb518bdd"></script>
   </div>
 
 </body>
