@@ -2739,7 +2739,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   position: relative;
 }
 
-.a4-sheet h1 {
+.a4-sheet h1,
+.a4-sheet .resume-name-heading {
   font-family: 'Outfit', 'Inter', system-ui, sans-serif;
   font-size: 1.85rem;
   font-weight: 800;
