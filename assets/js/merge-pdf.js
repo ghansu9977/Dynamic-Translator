@@ -3,6 +3,21 @@
  * 100% Client-Side PDF Merging with Drag & Drop Reordering via pdf-lib
  */
 
+let pdfLibPromise = null;
+function ensurePdfLib() {
+  if (window.PDFLib) return Promise.resolve(window.PDFLib);
+  if (!pdfLibPromise) {
+    pdfLibPromise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js';
+      s.onload = () => resolve(window.PDFLib);
+      s.onerror = () => reject(new Error('Failed to load PDF library'));
+      document.head.appendChild(s);
+    });
+  }
+  return pdfLibPromise;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initMergePdf();
 });
@@ -60,6 +75,14 @@ function initMergePdf() {
     if (validFiles.length === 0) {
       if (window.showToast) window.showToast('Please select valid PDF files.', 'error');
       else alert('Please select valid PDF files.');
+      return;
+    }
+
+    if (statusElem) statusElem.textContent = 'Loading PDF engine...';
+    try {
+      await ensurePdfLib();
+    } catch (err) {
+      if (statusElem) statusElem.textContent = 'Error loading PDF library.';
       return;
     }
 

@@ -34,6 +34,7 @@
   <!-- Performance: Preconnect to Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <!-- Optimized Non-Blocking Fonts with font-display: swap -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
@@ -43,13 +44,18 @@
   <link rel="stylesheet" href="../assets/css/style.css?v=3.6">
   <link rel="stylesheet" href="../assets/css/responsive.css?v=3.6">
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KHNBCZ0Q3Q"></script>
+  <!-- Google tag (gtag.js) - deferred until load for mobile TBT -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'G-KHNBCZ0Q3Q');
+    window.addEventListener('load', function () {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-KHNBCZ0Q3Q';
+      document.head.appendChild(s);
+    });
   </script>
 
   <!-- Google AdSense Verification -->
@@ -843,7 +849,6 @@
 
   <!-- Scripts -->
   <script src="../assets/js/main.js?v=3.6" defer></script>
-   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-  <script src="../assets/js/merge-pdf.js?v=3.6"></script>
+  <script src="../assets/js/merge-pdf.js?v=3.7" defer></script>
 </body>
 </html>
