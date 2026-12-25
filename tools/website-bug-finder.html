@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(){try{var s=localStorage.getItem('site-theme');var t=s?s:('dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Website Bug Finder | Automated QA Report – RozgarTools</title>
+  <meta name="description" content="Run a bounded, read-only automated QA check on your public HTTPS website and download a 4-tab Excel Bug Sheet directly in your browser. Zero server report storage.">
+  <meta name="keywords" content="website bug finder, automated website qa tester, website qa report generator, excel bug sheet generator, broken link checker, mobile overflow checker, accessibility audit tool">
+  <meta name="author" content="RozgarTools">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://www.rozgartools.store/tools/website-bug-finder.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.rozgartools.store/tools/website-bug-finder.html">
+  <meta property="og:title" content="Free Website Bug Finder | Automated QA Report – RozgarTools">
+  <meta property="og:description" content="Run safe, read-only website QA checks and export a 4-tab Excel Bug Sheet (.xlsx) or JSON report in your browser with zero stored audit history.">
+  <meta property="og:image" content="https://www.rozgartools.store/assets/logo.png">
+  <meta property="og:site_name" content="RozgarTools">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Website Bug Finder | Automated QA Report – RozgarTools">
+  <meta name="twitter:description" content="Bounded read-only website QA checks & browser-side Excel Bug Sheet export.">
+  <meta name="twitter:image" content="https://www.rozgartools.store/assets/logo.png">
+
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+
+  <!-- Google tag (gtag.js) - deferred until load -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-KHNBCZ0Q3Q');
+    window.addEventListener('load', function () {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-KHNBCZ0Q3Q';
+      document.head.appendChild(s);
+    });
+  </script>
+
+  <!-- Google AdSense Verification -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8683798796115175" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap">
+  </noscript>
+  <link rel="stylesheet" href="../assets/css/style.css?v=3.6">
+  <link rel="stylesheet" href="../assets/css/responsive.css?v=3.6">
+  <link rel="stylesheet" href="../assets/css/website-bug-finder.css?v=1.0">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Free Website Bug Finder & QA Sheet Generator",
+        "url": "https://www.rozgartools.store/tools/website-bug-finder.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.rozgartools.store/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.rozgartools.store/#tools-container" },
+          { "@type": "ListItem", "position": 3, "name": "Website Bug Finder", "item": "https://www.rozgartools.store/tools/website-bug-finder.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does RozgarTools save my website audit history or Excel reports?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. RozgarTools processes the public URL temporarily in request memory to generate your report and does not save audit history, accounts, or report files. Download your Excel or JSON file before leaving or refreshing the page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What checks are included in the automated QA report?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The read-only Chromium scan checks homepage load, visible same-origin links, mobile/desktop responsive overflow, broken images, uncaught JS console errors, SEO metadata, accessibility rules, and form markup structure."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this replace full manual QA or penetration testing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Automated rule-based checks cannot verify custom business logic, authenticated workflows, or security penetration testing. Ambiguous findings are separated into Needs Review."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<main class="container qa-shell" style="padding-top: 2rem;">
+    <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a> <span>/</span>
+      <a href="../index.html#tools-container">Developer Tools</a> <span>/</span>
+      <span>Website Bug Finder &amp; QA Tester</span>
+    </nav>
+
+    <div class="tool-header-wrap">
+      <h1 class="tool-page-title">Website QA Tester &amp; Bug Sheet Generator</h1>
+      <p class="tool-page-desc">Run bounded, read-only browser checks on a public HTTPS website you own or have permission to test, and download a 4-tab Excel Bug Sheet directly in your browser.</p>
+    </div>
+
+    <section class="qa-card" aria-label="Website Audit Configuration">
+      <form id="qa-audit-form" novalidate>
+        <div class="qa-form-grid">
+          <div class="qa-field-full">
+            <label for="qa-url-input" class="qa-label">Public Website URL (HTTPS)</label>
+            <input type="url" id="qa-url-input" class="qa-input" placeholder="https://example.com/" required autocomplete="url">
+            <p class="qa-help">Only public HTTPS/HTTP websites you own or have explicit permission to test. Localhost, private IPs, and login-protected portals are blocked.</p>
+            <div id="qa-url-error" class="qa-error-msg" role="alert"></div>
+          </div>
+
+          <div>
+            <label for="qa-scope-select" class="qa-label">Audit Scope</label>
+            <select id="qa-scope-select" class="qa-select">
+              <option value="quick">Quick check (Homepage only — 1 page)</option>
+              <option value="standard" selected>Standard check (Up to 3 discovered pages, max ceiling 5)</option>
+            </select>
+          </div>
+
+          <div>
+            <span class="qa-label">Viewport Simulation</span>
+            <div class="qa-check-grid">
+              <label class="qa-check-item"><input type="checkbox" name="qa-viewport" value="desktop" checked> Desktop (1366×768)</label>
+              <label class="qa-check-item"><input type="checkbox" name="qa-viewport" value="mobile" checked> Mobile (390×844)</label>
+            </div>
+          </div>
+
+          <div class="qa-field-full">
+            <span class="qa-label">Read-Only Audit Categories</span>
+            <div class="qa-check-grid">
+              <label class="qa-check-item"><input type="checkbox" name="qa-check" value="links" checked> Links &amp; Navigation</label>
+              <label class="qa-check-item"><input type="checkbox" name="qa-check" value="responsive" checked> Responsive Layout</label>
+              <label class="qa-check-item"><input type="checkbox" name="qa-check" value="console" checked> Console &amp; Network</label>
+              <label class="qa-check-item"><input type="checkbox" name="qa-check" value="seo" checked> SEO &amp; Metadata</label>
+              <label class="qa-check-item"><input type="checkbox" name="qa-check" value="accessibility" checked> Accessibility</label>
+              <label class="qa-check-item"><input type="checkbox" name="qa-check" value="forms" checked> Form Markup</label>
+              <label class="qa-check-item"><input type="checkbox" name="qa-check" value="performance"> Basic Timing (Optional)</label>
+            </div>
+          </div>
+
+          <div class="qa-field-full">
+            <label class="qa-permission-box">
+              <input type="checkbox" id="qa-permission-check" required style="margin-top:0.2rem;">
+              <span>I own this website or have explicit permission to perform these non-destructive, read-only QA checks. (Permission declaration; no live form submissions, OTPs, or destructive tests are executed.)</span>
+            </label>
+          </div>
+
+          <div class="qa-field-full">
+            <details style="background:var(--bg-surface,#0f172a); border:1px solid var(--border,rgba(255,255,255,0.1)); border-radius:10px; padding:0.7rem 0.9rem;">
+              <summary style="cursor:pointer; font-size:0.86rem; font-weight:600; color:var(--text-muted);">⚙ API Endpoint &amp; Testing Token (Optional / Beta)</summary>
+              <div class="qa-form-grid" style="margin-top:0.75rem;">
+                <div>
+                  <label for="qa-api-base-input" class="qa-label">QA API Base URL</label>
+                  <input type="url" id="qa-api-base-input" class="qa-input" value="https://api.rozgartools.store" placeholder="https://your-service.onrender.com">
+                </div>
+                <div>
+                  <label for="qa-api-token-input" class="qa-label">Testing Token (In-Memory Only)</label>
+                  <input type="password" id="qa-api-token-input" class="qa-input" placeholder="Enter QA_API_TOKEN for authenticated beta" autocomplete="off">
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="qa-actions-row">
+          <button type="submit" id="qa-run-btn" class="qa-btn qa-btn-primary">▶ Run Website Audit</button>
+          <button type="button" id="qa-cancel-btn" class="qa-btn qa-btn-danger" style="display:none;">✕ Cancel Audit</button>
+          <button type="button" id="qa-sample-btn" class="qa-btn qa-btn-secondary">📋 Load Sample Demo Report (Fixture)</button>
+          <button type="button" id="qa-clear-btn" class="qa-btn qa-btn-secondary">🗑 Clear Report</button>
+        </div>
+
+        <p class="qa-privacy-note">
+          <strong>Privacy Notice:</strong> RozgarTools processes this public URL temporarily to generate your report. We do not save audit history, accounts, or report files. Download your result before leaving or refreshing this page. (Standard hosting access logs may apply at the infrastructure layer.)
+        </p>
+      </form>
+    </section>
+
+    <div id="qa-status-banner" class="qa-status-banner" role="status" aria-live="polite">
+      <span id="qa-status-stage">Preparing audit...</span>
+      <strong id="qa-status-elapsed">Elapsed: 0s</strong>
+    </div>
+
+    <section id="qa-results-section" class="qa-card" style="display:none;" aria-label="QA Audit Results">
+      <div id="qa-sample-notice" class="qa-limitations-box" style="display:none; background:rgba(59,130,246,0.1); border-color:rgba(59,130,246,0.35);">
+        <strong>Synthetic Fixture Demo:</strong> You are viewing a sample fixture report to test filters, expandable defect details, and the 4-tab Excel export.
+      </div>
+
+      <div id="qa-limitations-box" class="qa-limitations-box"></div>
+      <div id="qa-summary-grid" class="qa-summary-grid"></div>
+
+      <div class="qa-actions-row" style="margin-top:0; margin-bottom:1.25rem;">
+        <button type="button" id="qa-download-xlsx" class="qa-btn qa-btn-primary">📥 Download Excel Bug Sheet (.xlsx)</button>
+        <button type="button" id="qa-download-json" class="qa-btn qa-btn-secondary">⬇ Download JSON</button>
+      </div>
+
+      <div class="qa-tabs" role="tablist">
+        <button type="button" class="qa-tab-btn active" data-tab="qa-panel-bugs" role="tab">Confirmed Bugs</button>
+        <button type="button" class="qa-tab-btn" data-tab="qa-panel-tests" role="tab">Executed Test Cases</button>
+        <button type="button" class="qa-tab-btn" data-tab="qa-panel-obs" role="tab">Needs Review / Observations</button>
+      </div>
+
+      <div id="qa-panel-bugs" class="qa-tab-panel">
+        <div class="qa-filters-bar">
+          <select id="qa-filter-severity" class="qa-select" aria-label="Filter by severity">
+            <option value="ALL">All Severities</option>
+            <option value="Critical">Critical</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <select id="qa-filter-category" class="qa-select" aria-label="Filter by category">
+            <option value="ALL">All Categories</option>
+          </select>
+        </div>
+        <div class="qa-table-wrap">
+          <table class="qa-table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Severity</th><th>Module</th><th>Issue</th><th>URL</th><th>Actual Result</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="qa-bugs-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="qa-panel-tests" class="qa-tab-panel" style="display:none;">
+        <div class="qa-table-wrap">
+          <table class="qa-table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Category</th><th>Page URL</th><th>Scenario</th><th>Outcome</th><th>Evidence</th><th>Linked Bugs</th>
+              </tr>
+            </thead>
+            <tbody id="qa-tests-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="qa-panel-obs" class="qa-tab-panel" style="display:none;">
+        <div class="qa-table-wrap">
+          <table class="qa-table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Category</th><th>Page URL</th><th>Observation</th><th>Verification Needed</th><th>Recommendation</th>
+              </tr>
+            </thead>
+            <tbody id="qa-obs-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="qa-card" style="line-height:1.75;">
+      <h2 style="font-size:1.3rem; margin-bottom:0.85rem;">How the Website Bug Finder &amp; QA Sheet Generator Works</h2>
+      <p style="color:var(--text-muted); margin-bottom:1rem;">Enter any public HTTPS website you own or are authorized to test, choose a Quick (1 page) or Standard (up to 3 pages) read-only scan, and receive structured QA findings separated into <strong>Confirmed Bugs</strong>, <strong>Executed Test Cases</strong>, and <strong>Needs Review Observations</strong>. Export the complete 4-tab workbook (Summary, Bugs, Test Cases, Observations) directly to your device as an Excel <code>.xlsx</code> file.</p>
+      <h3 style="font-size:1.05rem; margin:1rem 0 0.5rem;">Scope &amp; Honest Limitations</h3>
+      <ul style="color:var(--text-muted); padding-left:1.25rem; margin-bottom:1rem;">
+        <li><strong>Read-Only Browser Checks:</strong> Inspects rendered Chromium desktop (1366×768) and mobile (390×844) viewports without submitting forms, creating accounts, or sending OTPs.</li>
+        <li><strong>No False Promises:</strong> Automated rules cannot replace manual domain QA, authenticated flow testing, or security penetration testing.</li>
+        <li><strong>Related Developer Tools:</strong> <a href="website-demo-builder.html">Website Demo Builder</a> • <a href="ats-resume-checker.html">ATS Resume Checker</a> • <a href="govt-form-document-validator.html">Document Validator</a></li>
+      </ul>
+    </section>
+  </main>
+
+  

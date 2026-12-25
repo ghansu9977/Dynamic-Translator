@@ -4,6 +4,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/website-bug-finder.html",
+      "destination": "/tools/website-bug-finder.html",
+      "permanent": true
+    },
+    {
+      "source": "/website-bug-finder",
+      "destination": "/tools/website-bug-finder.html",
+      "permanent": true
+    },
+    {
       "source": "/tools/rozgar-photo-resizer(.*)",
       "destination": "/tools/govt-photo-resizer.html",
       "permanent": true

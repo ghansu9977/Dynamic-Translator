@@ -1,0 +1,28 @@
+{
+  "name": "website-qa-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stateless, bounded read-only Website QA audit API for RozgarTools (separate from static Vercel frontend).",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/app.js",
+    "test": "node --test dist/tests/*.test.js"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "4.10.0",
+    "cors": "2.8.5",
+    "express": "4.21.2",
+    "express-rate-limit": "7.5.0",
+    "helmet": "8.0.0",
+    "ipaddr.js": "2.2.0",
+    "playwright": "1.49.1",
+    "zod": "3.24.1"
+  },
+  "devDependencies": {
+    "@types/cors": "2.8.17",
+    "@types/express": "5.0.0",
+    "@types/node": "22.10.2",
+    "typescript": "5.7.2"
+  }
+}
