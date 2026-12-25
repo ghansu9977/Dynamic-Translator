@@ -5,7 +5,7 @@
  */
 (function () {
   const apiMeta = document.querySelector('meta[name="qa-api-base"]');
-  const DEFAULT_API_BASE = (window.ROZGAR_QA_API_URL || (apiMeta && apiMeta.content) || 'https://api.rozgartools.store').replace(/\/+$/, '');
+  const DEFAULT_API_BASE = (window.ROZGAR_QA_API_URL || (apiMeta && apiMeta.content) || 'https://rozgartools-qa-api.onrender.com').replace(/\/+$/, '');
 
   let currentReport = null;
   let controller = null;
