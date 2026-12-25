@@ -9,6 +9,8 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      - key: AUDIT_MODE
+        value: secure_dynamic
       - key: ALLOWED_ORIGINS
         value: https://www.rozgartools.store
       - key: ALLOWED_TARGET_DOMAINS

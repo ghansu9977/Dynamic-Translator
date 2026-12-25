@@ -1,6 +1,7 @@
 export const config = {
   port: Number(process.env.PORT || 8080),
   host: '0.0.0.0',
+  auditMode: (process.env.AUDIT_MODE === 'secure_dynamic' ? 'secure_dynamic' : 'restricted') as 'restricted' | 'secure_dynamic',
   allowedOrigins: (process.env.ALLOWED_ORIGINS || 'https://www.rozgartools.store')
     .split(',')
     .map(s => s.trim())
@@ -15,7 +16,7 @@ export const config = {
   maxPagesStandard: Math.min(Number(process.env.MAX_PAGES_STANDARD || 3), Number(process.env.MAX_PAGES_HARD_CEILING || 5)),
   maxPagesHardCeiling: Number(process.env.MAX_PAGES_HARD_CEILING || 5),
   maxJobMs: Number(process.env.MAX_JOB_MS || 85000),
-  maxConcurrentJobs: Number(process.env.MAX_CONCURRENT_JOBS || 1), // Safe for 512 MB RAM
+  maxConcurrentJobs: Number(process.env.MAX_CONCURRENT_JOBS || 1),
   navTimeoutMs: Number(process.env.NAV_TIMEOUT_MS || 15000),
   maxLinksPerAudit: Number(process.env.MAX_LINKS_PER_AUDIT || 30),
   maxNetworkRequests: Number(process.env.MAX_NETWORK_REQUESTS || 200),

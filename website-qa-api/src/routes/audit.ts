@@ -59,7 +59,7 @@ auditRouter.post('/v1/audit', async (req, res) => {
     return res.status(403).json({ error: urlCheck.reason });
   }
 
-  if (!isAllowedTargetDomain(urlCheck.url.hostname)) {
+  if (config.auditMode === 'restricted' && !isAllowedTargetDomain(urlCheck.url.hostname)) {
     return res.status(403).json({ error: 'Target domain is not in the authorized testing allowlist.' });
   }
 

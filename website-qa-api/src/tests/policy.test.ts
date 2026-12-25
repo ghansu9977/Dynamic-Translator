@@ -57,3 +57,31 @@ test('trust proxy = 1 resolves single rightmost proxy hop and resists spoofing',
     server.close();
   }
 });
+
+test('pinned egress proxy blocks CONNECT to metadata IP and localhost', async () => {
+  const net = (await import('node:net')).default;
+  const { startPinnedEgressProxy } = await import('../security/egress-proxy.js');
+  const proxy = await startPinnedEgressProxy();
+  const port = Number(new URL(proxy.proxyUrl).port);
+
+  async function sendConnect(target: string): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const sock = net.connect(port, '127.0.0.1', () => {
+        sock.write(`CONNECT ${target} HTTP/1.1\r\nHost: ${target}\r\n\r\n`);
+      });
+      sock.once('data', chunk => {
+        resolve(chunk.toString().split('\r\n')[0]);
+        sock.destroy();
+      });
+      sock.on('error', reject);
+    });
+  }
+
+  try {
+    assert.match(await sendConnect('169.254.169.254:443'), /^HTTP\/1\.1 403/);
+    assert.match(await sendConnect('localhost:80'), /^HTTP\/1\.1 403/);
+    assert.match(await sendConnect('example.com:22'), /^HTTP\/1\.1 403/);
+  } finally {
+    await proxy.close();
+  }
+});

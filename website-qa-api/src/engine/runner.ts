@@ -3,6 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { config } from '../config.js';
 import type { AuditRequest } from '../schemas/audit.schema.js';
 import { assertPublicEgressHost } from '../security/egress-policy.js';
+import { startPinnedEgressProxy } from '../security/egress-proxy.js';
 import { sanitizeEvidenceUrl, sanitizeText } from '../security/redaction.js';
 
 export interface Finding {
@@ -77,10 +78,14 @@ export async function runBoundedAudit(req: AuditRequest, abortSignal: AbortSigna
     return id;
   }
 
+  // Start pinned-IP SSRF egress proxy so Chromium never resolves DNS or connects directly to private IPs.
+  const egressProxy = await startPinnedEgressProxy();
+
   // Note: Run Chromium with default sandbox enabled (no --no-sandbox).
   // --disable-dev-shm-usage prevents /dev/shm crashes on 512 MB containers like Render.
   const browser = await chromium.launch({
     headless: true,
+    proxy: { server: egressProxy.proxyUrl },
     args: [
       '--disable-dev-shm-usage',
       '--disable-gpu',
@@ -348,6 +353,7 @@ export async function runBoundedAudit(req: AuditRequest, abortSignal: AbortSigna
     }
   } finally {
     await browser.close();
+    await egressProxy.close();
   }
 
   const summary = {
