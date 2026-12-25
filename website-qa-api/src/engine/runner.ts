@@ -81,7 +81,12 @@ export async function runBoundedAudit(req: AuditRequest, abortSignal: AbortSigna
   // --disable-dev-shm-usage prevents /dev/shm crashes on 512 MB containers like Render.
   const browser = await chromium.launch({
     headless: true,
-    args: ['--disable-dev-shm-usage', '--disable-gpu']
+    args: [
+      '--disable-dev-shm-usage',
+      '--disable-gpu',
+      '--disable-background-networking',
+      '--force-webrtc-ip-handling-policy=disable_non_proxied_udp'
+    ]
   });
   let pagesAttempted = 0;
   let pagesLoaded = 0;
@@ -153,6 +158,12 @@ export async function runBoundedAudit(req: AuditRequest, abortSignal: AbortSigna
               timeout: config.navTimeoutMs
             });
             await page.waitForTimeout(600);
+            // Verify final redirected URL is still same-origin and public
+            const finalParsed = new URL(page.url());
+            if (finalParsed.origin !== targetUrl.origin) {
+              throw new Error('Blocked cross-origin redirect');
+            }
+            await assertPublicEgressHost(finalParsed.hostname);
             const status = resp?.status() ?? 0;
 
             if (status >= 400 || status === 0) {

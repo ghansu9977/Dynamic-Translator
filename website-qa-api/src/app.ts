@@ -7,6 +7,10 @@ import { auditRouter } from './routes/audit.js';
 
 const app = express();
 
+// Trust exactly 1 reverse proxy hop (Render's load balancer) before rateLimit.
+// Never set to `true`, which would allow arbitrary X-Forwarded-For spoofing.
+app.set('trust proxy', 1);
+
 app.use(helmet());
 app.use(
   cors({

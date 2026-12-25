@@ -33,3 +33,27 @@ test('enforces authorized target domain allowlist when configured', () => {
   assert.equal(isAllowedTargetDomain('rozgartools.store', allow), true);
   assert.equal(isAllowedTargetDomain('evil.example.com', allow), false);
 });
+
+test('trust proxy = 1 resolves single rightmost proxy hop and resists spoofing', async () => {
+  const express = (await import('express')).default;
+  const rateLimit = (await import('express-rate-limit')).default;
+  const app = express();
+  app.set('trust proxy', 1);
+  app.use('/ip', rateLimit({ windowMs: 60_000, max: 5, standardHeaders: true, legacyHeaders: false }));
+  app.get('/ip', (req, res) => res.json({ ip: req.ip }));
+
+  const server = app.listen(0, '127.0.0.1');
+  await new Promise<void>(resolve => server.once('listening', () => resolve()));
+  const addr = server.address() as { port: number };
+  try {
+    const res = await fetch(`http://127.0.0.1:${addr.port}/ip`, {
+      headers: { 'X-Forwarded-For': '10.0.0.99, 203.0.113.45' }
+    });
+    assert.equal(res.status, 200);
+    const data = (await res.json()) as { ip: string };
+    // With trust proxy = 1, Express takes only the last hop (203.0.113.45), ignoring spoofed 10.0.0.99
+    assert.equal(data.ip, '203.0.113.45');
+  } finally {
+    server.close();
+  }
+});
