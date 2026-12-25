@@ -44,7 +44,10 @@ export interface Observation {
 const SKIP_ROUTE_RE = /\/(login|signin|signup|logout|admin|cart|checkout|payment|delete|otp|account)\b/i;
 
 export async function runBoundedAudit(req: AuditRequest, abortSignal: AbortSignal) {
-  const startedAt = new Date().toISOString();
+  const startMs = Date.now();
+  const startedAt = new Date(startMs).toISOString();
+  const softDeadlineMs = Math.max(20_000, config.maxJobMs - 10_000);
+  const isNearDeadline = () => abortSignal.aborted || (Date.now() - startMs) >= softDeadlineMs;
   const targetUrl = new URL(req.url);
   await assertPublicEgressHost(targetUrl.hostname);
 
@@ -107,7 +110,7 @@ export async function runBoundedAudit(req: AuditRequest, abortSignal: AbortSigna
     const visited = new Set<string>();
 
     for (const vpName of req.viewports) {
-      if (abortSignal.aborted) break;
+      if (isNearDeadline()) break;
       const vp = viewportMap[vpName];
       const context = await browser.newContext({
         viewport: vp,
@@ -145,7 +148,7 @@ export async function runBoundedAudit(req: AuditRequest, abortSignal: AbortSigna
         });
 
         for (let i = 0; i < pagesToVisit.length && i < maxPages; i++) {
-          if (abortSignal.aborted) break;
+          if (isNearDeadline()) break;
           const pageUrl = pagesToVisit[i];
           const visitKey = `${vpName}:${pageUrl}`;
           if (visited.has(visitKey)) continue;
@@ -163,7 +166,7 @@ export async function runBoundedAudit(req: AuditRequest, abortSignal: AbortSigna
               waitUntil: 'domcontentloaded',
               timeout: config.navTimeoutMs
             });
-            await page.waitForTimeout(600);
+            await page.waitForTimeout(300);
             // Verify final redirected URL is still same-origin and public
             const finalParsed = new URL(page.url());
             if (finalParsed.origin !== targetUrl.origin) {
@@ -306,42 +309,53 @@ export async function runBoundedAudit(req: AuditRequest, abortSignal: AbortSigna
               }
             }
 
-            // Accessibility scan via @axe-core/playwright
+            // Accessibility scan via @axe-core/playwright (skip if <12s remains so partial report returns cleanly)
             if (req.checks.includes('accessibility') && vpName === req.viewports[0]) {
-              const axeResults = await new AxeBuilder({ page: page as any }).analyze();
-              const serious = axeResults.violations.filter(v => v.impact === 'critical' || v.impact === 'serious');
-              if (serious.length > 0) {
-                const top = serious[0];
-                const bid = addFinding(`axe:${top.id}:${pageUrl}`, {
-                  severity: top.impact === 'critical' ? 'High' : 'Medium',
-                  priority: top.impact === 'critical' ? 'P1' : 'P2',
-                  category: 'Accessibility',
-                  title: sanitizeText(top.help, 140),
-                  url: sanitizeEvidenceUrl(pageUrl),
-                  steps: [`Run axe-core scan on ${sanitizeEvidenceUrl(pageUrl)}`],
-                  expected: 'Zero critical/serious accessibility violations',
-                  actual: `${top.nodes.length} element(s) failed rule "${top.id}"`,
-                  evidence: { kind: 'axe-rule', value: top.id, selector: top.nodes[0]?.target?.join(' ') || '' },
-                  suggestedFix: sanitizeText(top.helpUrl, 200),
-                  testCaseIds: []
-                });
+              if ((Date.now() - startMs) >= (config.maxJobMs - 12_000)) {
                 addTc({
                   category: 'Accessibility',
                   url: sanitizeEvidenceUrl(pageUrl),
                   scenario: 'Axe accessibility rule scan',
-                  outcome: 'Fail',
-                  result: `${serious.length} serious/critical rule(s) failed`,
-                  findingIds: bid ? [bid] : []
-                });
-              } else {
-                addTc({
-                  category: 'Accessibility',
-                  url: sanitizeEvidenceUrl(pageUrl),
-                  scenario: 'Axe accessibility rule scan',
-                  outcome: 'Pass',
-                  result: '0 critical/serious violations',
+                  outcome: 'Partial',
+                  result: 'Skipped due to time budget; run Quick check for full Axe scan',
                   findingIds: []
                 });
+              } else {
+                const axeResults = await new AxeBuilder({ page: page as any }).analyze();
+                const serious = axeResults.violations.filter(v => v.impact === 'critical' || v.impact === 'serious');
+                if (serious.length > 0) {
+                  const top = serious[0];
+                  const bid = addFinding(`axe:${top.id}:${pageUrl}`, {
+                    severity: top.impact === 'critical' ? 'High' : 'Medium',
+                    priority: top.impact === 'critical' ? 'P1' : 'P2',
+                    category: 'Accessibility',
+                    title: sanitizeText(top.help, 140),
+                    url: sanitizeEvidenceUrl(pageUrl),
+                    steps: [`Run axe-core scan on ${sanitizeEvidenceUrl(pageUrl)}`],
+                    expected: 'Zero critical/serious accessibility violations',
+                    actual: `${top.nodes.length} element(s) failed rule "${top.id}"`,
+                    evidence: { kind: 'axe-rule', value: top.id, selector: top.nodes[0]?.target?.join(' ') || '' },
+                    suggestedFix: sanitizeText(top.helpUrl, 200),
+                    testCaseIds: []
+                  });
+                  addTc({
+                    category: 'Accessibility',
+                    url: sanitizeEvidenceUrl(pageUrl),
+                    scenario: 'Axe accessibility rule scan',
+                    outcome: 'Fail',
+                    result: `${serious.length} serious/critical rule(s) failed`,
+                    findingIds: bid ? [bid] : []
+                  });
+                } else {
+                  addTc({
+                    category: 'Accessibility',
+                    url: sanitizeEvidenceUrl(pageUrl),
+                    scenario: 'Axe accessibility rule scan',
+                    outcome: 'Pass',
+                    result: '0 critical/serious violations',
+                    findingIds: []
+                  });
+                }
               }
             }
           } finally {
@@ -366,12 +380,21 @@ export async function runBoundedAudit(req: AuditRequest, abortSignal: AbortSigna
     observations: observations.length
   };
 
+  const hitSoftDeadline = isNearDeadline();
+  const limitations = [
+    `Bounded read-only scan (max ${maxPages} public pages); no login, OTP, or live form submission.`,
+    'Chromium desktop/mobile viewport simulation; not real iOS/Android hardware.'
+  ];
+  if (hitSoftDeadline) {
+    limitations.unshift('Audit reached time budget; returning partial results for completed checks.');
+  }
+
   return {
     schemaVersion: '1.0',
     target: sanitizeEvidenceUrl(targetUrl.toString()),
     startedAt,
     completedAt: new Date().toISOString(),
-    status: abortSignal.aborted ? 'partial' : 'completed',
+    status: hitSoftDeadline ? 'partial' : 'completed',
     environment: {
       browser: 'Chromium',
       viewports: req.viewports.map(v => (v === 'desktop' ? '1366×768' : '390×844')),
@@ -382,9 +405,6 @@ export async function runBoundedAudit(req: AuditRequest, abortSignal: AbortSigna
     findings,
     testCases,
     observations,
-    limitations: [
-      `Bounded read-only scan (max ${maxPages} public pages); no login, OTP, or live form submission.`,
-      'Chromium desktop/mobile viewport simulation; not real iOS/Android hardware.'
-    ]
+    limitations
   };
 }

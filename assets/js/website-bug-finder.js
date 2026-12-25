@@ -11,6 +11,7 @@
 
   let currentReport = null;
   let controller = null;
+  let abortReason = null; // 'user' | 'timeout' | null
   let timerInterval = null;
   let requestGen = 0;
   let turnstileWidgetId = null;
@@ -444,18 +445,34 @@
     clearError();
     const myGen = ++requestGen;
     controller = new AbortController();
-    const timeout = setTimeout(() => controller?.abort(), 110_000);
+    abortReason = null;
+    const timeout = setTimeout(() => {
+      abortReason = 'timeout';
+      controller?.abort();
+    }, 120_000);
 
     runBtn.disabled = true;
     cancelBtn.style.display = 'inline-flex';
     statusBanner.classList.add('visible');
-    statusStage.textContent = 'Running bounded read-only Chromium audit...';
     startTimer(Date.now());
 
     try {
       const baseRaw = (apiBaseInput && apiBaseInput.value.trim()) || DEFAULT_API_BASE;
       const baseUrl = baseRaw.replace(/\/+$/, '');
+      const healthEndpoint = baseUrl.endsWith('/v1/audit') ? baseUrl.replace(/\/v1\/audit$/, '/healthz') : `${baseUrl}/healthz`;
       const auditEndpoint = baseUrl.endsWith('/v1/audit') ? baseUrl : `${baseUrl}/v1/audit`;
+
+      // Wake up Render/cold-start container before starting the audit timer
+      statusStage.textContent = 'Waking audit server...';
+      try {
+        await fetch(healthEndpoint, { method: 'GET', credentials: 'omit', cache: 'no-store', signal: controller.signal });
+      } catch (wakeErr) {
+        if (wakeErr && wakeErr.name === 'AbortError') throw wakeErr;
+      }
+
+      if (myGen !== requestGen) return;
+      statusStage.textContent = 'Running bounded read-only Chromium audit...';
+
       const headers = { 'Content-Type': 'application/json' };
       const token = apiTokenInput ? apiTokenInput.value.trim() : '';
       if (token) headers['x-qa-token'] = token;
@@ -469,10 +486,12 @@
         signal: controller.signal
       });
       if (!response.ok) {
-        let msg = `Audit could not complete (HTTP ${response.status}).`;
+        let msg = response.status === 504
+          ? 'Server audit deadline exceeded (HTTP 504). Try Quick check (Homepage only).'
+          : `Audit could not complete (HTTP ${response.status}).`;
         try {
           const errJson = await response.json();
-          if (errJson && errJson.error) msg = String(errJson.error);
+          if (errJson && errJson.error) msg = `${String(errJson.error)} (HTTP ${response.status})`;
         } catch {}
         throw new Error(msg);
       }
@@ -484,15 +503,22 @@
       if (myGen !== requestGen) return;
       currentReport = null;
       statusBanner.classList.remove('visible');
-      showError(
-        err.name === 'AbortError'
-          ? 'Audit cancelled or timed out.'
-          : (err.message || 'Audit API is unreachable or could not complete. You can test the UI using the Sample Demo Report button.')
-      );
+      if (err && err.name === 'AbortError') {
+        showError(
+          abortReason === 'user'
+            ? 'Audit cancelled by user.'
+            : 'Audit timed out waiting for server response. Try Quick check (Homepage only) if the target site is heavy.'
+        );
+      } else if (err instanceof TypeError) {
+        showError('Network or CORS error reaching the audit API. Check your connection or API Base URL.');
+      } else {
+        showError(err?.message || 'Audit could not complete. Try a smaller scope.');
+      }
     } finally {
       clearTimeout(timeout);
       stopTimer();
       controller = null;
+      abortReason = null;
       runBtn.disabled = false;
       cancelBtn.style.display = 'none';
       if (window.turnstile && turnstileWidgetId !== null) {
@@ -546,6 +572,7 @@
   });
 
   cancelBtn.addEventListener('click', () => {
+    abortReason = 'user';
     requestGen++;
     controller?.abort();
   });
@@ -557,6 +584,7 @@
   });
 
   clearBtn.addEventListener('click', () => {
+    abortReason = 'user';
     requestGen++;
     controller?.abort();
     clearError();
