@@ -44,6 +44,9 @@
   const bugsTbody = document.getElementById('qa-bugs-tbody');
   const testsTbody = document.getElementById('qa-tests-tbody');
   const obsTbody = document.getElementById('qa-obs-tbody');
+  const covTbody = document.getElementById('qa-cov-tbody');
+  const perfTbody = document.getElementById('qa-perf-tbody');
+  const skipTbody = document.getElementById('qa-skip-tbody');
 
   const dlXlsxBtn = document.getElementById('qa-download-xlsx');
   const dlJsonBtn = document.getElementById('qa-download-json');
@@ -418,6 +421,104 @@
     }
   }
 
+  function renderCoverage(report) {
+    if (!covTbody) return;
+    covTbody.textContent = '';
+    const list = report.pageCoverage || [];
+    if (!list.length) {
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 6;
+      td.textContent = 'No page coverage entries recorded.';
+      tr.appendChild(td);
+      covTbody.appendChild(tr);
+      return;
+    }
+    for (const pc of list) {
+      const tr = document.createElement('tr');
+      const tdUrl = document.createElement('td');
+      tdUrl.appendChild(createSafeUrlNode(pc.url));
+      const tdSrc = document.createElement('td');
+      tdSrc.textContent = pc.source || '';
+      const tdSt = document.createElement('td');
+      tdSt.textContent = pc.status || '';
+      const tdHttp = document.createElement('td');
+      tdHttp.textContent = String(pc.httpStatus ?? 0);
+      const tdType = document.createElement('td');
+      tdType.textContent = pc.pageType || '';
+      const tdReason = document.createElement('td');
+      tdReason.textContent = pc.reason || '';
+      tr.append(tdUrl, tdSrc, tdSt, tdHttp, tdType, tdReason);
+      covTbody.appendChild(tr);
+    }
+  }
+
+  function renderPerf(report) {
+    if (!perfTbody) return;
+    perfTbody.textContent = '';
+    const list = report.performanceMetrics || [];
+    if (!list.length) {
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 7;
+      td.textContent = 'Synthetic Timing check was not enabled or no metrics recorded.';
+      tr.appendChild(td);
+      perfTbody.appendChild(tr);
+      return;
+    }
+    for (const p of list) {
+      const tr = document.createElement('tr');
+      const tdUrl = document.createElement('td');
+      tdUrl.appendChild(createSafeUrlNode(p.url));
+      const tdVp = document.createElement('td');
+      tdVp.textContent = p.viewport || '';
+      const tdTtfb = document.createElement('td');
+      tdTtfb.textContent = p.ttfbMs != null ? `${p.ttfbMs}ms` : 'N/A';
+      const tdDcl = document.createElement('td');
+      tdDcl.textContent = p.domContentLoadedMs != null ? `${p.domContentLoadedMs}ms` : 'N/A';
+      const tdFcp = document.createElement('td');
+      tdFcp.textContent = p.fcpMs != null ? `${p.fcpMs}ms` : 'N/A';
+      const tdReq = document.createElement('td');
+      tdReq.textContent = String(p.requestCount ?? 0);
+      const tdSlow = document.createElement('td');
+      tdSlow.textContent = [...(p.slowResources || []), ...(p.largeResources || [])].join(', ') || 'None';
+      tr.append(tdUrl, tdVp, tdTtfb, tdDcl, tdFcp, tdReq, tdSlow);
+      perfTbody.appendChild(tr);
+    }
+  }
+
+  function renderSkipped(report) {
+    if (!skipTbody) return;
+    skipTbody.textContent = '';
+    const list = report.skippedTests || [];
+    if (!list.length) {
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 6;
+      td.textContent = 'No skipped or blocked scenarios.';
+      tr.appendChild(td);
+      skipTbody.appendChild(tr);
+      return;
+    }
+    for (const s of list) {
+      const tr = document.createElement('tr');
+      const tdId = document.createElement('td');
+      tdId.textContent = s.id || '';
+      const tdCat = document.createElement('td');
+      tdCat.textContent = s.category || '';
+      const tdUrl = document.createElement('td');
+      tdUrl.appendChild(createSafeUrlNode(s.url));
+      const tdScen = document.createElement('td');
+      tdScen.textContent = s.scenario || '';
+      const tdOut = document.createElement('td');
+      tdOut.textContent = s.outcome || '';
+      const tdReas = document.createElement('td');
+      tdReas.textContent = s.reason || '';
+      tr.append(tdId, tdCat, tdUrl, tdScen, tdOut, tdReas);
+      skipTbody.appendChild(tr);
+    }
+  }
+
   function renderReportSafely(report) {
     currentReport = report;
     renderSummary(report);
@@ -425,6 +526,9 @@
     renderBugsTable(report);
     renderTestCases(report);
     renderObservations(report);
+    renderCoverage(report);
+    renderPerf(report);
+    renderSkipped(report);
     resultsSection.style.display = 'block';
     resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -436,6 +540,9 @@
     bugsTbody.textContent = '';
     testsTbody.textContent = '';
     obsTbody.textContent = '';
+    if (covTbody) covTbody.textContent = '';
+    if (perfTbody) perfTbody.textContent = '';
+    if (skipTbody) skipTbody.textContent = '';
     statusBanner.classList.remove('visible');
     stopTimer();
   }

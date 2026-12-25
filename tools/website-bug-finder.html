@@ -135,16 +135,20 @@
           <div>
             <label for="qa-scope-select" class="qa-label">Audit Scope</label>
             <select id="qa-scope-select" class="qa-select">
-              <option value="quick">Quick check (Homepage only — 1 page)</option>
-              <option value="standard" selected>Standard check (Up to 3 discovered pages, max ceiling 5)</option>
+              <option value="quick">Quick Audit (Homepage — up to 1 page)</option>
+              <option value="standard" selected>Standard Audit (Up to 5 pages)</option>
+              <option value="deep">Deep Audit (Up to 20 pages, partial on timeout)</option>
             </select>
           </div>
 
           <div>
             <span class="qa-label">Viewport Simulation</span>
             <div class="qa-check-grid">
-              <label class="qa-check-item"><input type="checkbox" name="qa-viewport" value="desktop" checked> Desktop (1366×768)</label>
-              <label class="qa-check-item"><input type="checkbox" name="qa-viewport" value="mobile" checked> Mobile (390×844)</label>
+              <label class="qa-check-item"><input type="checkbox" name="qa-viewport" value="desktop-1366" checked> Desktop (1366×768)</label>
+              <label class="qa-check-item"><input type="checkbox" name="qa-viewport" value="mobile-390" checked> Mobile (390×844)</label>
+              <label class="qa-check-item"><input type="checkbox" name="qa-viewport" value="mobile-320"> Mobile (320×640)</label>
+              <label class="qa-check-item"><input type="checkbox" name="qa-viewport" value="tablet-768"> Tablet (768×1024)</label>
+              <label class="qa-check-item"><input type="checkbox" name="qa-viewport" value="desktop-1920"> Desktop (1920×1080)</label>
             </div>
           </div>
 
@@ -152,12 +156,18 @@
             <span class="qa-label">Read-Only Audit Categories</span>
             <div class="qa-check-grid">
               <label class="qa-check-item"><input type="checkbox" name="qa-check" value="links" checked> Links &amp; Navigation</label>
+              <label class="qa-check-item"><input type="checkbox" name="qa-check" value="functional" checked> Functional (Read-Only)</label>
               <label class="qa-check-item"><input type="checkbox" name="qa-check" value="responsive" checked> Responsive Layout</label>
-              <label class="qa-check-item"><input type="checkbox" name="qa-check" value="console" checked> Console &amp; Network</label>
+              <label class="qa-check-item"><input type="checkbox" name="qa-check" value="ui" checked> UI &amp; Visual</label>
+              <label class="qa-check-item"><input type="checkbox" name="qa-check" value="console" checked> Console &amp; JS</label>
+              <label class="qa-check-item"><input type="checkbox" name="qa-check" value="network" checked> API &amp; Network</label>
               <label class="qa-check-item"><input type="checkbox" name="qa-check" value="seo" checked> SEO &amp; Metadata</label>
-              <label class="qa-check-item"><input type="checkbox" name="qa-check" value="accessibility" checked> Accessibility</label>
+              <label class="qa-check-item"><input type="checkbox" name="qa-check" value="accessibility" checked> Accessibility (Axe)</label>
               <label class="qa-check-item"><input type="checkbox" name="qa-check" value="forms" checked> Form Markup</label>
-              <label class="qa-check-item"><input type="checkbox" name="qa-check" value="performance"> Basic Timing (Optional)</label>
+              <label class="qa-check-item"><input type="checkbox" name="qa-check" value="media" checked> Images &amp; Media</label>
+              <label class="qa-check-item"><input type="checkbox" name="qa-check" value="content" checked> Content Consistency</label>
+              <label class="qa-check-item"><input type="checkbox" name="qa-check" value="security" checked> Passive Security</label>
+              <label class="qa-check-item"><input type="checkbox" name="qa-check" value="performance"> Synthetic Timing</label>
             </div>
           </div>
 
@@ -220,7 +230,10 @@
       <div class="qa-tabs" role="tablist">
         <button type="button" class="qa-tab-btn active" data-tab="qa-panel-bugs" role="tab">Confirmed Bugs</button>
         <button type="button" class="qa-tab-btn" data-tab="qa-panel-tests" role="tab">Executed Test Cases</button>
-        <button type="button" class="qa-tab-btn" data-tab="qa-panel-obs" role="tab">Needs Review / Observations</button>
+        <button type="button" class="qa-tab-btn" data-tab="qa-panel-obs" role="tab">Needs Review</button>
+        <button type="button" class="qa-tab-btn" data-tab="qa-panel-cov" role="tab">Page Coverage</button>
+        <button type="button" class="qa-tab-btn" data-tab="qa-panel-perf" role="tab">Performance</button>
+        <button type="button" class="qa-tab-btn" data-tab="qa-panel-skip" role="tab">Skipped / Blocked</button>
       </div>
 
       <div id="qa-panel-bugs" class="qa-tab-panel">
@@ -270,6 +283,45 @@
               </tr>
             </thead>
             <tbody id="qa-obs-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="qa-panel-cov" class="qa-tab-panel" style="display:none;">
+        <div class="qa-table-wrap">
+          <table class="qa-table">
+            <thead>
+              <tr>
+                <th>URL</th><th>Source</th><th>Status</th><th>HTTP</th><th>Detected Type</th><th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="qa-cov-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="qa-panel-perf" class="qa-tab-panel" style="display:none;">
+        <div class="qa-table-wrap">
+          <table class="qa-table">
+            <thead>
+              <tr>
+                <th>URL</th><th>Viewport</th><th>TTFB</th><th>DCL</th><th>FCP</th><th>Requests</th><th>Slow / Large</th>
+              </tr>
+            </thead>
+            <tbody id="qa-perf-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="qa-panel-skip" class="qa-tab-panel" style="display:none;">
+        <div class="qa-table-wrap">
+          <table class="qa-table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Category</th><th>Page URL</th><th>Scenario</th><th>Outcome</th><th>Reason</th>
+              </tr>
+            </thead>
+            <tbody id="qa-skip-tbody"></tbody>
           </table>
         </div>
       </div>

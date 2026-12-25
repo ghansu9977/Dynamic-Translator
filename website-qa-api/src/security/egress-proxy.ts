@@ -1,5 +1,6 @@
 import http from 'node:http';
 import net from 'node:net';
+import { config } from '../config.js';
 import { assertPublicEgressHost, isPublicIpAddress } from './egress-policy.js';
 
 function isForbiddenHostname(hostname: string): boolean {
@@ -16,6 +17,9 @@ function isForbiddenHostname(hostname: string): boolean {
 }
 
 async function resolvePinnedPublicIp(hostname: string, port: number): Promise<string> {
+  if (config.allowPrivateFixtures && (hostname === '127.0.0.1' || hostname === 'localhost')) {
+    return '127.0.0.1';
+  }
   if (port !== 80 && port !== 443) {
     throw new Error(`Blocked non-web port ${port}`);
   }

@@ -5,88 +5,63 @@ import type { AuditRequest } from '../schemas/audit.schema.js';
 import { assertPublicEgressHost } from '../security/egress-policy.js';
 import { startPinnedEgressProxy } from '../security/egress-proxy.js';
 import { sanitizeEvidenceUrl, sanitizeText } from '../security/redaction.js';
+import { AuditResultCollector } from './results.js';
+import { discoverDomLinks, fetchRobotsAndSitemap } from './discover.js';
+import { classifyPage } from './classify.js';
+import { runUiResponsiveMediaChecks } from './checks/ui-responsive.js';
+import { runFormsAndLinksChecks } from './checks/forms-links.js';
+import { runSeoContentSecurityChecks } from './checks/seo-content-security.js';
+import { runFunctionalAndPerfChecks } from './checks/functional-perf.js';
 
-export interface Finding {
-  id: string;
-  severity: 'Critical' | 'High' | 'Medium' | 'Low';
-  priority: 'P0' | 'P1' | 'P2' | 'P3';
-  category: string;
-  title: string;
-  url: string;
-  steps: string[];
-  expected: string;
-  actual: string;
-  evidence: Record<string, string>;
-  suggestedFix: string;
-  classification: 'confirmed';
-  testCaseIds: string[];
-}
-
-export interface TestCase {
-  id: string;
-  category: string;
-  url: string;
-  scenario: string;
-  outcome: 'Pass' | 'Fail' | 'Partial' | 'Blocked';
-  result: string;
-  findingIds: string[];
-}
-
-export interface Observation {
-  id: string;
-  category: string;
-  url: string;
-  observation: string;
-  verificationNeeded: string;
-  recommendation: string;
-}
-
-const SKIP_ROUTE_RE = /\/(login|signin|signup|logout|admin|cart|checkout|payment|delete|otp|account)\b/i;
+const VIEWPORT_MAP: Record<string, { width: number; height: number; label: string; isMobile: boolean }> = {
+  'mobile-320': { width: 320, height: 640, label: '320×640', isMobile: true },
+  'mobile-390': { width: 390, height: 844, label: '390×844', isMobile: true },
+  mobile: { width: 390, height: 844, label: '390×844', isMobile: true },
+  'tablet-768': { width: 768, height: 1024, label: '768×1024', isMobile: true },
+  'tablet-1024': { width: 1024, height: 768, label: '1024×768', isMobile: false },
+  'desktop-1366': { width: 1366, height: 768, label: '1366×768', isMobile: false },
+  desktop: { width: 1366, height: 768, label: '1366×768', isMobile: false },
+  'desktop-1920': { width: 1920, height: 1080, label: '1920×1080', isMobile: false }
+};
 
 export async function runBoundedAudit(req: AuditRequest, abortSignal: AbortSignal) {
   const startMs = Date.now();
   const startedAt = new Date(startMs).toISOString();
   const softDeadlineMs = Math.max(20_000, config.maxJobMs - 10_000);
-  const isNearDeadline = () => abortSignal.aborted || (Date.now() - startMs) >= softDeadlineMs;
+  const isNearDeadline = () => abortSignal.aborted || Date.now() - startMs >= softDeadlineMs;
+
   const targetUrl = new URL(req.url);
   await assertPublicEgressHost(targetUrl.hostname);
 
-  const maxPages = req.scope === 'quick' ? config.maxPagesQuick : config.maxPagesStandard;
-  const findings: Finding[] = [];
-  const testCases: TestCase[] = [];
-  const observations: Observation[] = [];
-  const dedupKeys = new Set<string>();
+  const maxPages =
+    req.scope === 'quick'
+      ? config.maxPagesQuick
+      : req.scope === 'deep'
+        ? config.maxPagesDeep
+        : config.maxPagesStandard;
 
-  let bugSeq = 1;
-  let tcSeq = 1;
-  let obsSeq = 1;
+  const collector = new AuditResultCollector();
+  const checkedLinksCache = new Map<string, number>();
+  const seenTitles = new Map<string, string>();
+  let detectedSiteType = 'Unknown';
 
-  function addFinding(key: string, f: Omit<Finding, 'id' | 'classification'>) {
-    if (dedupKeys.has(key)) return null;
-    dedupKeys.add(key);
-    const id = `BUG-${String(bugSeq++).padStart(3, '0')}`;
-    findings.push({ id, classification: 'confirmed', ...f });
-    return id;
+  // Robots & Sitemap discovery
+  const discoveryMeta = await fetchRobotsAndSitemap(targetUrl.origin, maxPages);
+  if (req.checks.includes('seo')) {
+    collector.addTestCase({
+      category: 'SEO',
+      url: `${targetUrl.origin}/robots.txt`,
+      viewport: 'N/A',
+      scenario: 'Check robots.txt & sitemap.xml availability',
+      outcome: discoveryMeta.robotsFound || discoveryMeta.sitemapFound ? 'Passed' : 'Needs Manual Review',
+      result: `robots.txt: ${discoveryMeta.robotsStatus || 'N/A'}, sitemap.xml: ${discoveryMeta.sitemapStatus || 'N/A'}`,
+      findingIds: []
+    });
   }
 
-  function addTc(tc: Omit<TestCase, 'id'>) {
-    const id = `TC-${String(tcSeq++).padStart(3, '0')}`;
-    testCases.push({ id, ...tc });
-    return id;
-  }
-
-  function addObs(obs: Omit<Observation, 'id'>) {
-    const id = `OBS-${String(obsSeq++).padStart(3, '0')}`;
-    observations.push({ id, ...obs });
-    return id;
-  }
-
-  // Use external Docker egress proxy if configured (network-isolated VPS), else start local pinned-IP proxy.
   const localProxy = config.externalEgressProxyUrl ? null : await startPinnedEgressProxy();
   const proxyServerUrl = config.externalEgressProxyUrl || localProxy!.proxyUrl;
 
-  // Note: Run Chromium with default sandbox enabled (no --no-sandbox).
-  // --disable-dev-shm-usage prevents /dev/shm crashes on 512 MB containers.
   const browser = await chromium.launch({
     headless: true,
     proxy: { server: proxyServerUrl },
@@ -97,23 +72,29 @@ export async function runBoundedAudit(req: AuditRequest, abortSignal: AbortSigna
       '--force-webrtc-ip-handling-policy=disable_non_proxied_udp'
     ]
   });
-  let pagesAttempted = 0;
-  let pagesLoaded = 0;
 
-  const viewportMap = {
-    desktop: { width: 1366, height: 768 },
-    mobile: { width: 390, height: 844 }
-  };
+  const uniquePagesAttempted = new Set<string>();
+  const uniquePagesLoaded = new Set<string>();
+  let viewportRuns = 0;
 
   try {
-    const pagesToVisit: string[] = [targetUrl.toString()];
-    const visited = new Set<string>();
+    const queue: Array<{ url: string; source: 'seed' | 'nav' | 'sitemap' | 'content' }> = [
+      { url: targetUrl.toString(), source: 'seed' }
+    ];
+    for (const smUrl of discoveryMeta.sitemapUrls) {
+      if (queue.length >= maxPages) break;
+      if (!queue.some(q => q.url === smUrl)) {
+        queue.push({ url: smUrl, source: 'sitemap' });
+      }
+    }
 
-    for (const vpName of req.viewports) {
+    const visitedPerVp = new Set<string>();
+
+    for (const vpKey of req.viewports) {
       if (isNearDeadline()) break;
-      const vp = viewportMap[vpName];
+      const vp = VIEWPORT_MAP[vpKey] || VIEWPORT_MAP['desktop-1366'];
       const context = await browser.newContext({
-        viewport: vp,
+        viewport: { width: vp.width, height: vp.height },
         serviceWorkers: 'block',
         acceptDownloads: false,
         ignoreHTTPSErrors: false
@@ -121,14 +102,17 @@ export async function runBoundedAudit(req: AuditRequest, abortSignal: AbortSigna
 
       try {
         let reqCount = 0;
+        let totalBytes = 0;
+        const slowResources: string[] = [];
+        const largeResources: string[] = [];
+        const failedResources: string[] = [];
+        const reqTimings = new Map<any, number>();
+
         await context.route('**/*', async route => {
           const r = route.request();
-          const rType = r.resourceType();
           const m = r.method();
-          if (m !== 'GET' && m !== 'HEAD') {
-            return route.abort('blockedbyclient');
-          }
-          if (rType === 'websocket' || reqCount >= config.maxNetworkRequests) {
+          if (m !== 'GET' && m !== 'HEAD') return route.abort('blockedbyclient');
+          if (r.resourceType() === 'websocket' || reqCount >= config.maxNetworkRequests) {
             return route.abort('blockedbyclient');
           }
           try {
@@ -141,19 +125,54 @@ export async function runBoundedAudit(req: AuditRequest, abortSignal: AbortSigna
             }
             await assertPublicEgressHost(dest.hostname);
             reqCount++;
+            reqTimings.set(r, Date.now());
             return route.continue();
           } catch {
             return route.abort('blockedbyclient');
           }
         });
 
-        for (let i = 0; i < pagesToVisit.length && i < maxPages; i++) {
+        context.on('response', async res => {
+          try {
+            const r = res.request();
+            const start = reqTimings.get(r);
+            const dur = start ? Date.now() - start : 0;
+            const lenHeader = Number(res.headers()['content-length'] || 0);
+            totalBytes += lenHeader;
+            const pathShort = sanitizeText(new URL(res.url()).pathname, 50);
+            if (dur > 1500) slowResources.push(`${pathShort} (${dur}ms)`);
+            if (lenHeader > 300_000) largeResources.push(`${pathShort} (${Math.round(lenHeader / 1024)}KB)`);
+            if (res.status() >= 400 && !r.isNavigationRequest() && failedResources.length < 5) {
+              failedResources.push(`${res.status()} ${pathShort}`);
+            }
+          } catch {}
+        });
+
+        for (let i = 0; i < queue.length && i < maxPages; i++) {
           if (isNearDeadline()) break;
-          const pageUrl = pagesToVisit[i];
-          const visitKey = `${vpName}:${pageUrl}`;
-          if (visited.has(visitKey)) continue;
-          visited.add(visitKey);
-          pagesAttempted++;
+          const entry = queue[i];
+          const visitKey = `${vp.label}:${entry.url}`;
+          if (visitedPerVp.has(visitKey)) continue;
+          visitedPerVp.add(visitKey);
+
+          // Respect robots.txt Disallow for non-seed URLs
+          if (entry.source !== 'seed') {
+            const pathname = new URL(entry.url).pathname;
+            if (discoveryMeta.disallowedPrefixes.some(p => pathname.startsWith(p))) {
+              collector.pageCoverage.push({
+                url: sanitizeEvidenceUrl(entry.url),
+                source: entry.source,
+                status: 'Blocked',
+                httpStatus: 0,
+                pageType: 'N/A',
+                reason: 'Disallowed by robots.txt'
+              });
+              continue;
+            }
+          }
+
+          uniquePagesAttempted.add(entry.url);
+          viewportRuns++;
 
           const page = await context.newPage();
           const pageErrors: string[] = [];
@@ -161,197 +180,206 @@ export async function runBoundedAudit(req: AuditRequest, abortSignal: AbortSigna
             if (pageErrors.length < 10) pageErrors.push(sanitizeText(err.message, 220));
           });
 
+          const pageReqStart = reqCount;
+          const pageBytesStart = totalBytes;
+
           try {
-            const resp = await page.goto(pageUrl, {
+            const resp = await page.goto(entry.url, {
               waitUntil: 'domcontentloaded',
               timeout: config.navTimeoutMs
             });
             await page.waitForTimeout(300);
-            // Verify final redirected URL is still same-origin and public
+
             const finalParsed = new URL(page.url());
             if (finalParsed.origin !== targetUrl.origin) {
               throw new Error('Blocked cross-origin redirect');
             }
             await assertPublicEgressHost(finalParsed.hostname);
+
             const status = resp?.status() ?? 0;
+            const respHeaders = resp?.headers() || {};
 
             if (status >= 400 || status === 0) {
               const isBlocked = status === 401 || status === 403 || status === 429;
-              addTc({
+              collector.pageCoverage.push({
+                url: sanitizeEvidenceUrl(entry.url),
+                source: entry.source,
+                status: isBlocked ? 'Blocked' : 'Failed',
+                httpStatus: status,
+                pageType: 'N/A',
+                reason: `HTTP ${status}`
+              });
+              collector.addTestCase({
                 category: 'Navigation',
-                url: sanitizeEvidenceUrl(pageUrl),
-                scenario: `Load page (${vpName})`,
-                outcome: isBlocked ? 'Blocked' : 'Fail',
+                url: sanitizeEvidenceUrl(entry.url),
+                viewport: vp.label,
+                scenario: 'Page load status',
+                outcome: isBlocked ? 'Blocked' : 'Failed',
                 result: `HTTP ${status}`,
                 findingIds: []
               });
               continue;
             }
 
-            pagesLoaded++;
-            addTc({
+            uniquePagesLoaded.add(entry.url);
+            const profile = await classifyPage(page);
+            if (entry.source === 'seed') detectedSiteType = profile.pageType;
+
+            if (vpKey === req.viewports[0]) {
+              collector.pageCoverage.push({
+                url: sanitizeEvidenceUrl(entry.url),
+                source: entry.source,
+                status: 'Tested',
+                httpStatus: status,
+                pageType: profile.pageType,
+                reason: 'Loaded and audited'
+              });
+            }
+
+            collector.addTestCase({
               category: 'Navigation',
-              url: sanitizeEvidenceUrl(pageUrl),
-              scenario: `Load page (${vpName})`,
-              outcome: 'Pass',
-              result: `HTTP ${status} rendered`,
+              url: sanitizeEvidenceUrl(entry.url),
+              viewport: vp.label,
+              scenario: 'Page load status',
+              outcome: 'Passed',
+              result: `HTTP ${status} (${profile.pageType})`,
               findingIds: []
             });
 
-            // Discover safe same-origin nav links on desktop homepage
-            if (vpName === req.viewports[0] && i === 0 && pagesToVisit.length < maxPages) {
-              const links = await page.$$eval('nav a[href], header a[href]', els =>
-                els.map(a => (a as HTMLAnchorElement).href).filter(Boolean)
-              );
-              for (const href of links) {
-                if (pagesToVisit.length >= maxPages) break;
-                try {
-                  const u = new URL(href);
-                  u.hash = '';
-                  if (u.origin === targetUrl.origin && !SKIP_ROUTE_RE.test(u.pathname) && !pagesToVisit.includes(u.toString())) {
-                    pagesToVisit.push(u.toString());
-                  }
-                } catch {}
+            // Discover more internal pages on first viewport
+            if (vpKey === req.viewports[0] && queue.length < maxPages) {
+              const discovered = await discoverDomLinks(page, targetUrl.origin);
+              for (const d of discovered) {
+                if (queue.length >= maxPages) break;
+                if (!queue.some(q => q.url === d.url)) {
+                  queue.push(d);
+                }
               }
             }
 
-            // Responsive overflow check
-            if (req.checks.includes('responsive')) {
-              const overflow = await page.evaluate(() => ({
-                scrollW: document.documentElement.scrollWidth,
-                innerW: window.innerWidth
-              }));
-              if (overflow.scrollW > overflow.innerW + 2) {
-                const bid = addFinding(`responsive:${vpName}:${pageUrl}`, {
-                  severity: vpName === 'mobile' ? 'High' : 'Medium',
-                  priority: vpName === 'mobile' ? 'P1' : 'P2',
-                  category: 'Responsive',
-                  title: `Horizontal overflow detected on ${vpName} (${vp.width}×${vp.height})`,
-                  url: sanitizeEvidenceUrl(pageUrl),
-                  steps: [`Open ${sanitizeEvidenceUrl(pageUrl)} at ${vp.width}×${vp.height}`, 'Compare scrollWidth vs innerWidth'],
-                  expected: `Document fits within ${vp.width}px width`,
-                  actual: `scrollWidth ${overflow.scrollW}px > ${overflow.innerW}px`,
-                  evidence: { kind: 'layout-overflow', value: `${overflow.scrollW}px > ${overflow.innerW}px` },
-                  suggestedFix: 'Constrain wide tables/media with max-width: 100% and overflow-x: auto containers.',
-                  testCaseIds: []
-                });
-                addTc({
-                  category: 'Responsive',
-                  url: sanitizeEvidenceUrl(pageUrl),
-                  scenario: `${vpName} overflow check`,
-                  outcome: 'Fail',
-                  result: `${overflow.scrollW}px > ${overflow.innerW}px`,
-                  findingIds: bid ? [bid] : []
-                });
-              } else {
-                addTc({
-                  category: 'Responsive',
-                  url: sanitizeEvidenceUrl(pageUrl),
-                  scenario: `${vpName} overflow check`,
-                  outcome: 'Pass',
-                  result: `No horizontal overflow (${overflow.scrollW}px)`,
-                  findingIds: []
-                });
-              }
+            // Run modular checks
+            await runUiResponsiveMediaChecks(page, entry.url, vp.label, vp.isMobile, req.checks, collector);
+            await runFormsAndLinksChecks(page, entry.url, vp.label, targetUrl.origin, req.checks, collector, checkedLinksCache);
+
+            if (vpKey === req.viewports[0]) {
+              await runSeoContentSecurityChecks(page, entry.url, vp.label, respHeaders, req.checks, collector, seenTitles);
             }
 
-            // Console JS errors
+            await runFunctionalAndPerfChecks(
+              page,
+              entry.url,
+              vp.label,
+              vp.isMobile,
+              profile,
+              req.checks,
+              reqCount - pageReqStart,
+              totalBytes - pageBytesStart,
+              slowResources,
+              largeResources,
+              collector
+            );
+
+            // Console JS Exceptions
             if (req.checks.includes('console')) {
               if (pageErrors.length > 0) {
-                const bid = addFinding(`console:${pageUrl}:${pageErrors[0]}`, {
+                const bid = collector.addFinding(`console:pageerror:${pageErrors[0]}`, {
+                  title: 'Uncaught JavaScript runtime exception',
+                  module: 'Console',
                   severity: 'Medium',
                   priority: 'P2',
-                  category: 'Console',
-                  title: 'Uncaught JavaScript exception observed',
-                  url: sanitizeEvidenceUrl(pageUrl),
-                  steps: [`Load ${sanitizeEvidenceUrl(pageUrl)}`, 'Monitor browser pageerror events'],
-                  expected: 'Zero uncaught runtime JavaScript exceptions',
+                  url: sanitizeEvidenceUrl(entry.url),
+                  browserViewport: `Chromium ${vp.label}`,
+                  preconditions: `Open ${sanitizeEvidenceUrl(entry.url)}`,
+                  steps: [`Load ${sanitizeEvidenceUrl(entry.url)}`, 'Monitor pageerror events'],
+                  expected: 'Zero uncaught JavaScript exceptions',
                   actual: pageErrors[0],
+                  selector: 'window',
                   evidence: { kind: 'pageerror', value: pageErrors[0] },
-                  suggestedFix: 'Inspect the failing script and guard null/undefined references.',
+                  suggestedFix: 'Fix the runtime JavaScript error and verify null/undefined guards.',
+                  reproducibility: 'Confirmed',
                   testCaseIds: []
                 });
-                addTc({
+                collector.addTestCase({
                   category: 'Console',
-                  url: sanitizeEvidenceUrl(pageUrl),
+                  url: sanitizeEvidenceUrl(entry.url),
+                  viewport: vp.label,
                   scenario: 'Uncaught JS exception check',
-                  outcome: 'Fail',
+                  outcome: 'Failed',
                   result: pageErrors[0],
-                  findingIds: bid ? [bid] : []
+                  findingIds: [bid]
                 });
               } else {
-                addTc({
+                collector.addTestCase({
                   category: 'Console',
-                  url: sanitizeEvidenceUrl(pageUrl),
+                  url: sanitizeEvidenceUrl(entry.url),
+                  viewport: vp.label,
                   scenario: 'Uncaught JS exception check',
-                  outcome: 'Pass',
+                  outcome: 'Passed',
                   result: '0 pageerror events',
                   findingIds: []
                 });
               }
             }
 
-            // SEO metadata check (once per page)
-            if (req.checks.includes('seo') && vpName === req.viewports[0]) {
-              const seo = await page.evaluate(() => ({
-                title: document.title.trim(),
-                desc: document.querySelector('meta[name="description"]')?.getAttribute('content')?.trim() || '',
-                h1Count: document.querySelectorAll('h1').length
-              }));
-              if (!seo.title || !seo.desc || seo.h1Count === 0) {
-                addObs({
-                  category: 'SEO',
-                  url: sanitizeEvidenceUrl(pageUrl),
-                  observation: `Missing SEO metadata (title: ${Boolean(seo.title)}, description: ${Boolean(seo.desc)}, h1Count: ${seo.h1Count}).`,
-                  verificationNeeded: 'Confirm intended SEO metadata for this route.',
-                  recommendation: 'Add a unique <title>, <meta name="description">, and single visible <h1>.'
-                });
-              }
+            // Network failed subresources
+            if (req.checks.includes('network') && failedResources.length > 0) {
+              collector.addObservation({
+                category: 'Network',
+                url: sanitizeEvidenceUrl(entry.url),
+                observation: `Failed subresource HTTP response(s): ${failedResources.join(', ')}`,
+                verificationNeeded: 'Check whether the failing asset URL is broken or intentionally blocked.',
+                recommendation: 'Fix missing JS/CSS/image subresource URLs.'
+              });
             }
 
-            // Accessibility scan via @axe-core/playwright (skip if <12s remains so partial report returns cleanly)
-            if (req.checks.includes('accessibility') && vpName === req.viewports[0]) {
-              if ((Date.now() - startMs) >= (config.maxJobMs - 12_000)) {
-                addTc({
+            // Accessibility scan via @axe-core/playwright
+            if (req.checks.includes('accessibility') && vpKey === req.viewports[0]) {
+              if (Date.now() - startMs >= config.maxJobMs - 12_000) {
+                collector.addSkipped({
                   category: 'Accessibility',
-                  url: sanitizeEvidenceUrl(pageUrl),
+                  url: sanitizeEvidenceUrl(entry.url),
                   scenario: 'Axe accessibility rule scan',
-                  outcome: 'Partial',
-                  result: 'Skipped due to time budget; run Quick check for full Axe scan',
-                  findingIds: []
+                  outcome: 'Not Tested',
+                  reason: 'Skipped due to job time budget'
                 });
               } else {
                 const axeResults = await new AxeBuilder({ page: page as any }).analyze();
                 const serious = axeResults.violations.filter(v => v.impact === 'critical' || v.impact === 'serious');
                 if (serious.length > 0) {
                   const top = serious[0];
-                  const bid = addFinding(`axe:${top.id}:${pageUrl}`, {
+                  const bid = collector.addFinding(`axe:${top.id}:${entry.url}`, {
+                    title: sanitizeText(top.help, 140),
+                    module: 'Accessibility',
                     severity: top.impact === 'critical' ? 'High' : 'Medium',
                     priority: top.impact === 'critical' ? 'P1' : 'P2',
-                    category: 'Accessibility',
-                    title: sanitizeText(top.help, 140),
-                    url: sanitizeEvidenceUrl(pageUrl),
-                    steps: [`Run axe-core scan on ${sanitizeEvidenceUrl(pageUrl)}`],
+                    url: sanitizeEvidenceUrl(entry.url),
+                    browserViewport: `Chromium ${vp.label}`,
+                    preconditions: `Open ${sanitizeEvidenceUrl(entry.url)}`,
+                    steps: [`Run @axe-core/playwright on ${sanitizeEvidenceUrl(entry.url)}`],
                     expected: 'Zero critical/serious accessibility violations',
                     actual: `${top.nodes.length} element(s) failed rule "${top.id}"`,
+                    selector: top.nodes[0]?.target?.join(' ') || '',
                     evidence: { kind: 'axe-rule', value: top.id, selector: top.nodes[0]?.target?.join(' ') || '' },
                     suggestedFix: sanitizeText(top.helpUrl, 200),
+                    reproducibility: 'Confirmed',
                     testCaseIds: []
                   });
-                  addTc({
+                  collector.addTestCase({
                     category: 'Accessibility',
-                    url: sanitizeEvidenceUrl(pageUrl),
-                    scenario: 'Axe accessibility rule scan',
-                    outcome: 'Fail',
+                    url: sanitizeEvidenceUrl(entry.url),
+                    viewport: vp.label,
+                    scenario: 'Axe accessibility scan',
+                    outcome: 'Failed',
                     result: `${serious.length} serious/critical rule(s) failed`,
-                    findingIds: bid ? [bid] : []
+                    findingIds: [bid]
                   });
                 } else {
-                  addTc({
+                  collector.addTestCase({
                     category: 'Accessibility',
-                    url: sanitizeEvidenceUrl(pageUrl),
-                    scenario: 'Axe accessibility rule scan',
-                    outcome: 'Pass',
+                    url: sanitizeEvidenceUrl(entry.url),
+                    viewport: vp.label,
+                    scenario: 'Axe accessibility scan',
+                    outcome: 'Passed',
                     result: '0 critical/serious violations',
                     findingIds: []
                   });
@@ -371,40 +399,49 @@ export async function runBoundedAudit(req: AuditRequest, abortSignal: AbortSigna
     if (localProxy) await localProxy.close();
   }
 
-  const summary = {
-    passed: testCases.filter(t => t.outcome === 'Pass').length,
-    failed: testCases.filter(t => t.outcome === 'Fail').length,
-    partial: testCases.filter(t => t.outcome === 'Partial').length,
-    blocked: testCases.filter(t => t.outcome === 'Blocked').length,
-    confirmed: findings.length,
-    observations: observations.length
-  };
-
   const hitSoftDeadline = isNearDeadline();
   const limitations = [
-    `Bounded read-only scan (max ${maxPages} public pages); no login, OTP, or live form submission.`,
-    'Chromium desktop/mobile viewport simulation; not real iOS/Android hardware.'
+    `Bounded read-only scan (${req.scope}, max ${maxPages} pages); no login, OTP, or live form submission.`,
+    'Chromium viewport simulation; not real iOS/Android hardware. Automated checks cannot replace full manual QA or WCAG certification.'
   ];
   if (hitSoftDeadline) {
     limitations.unshift('Audit reached time budget; returning partial results for completed checks.');
   }
 
+  const summary = {
+    passed: collector.testCases.filter(t => t.outcome === 'Passed').length,
+    failed: collector.testCases.filter(t => t.outcome === 'Failed').length,
+    partial: collector.testCases.filter(t => t.outcome === 'Partial').length,
+    blocked: collector.testCases.filter(t => t.outcome === 'Blocked').length + collector.skippedTests.filter(s => s.outcome === 'Blocked').length,
+    confirmed: collector.findings.length,
+    observations: collector.observations.length
+  };
+
   return {
-    schemaVersion: '1.0',
+    schemaVersion: '2.0',
     target: sanitizeEvidenceUrl(targetUrl.toString()),
+    siteProfile: { detectedType: detectedSiteType },
     startedAt,
     completedAt: new Date().toISOString(),
     status: hitSoftDeadline ? 'partial' : 'completed',
     environment: {
       browser: 'Chromium',
-      viewports: req.viewports.map(v => (v === 'desktop' ? '1366×768' : '390×844')),
+      viewports: req.viewports.map(v => (VIEWPORT_MAP[v] ? VIEWPORT_MAP[v].label : v)),
       mode: 'read-only'
     },
-    coverage: { pagesAttempted, pagesLoaded, maxPages },
+    coverage: {
+      pagesAttempted: uniquePagesAttempted.size,
+      pagesLoaded: uniquePagesLoaded.size,
+      viewportRuns,
+      maxPages
+    },
     summary,
-    findings,
-    testCases,
-    observations,
+    findings: collector.findings,
+    testCases: collector.testCases,
+    observations: collector.observations,
+    pageCoverage: collector.pageCoverage,
+    performanceMetrics: collector.performanceMetrics,
+    skippedTests: collector.skippedTests,
     limitations
   };
 }
