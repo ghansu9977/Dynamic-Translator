@@ -85,3 +85,12 @@ test('pinned egress proxy blocks CONNECT to metadata IP and localhost', async ()
     await proxy.close();
   }
 });
+
+test('per-target rate limiter enforces max audits per origin per minute', async () => {
+  const { allowTargetAudit } = await import('../security/target-limiter.js');
+  const origin = 'https://target-limit-test.example';
+  assert.equal(allowTargetAudit(origin, 2, 1000), true);
+  assert.equal(allowTargetAudit(origin, 2, 2000), true);
+  assert.equal(allowTargetAudit(origin, 2, 3000), false);
+  assert.equal(allowTargetAudit(origin, 2, 65000), true);
+});

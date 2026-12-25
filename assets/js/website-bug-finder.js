@@ -5,12 +5,16 @@
  */
 (function () {
   const apiMeta = document.querySelector('meta[name="qa-api-base"]');
+  const tsMeta = document.querySelector('meta[name="qa-turnstile-sitekey"]');
   const DEFAULT_API_BASE = (window.ROZGAR_QA_API_URL || (apiMeta && apiMeta.content) || 'https://rozgartools-qa-api.onrender.com').replace(/\/+$/, '');
+  const TURNSTILE_SITEKEY = (window.ROZGAR_TURNSTILE_SITEKEY || (tsMeta && tsMeta.content) || '').trim();
 
   let currentReport = null;
   let controller = null;
   let timerInterval = null;
   let requestGen = 0;
+  let turnstileWidgetId = null;
+  let turnstileToken = '';
 
   const form = document.getElementById('qa-audit-form');
   const urlInput = document.getElementById('qa-url-input');
@@ -45,6 +49,24 @@
 
   const tabBtns = document.querySelectorAll('.qa-tab-btn');
   const tabPanels = document.querySelectorAll('.qa-tab-panel');
+  const turnstileBox = document.getElementById('qa-turnstile-box');
+
+  if (TURNSTILE_SITEKEY && turnstileBox) {
+    window.onRozgarTurnstileLoad = function () {
+      if (window.turnstile && turnstileWidgetId === null) {
+        turnstileWidgetId = window.turnstile.render('#qa-turnstile-box', {
+          sitekey: TURNSTILE_SITEKEY,
+          callback: function (tok) { turnstileToken = tok || ''; },
+          'expired-callback': function () { turnstileToken = ''; }
+        });
+      }
+    };
+    const tsScript = document.createElement('script');
+    tsScript.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onRozgarTurnstileLoad';
+    tsScript.async = true;
+    tsScript.defer = true;
+    document.head.appendChild(tsScript);
+  }
 
   // Safe synthetic fixture for local preview & testing without backend
   const SYNTHETIC_FIXTURE = {
@@ -473,6 +495,10 @@
       controller = null;
       runBtn.disabled = false;
       cancelBtn.style.display = 'none';
+      if (window.turnstile && turnstileWidgetId !== null) {
+        turnstileToken = '';
+        window.turnstile.reset(turnstileWidgetId);
+      }
     }
   }
 
@@ -501,14 +527,22 @@
       return;
     }
 
-    runAudit({
+    if (TURNSTILE_SITEKEY && !turnstileToken) {
+      showError('Please complete the Cloudflare Turnstile verification before running an audit.');
+      return;
+    }
+
+    const payload = {
       url: check.url,
       permissionConfirmed: true,
       scope: scopeSelect.value,
       checks,
       viewports,
       includeScreenshots: false
-    });
+    };
+    if (turnstileToken) payload.turnstileToken = turnstileToken;
+
+    runAudit(payload);
   });
 
   cancelBtn.addEventListener('click', () => {

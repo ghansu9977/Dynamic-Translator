@@ -35,7 +35,10 @@ async function resolvePinnedPublicIp(hostname: string, port: number): Promise<st
  * Validates DNS A/AAAA records and pins net.connect() directly to the validated public IP
  * to prevent DNS rebinding / TOCTOU bypasses by the browser.
  */
-export async function startPinnedEgressProxy(): Promise<{ proxyUrl: string; close: () => Promise<void> }> {
+export async function startPinnedEgressProxy(
+  bindHost = '127.0.0.1',
+  bindPort = 0
+): Promise<{ proxyUrl: string; close: () => Promise<void> }> {
   const server = http.createServer(async (req, res) => {
     try {
       if (!req.url || (req.method !== 'GET' && req.method !== 'HEAD')) {
@@ -98,10 +101,10 @@ export async function startPinnedEgressProxy(): Promise<{ proxyUrl: string; clos
     }
   });
 
-  await new Promise<void>(resolve => server.listen(0, '127.0.0.1', () => resolve()));
+  await new Promise<void>(resolve => server.listen(bindPort, bindHost, () => resolve()));
   const addr = server.address() as { port: number };
   return {
-    proxyUrl: `http://127.0.0.1:${addr.port}`,
+    proxyUrl: `http://${bindHost}:${addr.port}`,
     close: () => new Promise<void>(resolve => server.close(() => resolve()))
   };
 }

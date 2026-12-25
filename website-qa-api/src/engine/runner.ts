@@ -78,14 +78,15 @@ export async function runBoundedAudit(req: AuditRequest, abortSignal: AbortSigna
     return id;
   }
 
-  // Start pinned-IP SSRF egress proxy so Chromium never resolves DNS or connects directly to private IPs.
-  const egressProxy = await startPinnedEgressProxy();
+  // Use external Docker egress proxy if configured (network-isolated VPS), else start local pinned-IP proxy.
+  const localProxy = config.externalEgressProxyUrl ? null : await startPinnedEgressProxy();
+  const proxyServerUrl = config.externalEgressProxyUrl || localProxy!.proxyUrl;
 
   // Note: Run Chromium with default sandbox enabled (no --no-sandbox).
-  // --disable-dev-shm-usage prevents /dev/shm crashes on 512 MB containers like Render.
+  // --disable-dev-shm-usage prevents /dev/shm crashes on 512 MB containers.
   const browser = await chromium.launch({
     headless: true,
-    proxy: { server: egressProxy.proxyUrl },
+    proxy: { server: proxyServerUrl },
     args: [
       '--disable-dev-shm-usage',
       '--disable-gpu',
@@ -353,7 +354,7 @@ export async function runBoundedAudit(req: AuditRequest, abortSignal: AbortSigna
     }
   } finally {
     await browser.close();
-    await egressProxy.close();
+    if (localProxy) await localProxy.close();
   }
 
   const summary = {

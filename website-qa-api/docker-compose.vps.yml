@@ -1,0 +1,70 @@
+services:
+  # 1. Public-only pinned-IP egress proxy (the ONLY service with both internal_net & public_net)
+  egress-proxy:
+    build: .
+    command: ["node", "dist/egress-proxy-server.js"]
+    environment:
+      - EGRESS_PROXY_PORT=3128
+    networks:
+      - internal_net
+      - public_net
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    restart: unless-stopped
+
+  # 2. Isolated Playwright worker (internal_net ONLY -> NO direct internet route, NO proxy bypass possible)
+  qa-worker:
+    build: .
+    command: ["node", "dist/worker-server.js"]
+    env_file:
+      - .env.vps
+    environment:
+      - WORKER_PORT=8081
+      - EXTERNAL_EGRESS_PROXY_URL=http://egress-proxy:3128
+    depends_on:
+      - egress-proxy
+    networks:
+      - internal_net
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=256m
+    shm_size: 256m
+    mem_limit: 900m
+    restart: unless-stopped
+
+  # 3. Public API gateway (Turnstile verification, per-IP/target/global limits, delegates to qa-worker)
+  qa-api:
+    build: .
+    command: ["node", "dist/app.js"]
+    env_file:
+      - .env.vps
+    environment:
+      - PORT=8080
+      - WORKER_URL=http://qa-worker:8081
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      - qa-worker
+    networks:
+      - internal_net
+      - public_net
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    mem_limit: 256m
+    restart: unless-stopped
+
+networks:
+  internal_net:
+    internal: true
+  public_net:
+    driver: bridge
